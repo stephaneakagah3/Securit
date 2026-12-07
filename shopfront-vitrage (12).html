@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopfront – calcul du vitrage</title>
+<style>
+:root{--bg:#eef2f1;--panel:#fff;--ink:#1d2b2a;--mute:#5d6f6d;--line:#cbd6d4;--glass:#bfe3e4;--glass2:#9fd0d3;--door:#a9d9c9;--acc:#136f74;--warn:#b3401f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{padding:18px 22px 6px}
+h1{margin:0;font-size:22px;font-weight:650}
+header p{margin:2px 0 0;color:var(--mute)}
+main{display:grid;grid-template-columns:330px 1fr;gap:16px;padding:14px 22px 28px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+h2{margin:0 0 10px;font-size:16px;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 92px;gap:7px 10px;align-items:center}
+.grid label{font-size:14px}
+.sep{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-weight:600;color:var(--acc)}
+input,select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit;text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+small{color:var(--mute);display:block;grid-column:1/-1;margin-top:-3px}
+svg{width:100%;height:auto;background:#fafcfc;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+tfoot td{font-weight:650;border-bottom:0}
+.alert{margin-top:10px;color:var(--warn);font-weight:600}
+button{margin-top:12px;padding:8px 14px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer}
+.tablewrap{overflow-x:auto}
+#accCorps td:nth-child(2),#accTete th:nth-child(2){text-align:left;white-space:normal}
+#accCorps input{width:64px}
+.note{margin:6px 0 0;color:var(--mute)}
+#ktcCorps td:nth-child(-n+3),#ktcTete th:nth-child(-n+3){text-align:left}
+#percCorps td:nth-child(-n+3),#percTete th:nth-child(-n+3){text-align:left;white-space:normal}
+@media print{input,button{border:0}button{display:none}body{background:#fff}main{grid-template-columns:1fr}}
+#fiches{padding:0 22px 28px;overflow-x:auto}
+.barre{display:flex;justify-content:space-between;align-items:center;margin:4px auto 10px;max-width:281mm}
+.barre h2{margin:0}
+.feuille{width:281mm;height:192mm;background:#fff;border:1px solid var(--line);margin:0 auto 16px;padding:5mm;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;color:var(--ink)}
+.feuille.f3{height:auto;min-height:192mm;overflow:visible}
+.cart{display:flex;justify-content:space-between;align-items:baseline;gap:8mm;border-bottom:1.5px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;font-size:11px}
+.cart b{font-size:15px}
+.corps{flex:1;min-height:0;display:grid;gap:4mm}
+.c1{grid-template-columns:minmax(0,1fr) 92mm;grid-template-rows:minmax(0,1fr)}
+.c2{grid-template-rows:minmax(0,1fr) auto}
+.c3{grid-template-columns:1fr 1fr;align-content:start}
+.feuille svg{width:100%;height:100%;min-height:0;background:#fff;border:0;border-radius:0}
+.feuille h3{margin:0 0 2mm;font-size:12px}
+.feuille table{margin-top:0;font-size:10px}
+.feuille th,.feuille td{padding:2px 4px;white-space:normal}
+.feuille .col{display:flex;flex-direction:column;gap:3mm;min-height:0;overflow:hidden}
+.feuille .note{font-size:10px;margin:0}
+.det{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:4mm;height:64mm}
+.det svg{border:1px solid var(--line)}
+.leg{font-size:10px;color:var(--mute);margin:0}
+.sq{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin:0 3px 0 8px;border:1px solid}
+.mini{margin:0;padding:1px 6px;font-size:12px;background:#fff;color:var(--acc)}
+.tn td:nth-child(-n+3),.tn th:nth-child(-n+3),.t3 td:nth-child(-n+3),.t3 th:nth-child(-n+3){text-align:left}
+@page{size:A4 landscape;margin:8mm}
+@media print{header,main,.barre,#vue3d{display:none!important}#fiches{padding:0;overflow:visible}.feuille{border:0;margin:0;break-after:page;page-break-after:always}.feuille:last-child{break-after:auto;page-break-after:auto}}
+#vue3d{padding:0 22px 20px}
+#vue3d h2{margin:6px 0}
+.ctl3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 10px}
+.ctl3 button{margin:0;padding:5px 10px}
+.ctl3 select,.ctl3 input[type=range]{width:auto}
+#cv3d{width:100%;max-width:1100px;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab;display:block;margin:0 auto}
+body.m2 #dw,body.m2 [for=dw],body.m2 #dh,body.m2 [for=dh],body.m2 #nL,body.m2 [for=nL],body.m2 #nR,body.m2 [for=nR],body.m2 #gPP,body.m2 [for=gPP],body.m2 #gPA,body.m2 [for=gPA],body.m2 #gPD,body.m2 [for=gPD],body.m2 #gPI,body.m2 [for=gPI],body.m2 #gIF,body.m2 [for=gIF],body.m2 #gPS,body.m2 [for=gPS],body.m2 #poi,body.m2 [for=poi],body.m2 #lvS,body.m2 [for=lvS],body.m2 #cL,body.m2 [for=cL],body.m2 #cH,body.m2 [for=cH],body.m2 #cP,body.m2 [for=cP],body.m2 #ch,body.m2 [for=ch],body.m2 #fx,body.m2 [for=fx],body.m2 #pd,body.m2 [for=pd],body.m2 #hd,body.m2 [for=hd],body.m2 #hh,body.m2 [for=hh],body.m2 #hdia,body.m2 [for=hdia],body.m2 #lh,body.m2 [for=lh],body.m2 #nJ,body.m2 [for=nJ],body.m2 .m1,body.m2 .dr,body.m2 #bPerc,body.m2 #detail3{display:none}
+.m2only{display:none}
+body.m2 .m2only{display:inline-block}
+.modele{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.modele select{width:auto}
+.modele button{margin:0;padding:5px 10px}
+#msgSave{color:var(--mute);font-size:13px}
+body.m3 #gPP,body.m3 [for=gPP],body.m3 #lvS,body.m3 [for=lvS]{display:none}
+.m3only{display:none}
+body.m3 .m3only{display:inline-block}
+body.m4 #nL,body.m4 [for=nL],body.m4 #nR,body.m4 [for=nR],body.m4 #aws,body.m4 [for=aws],body.m4 #gPA,body.m4 [for=gPA],body.m4 #gPD,body.m4 [for=gPD],body.m4 #gIF,body.m4 [for=gIF],body.m4 #gFF,body.m4 [for=gFF],body.m4 #fx,body.m4 [for=fx],body.m4 #dw,body.m4 [for=dw],body.m4 #nM,body.m4 [for=nM],body.m4 #nT,body.m4 [for=nT],body.m4 #nB,body.m4 [for=nB],body.m4 #nJ,body.m4 [for=nJ],body.m4 #nF,body.m4 [for=nF],body.m4 #ncW,body.m4 [for=ncW],body.m4 #ncD,body.m4 [for=ncD],body.m4 #dK,body.m4 [for=dK],body.m4 #dKd,body.m4 [for=dKd],body.m4 #eK,body.m4 [for=eK],body.m4 small,body.m4 .m4h,body.m4 .k4,body.m4 #ktc,body.m4 #bEnc,body.m4 #enc3,body.m2 #impo,body.m2 [for=impo]{display:none}
+body.m4 #dh,body.m4 [for=dh]{display:none}
+body.m5 #gPP,body.m5 [for=gPP],body.m5 #lvS,body.m5 [for=lvS]{display:none}
+body.m5 .m3only{display:inline-block}
+body.m6 #gPP,body.m6 [for=gPP],body.m6 #lvS,body.m6 [for=lvS]{display:none}
+body.m6 .m3only{display:inline-block}
+body.m6 #dh{display:inline-block}
+body.m6 [for=dh]{display:inline}
+.coteonly,.m10only{display:none}
+body.cote1 .coteonly{display:inline-block}
+body.m10 .m10only{display:inline-block}
+body.cote1 #nL,body.cote1 [for=nL],body.cote1 #nR,body.cote1 [for=nR]{display:none}
+body.ps #gPP,body.ps [for=gPP],body.ps #lvS,body.ps [for=lvS]{display:none}
+body.ps .m3only{display:inline-block}
+body.dhin #dh{display:inline-block}
+body.dhin [for=dh]{display:inline}
+body.m10 #gIF{display:inline-block}
+body.m10 [for=gIF]{display:inline}
+body.m11 #charn,body.m11 [for=charn]{display:none}
+body.m2 #rs,body.m2 [for=rs]{display:none}
+.feuille td small{display:block;color:#5d6f6d;font-size:8.5px;line-height:1.25}
+#catTab small{display:block;color:var(--mute)}
+body.m2 #lock,body.m2 [for=lock],body.m2 #sup,body.m2 [for=sup],body.m2 #hlen,body.m2 [for=hlen],body.m2 #hent,body.m2 [for=hent],body.m11 #sup,body.m11 [for=sup]{display:none}
+#cmpTab td.ok{color:#136f74;font-weight:600}
+#cmpTab td.ec{color:#b3401f;font-weight:600}
+#cmpTab small{display:block;color:var(--mute)}
+#onglets{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#onglets button{margin:0;padding:5px 12px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+#onglets button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.m4 #onglets [data-tab=pinces]{display:none}
+@media screen{
+  body{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}
+  header{grid-column:1/-1;padding:8px 16px 6px}
+  header h1{font-size:18px}
+  header>p{display:none}
+  main{display:contents}
+  main>section:nth-child(1){grid-column:1;grid-row:2;overflow:auto;min-height:0;margin:0 0 10px 12px}
+  main>section:nth-child(2){grid-column:2;grid-row:2;overflow:auto;min-height:0;margin:0 12px 10px 12px}
+  #vue3d,#fiches{grid-column:2;grid-row:2;overflow:auto;min-height:0;margin:0 12px 10px 12px;display:none}
+  body[data-vue="3d"] #vue3d,body[data-vue="fiches"] #fiches{display:block}
+  body[data-vue="3d"] main>section:nth-child(2),body[data-vue="fiches"] main>section:nth-child(2){display:none}
+  .panel{display:none}
+  body[data-vue="vitrage"] .panel[data-p="vitrage"],body[data-vue="accessoires"] .panel[data-p="accessoires"],body[data-vue="installation"] .panel[data-p="installation"],body[data-vue="percage"] .panel[data-p="percage"],body[data-vue="pinces"] .panel[data-p="pinces"]{display:block}
+  #dessin,#plan,#perc,#ktc{height:calc(100vh - 215px);min-height:260px}
+  #cv3d{max-width:none;height:calc(100vh - 250px);min-height:280px}
+  #fiches .feuille{zoom:var(--z,1)}
+}
+@media screen and (max-width:900px),screen and (max-height:560px){
+  body{display:block;height:auto;overflow:auto}
+  main{display:block}
+  main>section:nth-child(1),main>section:nth-child(2),#vue3d,#fiches{margin:8px 12px;overflow:visible}
+  #dessin,#plan,#perc,#ktc{height:auto;min-height:0}
+  #cv3d{height:60vh}
+}
+.k40{display:none}
+body.kg40 .k40{display:block}
+.det{height:auto;grid-template-columns:repeat(auto-fit,minmax(55mm,1fr));grid-auto-rows:64mm}
+body.m2 #kgo,body.m2 [for=kgo]{display:none}
+</style>
+</head>
+<body data-vue="vitrage">
+<header>
+  <h1>Shopfront – calcul du vitrage</h1>
+  <p>Fixe gauche, porte double, fixe droit et imposte, avec les accessoires du catalogue KGA.</p>
+  <div class="modele">
+    <label>Modèle <select id="modele"><option value="1">Modèle 1 – Shopfront avec porte double</option><option value="2">Modèle 2 – Fixes uniquement</option><option value="3">Modèle 3 – Porte 1 vantail + fixes latéraux</option><option value="4">Modèle 4 – Porte double uniquement</option><option value="5">Modèle 5 – Porte simple</option><option value="6">Modèle 6 – Porte simple + imposte</option><option value="7">Modèle 7 – Porte double + imposte</option><option value="8">Modèle 8 – Porte simple + 1 fixe</option><option value="9">Modèle 9 – Porte double + 1 fixe</option><option value="10">Modèle 10 – Fixes + imposte continue</option><option value="11">Modèle 11 – Porte + fixe latéral + imposte (KG-40)</option></select></label>
+    <button onclick="enregistrer()">Enregistrer</button><button onclick="retablir()">Rétablir le modèle</button><span id="msgSave"></span>
+  </div>
+  <nav id="onglets"><button data-tab="vitrage" class="on">Vitrage</button><button data-tab="accessoires">Accessoires</button><button data-tab="installation">Installation</button><button data-tab="percage">Perçage</button><button data-tab="pinces">Pinces</button><button data-tab="3d">Vue 3D</button><button data-tab="fiches">Fiches A4</button></nav>
+</header>
+<main>
+  <section>
+    <h2>Données</h2>
+    <div class="grid">
+      <label for="proj">Projet / client</label><input id="proj" type="text" placeholder="nom">
+      <div class="sep">Cotes relevées (cm)</div>
+      <label for="L">Largeur de l'ouverture</label><input id="L" type="number" step="0.1" value="435">
+      <label for="H">Hauteur de l'ouverture</label><input id="H" type="number" step="0.1" value="257.4">
+      <label for="dw">Largeur d'un vantail</label><input id="dw" type="number" step="0.1" value="90">
+      <label for="dh">Hauteur d'un vantail</label><input id="dh" type="number" step="0.1" value="220">
+      <label for="impo">Imposte</label><select id="impo"><option value="O">oui</option><option value="N">non</option></select>
+      <label for="nL">Nombre de fixes à gauche</label><input id="nL" type="number" min="0" step="1" value="1">
+      <label for="nR">Nombre de fixes à droite</label><input id="nR" type="number" min="0" step="1" value="1">
+      <label for="nFix" class="m2only">Nombre de fixes</label><input id="nFix" class="m2only" type="number" min="1" step="1" value="3">
+      <label for="charn" class="m3only">Charnières (pivot) du vantail</label><select id="charn" class="m3only"><option value="G">à gauche</option><option value="D">à droite</option></select>
+      <label for="cote" class="coteonly">Côté du fixe</label><select id="cote" class="coteonly"><option value="G">à gauche</option><option value="D" selected>à droite</option></select>
+      <label for="hI10" class="m10only">Hauteur de l'imposte (cm)</label><input id="hI10" class="m10only" type="number" step="0.1" value="50">
+      <label for="aws">Largeurs des fixes (cm)</label><input id="aws" type="text" placeholder="auto">
+      <small>De gauche à droite, séparées par des virgules, décimales avec un point (ex. 120,150,130). Les fixes non renseignés se partagent la place restante à parts égales.</small>
+      <div class="sep">Jeux entre vitrages (mm)</div>
+      <label for="gPP">Porte / porte</label><input id="gPP" type="number" step="0.5" value="2">
+      <label for="gPA">Porte / fixe A</label><input id="gPA" type="number" step="0.5" value="5">
+      <label for="gPD">Porte / fixe D</label><input id="gPD" type="number" step="0.5" value="5">
+      <label for="gPI">Porte / imposte</label><input id="gPI" type="number" step="0.5" value="2">
+      <label for="gIF">Imposte / fixe</label><input id="gIF" type="number" step="0.5" value="2">
+      <label for="gFF">Fixe / fixe</label><input id="gFF" type="number" step="0.5" value="2">
+      <div class="sep">Jeux vitres / murs (mm)</div>
+      <label for="gM">Gauche, droite, haut, sol</label><input id="gM" type="number" step="0.5" value="4">
+      <label for="gPS">Porte / sol</label><input id="gPS" type="number" step="0.5" value="10">
+      <div class="sep">Accessoires</div>
+      <label for="ep">Épaisseur du verre (mm)</label><select id="ep"><option>10</option><option>12</option><option>15</option><option>19</option></select>
+      <label for="rs">Pivot de sol</label><select id="rs"><option>KG-3035</option><option>KG-4045</option><option>KG-7135</option></select>
+      <label for="lock">Serrure</label><select id="lock"><option value="E">KG-100K : un ensemble</option><option value="P">KG-100S + KG-100K séparées</option></select>
+      <label for="kgo">Orientation du KG-40</label><select id="kgo"><option value="V">grand côté vertical, petit côté horizontal</option><option value="B">barre en haut, branche vers le bas</option><option value="H">barre en bas, branche vers le haut</option></select>
+      <label for="sup">Support de porte</label><select id="sup"><option value="30">KG-30 (KG-502 sans imposte)</option><option value="40">KG-40</option></select>
+      <label for="poi">Poignée de porte</label><select id="poi"><option>KPH-101A</option><option>KPH-101B</option><option>KPH-102</option><option>KPH-114A</option><option>KPH-114B</option><option>KPH-112A</option></select>
+      <div class="sep m1">Perçage du verre (mm), à régler</div>
+      <label for="cL">Découpe d'angle : longueur totale</label><input id="cL" type="number" step="1" value="161">
+      <label for="cH">Découpe : trou depuis le bord du vantail</label><input id="cH" type="number" step="1" value="146">
+      <label for="cP">Découpe : longueur du palier</label><input id="cP" type="number" step="1" value="68">
+      <label for="ch">Découpe : hauteur du palier et du trou</label><input id="ch" type="number" step="1" value="36">
+      <label for="fx">Fixes côté porte : profondeur de l'entaille (AT, DT) ou distance des trous KG-40 au bord (mm)</label><input id="fx" type="number" step="1" value="36">
+      <label for="pd">Pivot : diamètre du trou</label><input id="pd" type="number" step="1" value="20">
+      <label for="hd">Poignée : distance du bord central</label><input id="hd" type="number" step="1" value="60">
+      <label for="hh">Poignée : hauteur du centre / sol</label><input id="hh" type="number" step="1" value="1000">
+      <label for="hdia">Poignée : diamètre des trous</label><input id="hdia" type="number" step="1" value="14">
+      <label for="hlen">Poignée KPH-112/114 : longueur (mm)</label><input id="hlen" type="number" step="1" value="900">
+      <label for="hent">Poignée KPH-112/114 : entraxe (mm)</label><input id="hent" type="number" step="1" value="580">
+      <label for="lh">Serrures : hauteur du centre / sol</label><input id="lh" type="number" step="1" value="1050">
+      <label for="lvS">Serrure mâle KG-100S sur le vantail</label><select id="lvS"><option selected>B</option><option>C</option></select>
+      <div class="sep m4h">Pinces KTC-10 sur les fixes</div>
+      <label for="nM">Pinces côté mur (par fixe)</label><input id="nM" type="number" min="0" step="1" value="2">
+      <label for="nT">Pinces en haut (par fixe)</label><input id="nT" type="number" min="0" step="1" value="2">
+      <label for="nB">Pinces en bas (par fixe)</label><input id="nB" type="number" min="0" step="1" value="2">
+      <label for="nJ">Pinces entre fixe et imposte (par jonction)</label><input id="nJ" type="number" min="0" step="1" value="1">
+      <label for="nF">Pinces entre deux fixes (par jonction, aux coins)</label><input id="nF" type="number" min="0" step="1" value="2">
+      <label for="ncW">Encoche de pince : largeur (mm)</label><input id="ncW" type="number" step="1" value="50">
+      <label for="ncD">Encoche de pince : profondeur (mm)</label><input id="ncD" type="number" step="1" value="25">
+      <label for="dK">Pince : bord du verre → axe du trou fraisé (mm)</label><input id="dK" type="number" step="0.5" value="12.5">
+      <label for="dKd">Pince : diamètre du trou fraisé (mm)</label><input id="dKd" type="number" step="0.5" value="10">
+      <label for="eK">Distance du coin à la 1re pince (mm)</label><input id="eK" type="number" step="1" value="150">
+    </div>
+  </section>
+  <section>
+    <h2>Schéma (cotes en cm)</h2>
+    <svg id="dessin" role="img" aria-label="Schéma du shopfront"></svg>
+    <div id="alerte" class="alert"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Vitre</th><th>Largeur mm</th><th>Hauteur mm</th><th>Largeur cm</th><th>Hauteur cm</th><th>Surface m²</th></tr></thead>
+        <tbody id="corps"></tbody>
+        <tfoot><tr><td colspan="5">Surface totale</td><td id="total"></td></tr></tfoot>
+      </table>
+    </div>
+    <h2 style="margin-top:20px">Accessoires</h2>
+    <p id="infoAcc" class="note"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="accTete"><th>Référence</th><th>Désignation</th><th>Quantité</th></tr></thead>
+        <tbody id="accCorps"></tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:20px">Catalogue des accessoires utilisés (KGA)</h2>
+    <div class="tablewrap"><table id="catTab"><thead><tr><th>Référence</th><th>Désignation</th><th>Caractéristiques du catalogue</th><th>Page</th></tr></thead><tbody id="catBody"></tbody></table></div>
+    <h2 style="margin-top:20px">Comparaison avec la liste Shop_front.xlsx</h2>
+    <p class="note">Liste standard de votre classeur, comparée à la nomenclature du modèle choisi. Équivalences admises : KGH-xx = KG-xx (selon l'épaisseur de verre) et « KH-20 » lu comme KG-20.</p>
+    <p class="note"><button onclick="$('sup').value='40';$('lock').value='E';afficher()">Aligner sur la liste (KG-40 en support, serrure en un jeu)</button></p>
+    <p class="note"><label>Configuration comparée <select id="cmp" style="width:auto"><option value="auto">selon le modèle</option><option>PORTE</option><option>PORTE + IMPOSTE</option><option>PORTE DOUBLE</option><option>PORTE DOUBLE + IMPOSTE</option></select></label></p>
+    <div class="tablewrap"><table id="cmpTab"><thead><tr><th>Désignation</th><th>Modèle</th><th>Qté liste</th><th>Qté outil</th><th>Écart</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+    <h2 style="margin-top:20px">Plan d'installation : vitrage et accessoires</h2>
+    <svg id="plan" role="img" aria-label="Plan d'installation du shopfront avec vitrage et accessoires"></svg>
+    <p class="note m2only">Vue de face. <span style="display:inline-block;width:12px;height:12px;background:#136f74;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px"></span>Pinces KTC-10, avec leurs encoches et trous fraisés dans le verre.</p>
+    <p class="note m1">Vue de face. <span style="display:inline-block;width:12px;height:12px;background:#9aa8a6;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;"></span>Platines KG-10 (bas) et KG-20 (haut), 164 × 51 mm. <span style="display:inline-block;width:12px;height:12px;background:#c9b46a;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px"></span>KG-30 sur l'imposte, au-dessus de chaque KG-20, avec sa platine logée dans l'entaille du fixe (AT, DT). <span style="display:inline-block;width:12px;height:12px;background:#fff;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;border-style:dashed;"></span>Pivot de sol KG-3035 sous la platine basse (repère, dimensions non données au catalogue). <span style="display:inline-block;width:12px;height:12px;background:#136f74;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;"></span>Pinces KTC-10. <span style="display:inline-block;width:12px;height:12px;background:#5d6f6d;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;"></span>Poignées. <span style="display:inline-block;width:12px;height:12px;background:#b3401f;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;"></span>Serrure mâle KG-100S et <span style="display:inline-block;width:12px;height:12px;background:#fff;border:1px solid #1d2b2a;vertical-align:-2px;margin-right:4px;border-color:#b3401f;"></span>serrure femelle KG-100K.</p>
+    <h2 style="margin-top:20px">Plan de perçage du verre</h2>
+    <svg id="perc" role="img" aria-label="Plan de perçage des vitres A, B, C, D et de l'imposte"></svg>
+    <div id="percAlerte" class="alert"></div>
+    <h3 class="m1" style="margin:14px 0 4px;font-size:15px">Découpe d'angle des pivots KG-10 (bas) et KG-20 (haut)</h3>
+    <svg id="detail" class="m1" role="img" aria-label="Détail de la découpe d'angle" style="max-width:640px"></svg>
+    <p class="note m1">La découpe part de l'angle du vantail (bord extérieur à gauche). Le KG-20 utilise le même gabarit, retourné en haut du vantail.</p>
+    <p class="note" id="notePerc">Vue de face. X : depuis le bord gauche de la vitre. Y : depuis le bord bas de la vitre. Les serrures KG-100S (mâle, carré plein) et KG-100K (femelle, carré vide) forment un ensemble : un élément sur chaque vantail, face à face au bord central. Les fixes côté porte ont une entaille (AT, DT) qui prolonge les découpes de l'imposte et de la porte et permet de poser le KG-30. Les encoches des pinces KTC-10 (contours bleu-vert) sont ménagées sur la tranche du verre, aux emplacements des pinces ; leur taille est à régler, le catalogue ne la donne pas. L'imposte reçoit les deux KG-30 avec la même découpe d'angle que les vantaux, à ses deux coins bas.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="percTete"><th>Vitre</th><th>Repère</th><th>Perçage</th><th>Ø mm</th><th>X mm</th><th>Y mm</th></tr></thead>
+        <tbody id="percCorps"></tbody>
+      </table>
+    </div>
+    <h2 class="k4" style="margin-top:20px">Pose des pinces KTC-10 sur les fixes et l'imposte</h2>
+    <svg id="ktc" role="img" aria-label="Pose des pinces KTC-10 sur les fixes A et D"></svg>
+    <p class="note k4">Vue de face. Les positions modifiables (cases à remplir) se règlent à la main, côté par côté ; les pinces d'angle fixe/imposte restent automatiques. Par défaut les pinces sont réparties le long de chaque côté, à la distance du coin indiquée pour la première et la dernière. X et Y sont mesurés depuis le coin bas gauche de chaque fixe. Entre deux fixes, les pinces sont placées aux coins de la jonction (en haut et en bas avec 2 pinces). Sur chaque fixe, la pince du haut la plus proche de l'imposte est à l'angle fixe/imposte (AK4 et DK3 avec les réglages par défaut). Les pinces entre fixe et imposte sont repérées sur les bords latéraux de l'imposte. Le catalogue ne donne pas les dimensions de la KTC-10 : les carrés sont des repères de position.</p>
+    <p class="note k4">Pinces retirées (repères séparés par des virgules) : <input id="rmK" type="text" value="A1K6,A1K4,A2K1,A2K3" style="width:300px;text-align:left"></p>
+    <button class="k4" onclick="resetK()">Rétablir les positions automatiques</button>
+    <div class="tablewrap k4">
+      <table>
+        <thead><tr id="ktcTete"><th>Vitre</th><th>Repère</th><th>Côté</th><th>X mm</th><th>Y mm</th><th>Bord → axe du trou (mm)</th><th></th></tr></thead>
+        <tbody id="ktcCorps"></tbody>
+      </table>
+    </div>
+    
+  </section>
+</main>
+<section id="vue3d">
+  <h2>Vue 3D</h2>
+  <div class="ctl3">
+    <label class="dr">Sens d'ouverture <select id="sens"><option value="1">vers l'extérieur</option><option value="-1">vers l'intérieur</option></select></label>
+    <button class="dr" data-o="B">Ouvrir B</button><button class="dr" data-o="C">Ouvrir C</button><button class="dr" data-o="BC">Ouvrir B et C</button><button class="dr" data-o="0">Fermer</button>
+    <label class="dr">Porte B <input type="range" id="aB" min="-90" max="90" value="0"></label>
+    <label class="dr">Porte C <input type="range" id="aC" min="-90" max="90" value="0"></label>
+    <label><input type="checkbox" id="acc3" checked> Accessoires</label>
+    <button data-v="f">Face</button><button data-v="p">Perspective</button><button data-v="h">Dessus</button>
+  </div>
+  <canvas id="cv3d" width="1100" height="560" aria-label="Vue 3D du shopfront"></canvas>
+  <p class="note">Glisser pour tourner, molette pour zoomer. Le curseur d'une porte va de −90° (vers l'intérieur) à +90° (vers l'extérieur) : les portes s'ouvrent dans les deux sens (va-et-vient). L'extérieur est le côté de la vue de face des plans. Les portes pivotent autour de leur bord extérieur (axe simplifié) et les dimensions des serrures, poignées et pinces sont indicatives. Les arcs au sol montrent le débattement des portes.</p>
+</section>
+<section id="fiches">
+  <div class="barre"><h2>Fiches d'impression (A4 paysage)</h2><button onclick="window.print()">Imprimer les 3 fiches</button></div>
+  <div class="feuille" id="f1">
+    <div class="cart"><b>Plan d'installation : vitrage et accessoires</b><span id="ci1"></span></div>
+    <div class="corps c1">
+      <svg id="plan1" role="img" aria-label="Plan d'installation avec cotation"></svg>
+      <div class="col">
+        <div><h3>Nomenclature des accessoires</h3>
+          <table class="tn"><thead><tr><th>N°</th><th>Désignation</th><th>Modèle</th><th>Qté</th></tr></thead><tbody id="nomBody"></tbody></table></div>
+        <div><h3>Vitrages</h3>
+          <table><thead><tr><th>Repère</th><th>L × H mm</th><th>Ép. mm</th><th>m²</th></tr></thead><tbody id="vitBody"></tbody><tfoot><tr><td colspan="3">Surface totale</td><td id="vitTot"></td></tr></tfoot></table></div>
+        <p class="note" id="notes1"></p>
+      </div>
+    </div>
+  </div>
+  <div class="feuille" id="f2">
+    <div class="cart"><b>Plan de perçage du verre</b><span id="ci2"></span></div>
+    <div class="corps c2">
+      <svg id="perc2" role="img" aria-label="Plan de perçage du verre"></svg>
+      <p class="leg" id="leg2"><span class="sq" style="border-color:#b3401f;border-radius:50%"></span>Perçage (cotes page 3)<span class="sq" style="border-color:#b3401f;border-style:dashed"></span>Découpe d'angle et entailles AT, DT pour les KG-10, KG-20, KG-30<span class="sq" style="border-color:#b3401f;background:#b3401f"></span>Serrure mâle KG-100S<span class="sq" style="border-color:#b3401f"></span>Serrure femelle KG-100K<span class="sq" style="border-color:#136f74"></span>Encoche et trou fraisé de pince KTC-10. Les vitres sont représentées écartées pour la lisibilité.</p>
+    </div>
+  </div>
+  <div class="feuille f3" id="f3">
+    <div class="cart"><b>Détails des découpes et perçages</b><span id="ci3"></span></div>
+    <div class="corps c3">
+      <div class="det"><svg id="detail3" role="img" aria-label="Détail de la découpe d'angle"></svg><svg id="enc3" role="img" aria-label="Détail d'une encoche de pince"></svg><svg id="det40" class="k40" role="img" aria-label="Détail du KG-40"></svg><div id="notes3" class="note"></div></div>
+      <div id="bPerc"><h3>Perçages</h3>
+        <table class="t3"><thead><tr><th>Vitre</th><th>Repère</th><th>Perçage</th><th>Ø mm</th><th>X mm</th><th>Y mm</th></tr></thead><tbody id="f3Perc"></tbody></table></div>
+      <div id="bEnc"><h3>Encoches des pinces KTC-10</h3>
+        <table class="t3"><thead><tr><th>Vitre</th><th>Repère</th><th>Encoche</th><th>Ø mm</th><th>X mm</th><th>Y mm</th></tr></thead><tbody id="f3Enc"></tbody></table></div>
+    </div>
+  </div>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+const champs = ['L','H','dw','dh','impo','nL','nR','nFix','charn','cote','hI10','rs','lock','sup','kgo','hlen','hent','aws','gPP','gPA','gPD','gPI','gIF','gFF','gM','gPS'];
+const n = id => parseFloat($(id).value);
+const r1 = v => Math.round(v * 10) / 10;
+const fmt = v => String(r1(v)).replace('.', ',');
+
+function calcul() {
+  const L = n('L') * 10, H = n('H') * 10;
+  let dw = n('dw') * 10, dh = n('dh') * 10;
+  const mod = $('modele').value;
+  if (mod === '4' || mod === '7') dw = (L - 2 * n('gM') - n('gPP')) / 2;
+  if (mod === '5' || mod === '6') dw = L - 2 * n('gM');
+  if (mod === '4' || mod === '5') dh = H - n('gM') - n('gPS');
+  const gPP = n('gPP'), gPA = n('gPA'), gPD = n('gPD'), gPI = n('gPI'), gIF = n('gIF'), gFF = n('gFF') || 0, gM = n('gM'), gPS = n('gPS');
+  if (mod === '2' || mod === '10') {
+    const k = Math.max(1, Math.floor(n('nFix')) || 1), dispo2 = L - 2 * gM - gFF * (k - 1);
+    const hI = mod === '10' ? (n('hI10') || 0) * 10 : 0, hF = H - 2 * gM - (hI ? hI + gIF : 0);
+    const sai = $('aws').value.split(/[;,]/).map(t => parseFloat(t) * 10);
+    const gv = Array.from({ length: k }, (_, i) => isNaN(sai[i]) ? null : sai[i]);
+    const sm = gv.reduce((a, b) => a + (b || 0), 0), lb = gv.filter(g => g === null).length;
+    const fx2 = []; let x2 = gM;
+    gv.forEach((g, j) => {
+      const w = g === null ? (dispo2 - sm) / lb : g, v = k === 1 ? 'A' : 'A' + (j + 1);
+      fx2.push({ v, nom: v + ' – fixe', x: x2, y: gM, w, h: hF, c: '#bfe3e4', side: 'M', murG: j === 0, murD: j === k - 1, porte: false });
+      x2 += w + gFF;
+    });
+    return { portes: false, nV: 0, leaves: [], L, H, dw: 0, dh: 0, hFixe: hF, hImp: hI, wImp: hI ? L - 2 * gM : 0, gM, gPS, gPI, hautPorte: hI ? gM + hF + gIF - gPI : 0, xB: 0, xC: 0, xI: gM, fixes: fx2, nL: k, nR: 0, ecart: lb === 0 ? dispo2 - sm : 0,
+      vitres: [...fx2, ...(hI ? [{ v: 'I', nom: 'Imposte', x: gM, y: gM + hF + gIF, w: L - 2 * gM, h: hI, c: '#9fd0d3' }] : [])] };
+  }
+  let nL = Math.max(0, Math.floor(n('nL')) || 0), nR = Math.max(0, Math.floor(n('nR')) || 0);
+  if (['4', '5', '6', '7'].includes(mod)) { nL = 0; nR = 0; }
+  if (['8', '9', '11'].includes(mod)) { nL = $('cote').value === 'G' ? 1 : 0; nR = 1 - nL; }
+  const nF = nL + nR;
+  const impOn = $('impo').value !== 'N';
+  const nV = ['3', '5', '6', '8', '11'].includes(mod) ? 1 : 2, leaves = nV === 2 ? ['B', 'C'] : [(mod === '11' ? $('cote').value : $('charn').value) === 'D' ? 'C' : 'B'];
+  const nomV = v => nV === 1 ? v + ' – vantail' : v + (v === 'B' ? ' – vantail gauche' : ' – vantail droit');
+  const zonePortes = nV === 2 ? 2 * dw + gPP : dw, gl = nL > 0 ? gPA : 0, gr = nR > 0 ? gPD : 0;
+  const dispo = L - 2 * gM - gl - gr - zonePortes - gFF * (Math.max(nL - 1, 0) + Math.max(nR - 1, 0));
+  const saisie = $('aws').value.split(/[;,]/).map(t => parseFloat(t) * 10);
+  const given = Array.from({ length: nF }, (_, i) => isNaN(saisie[i]) ? null : saisie[i]);
+  const somme = given.reduce((a, b) => a + (b || 0), 0), libres = given.filter(g => g === null).length;
+  const widths = given.map(g => g === null ? (dispo - somme) / libres : g);
+  const hFixe = H - 2 * gM, hautPorte = gPS + dh, hImp = H - gM - (hautPorte + gPI);
+  const fixes = [];
+  let x = gM;
+  for (let j = 0; j < nL; j++) {
+    const w = widths[j], v = nL === 1 ? 'A' : 'A' + (j + 1);
+    fixes.push({ v, nom: v + ' – fixe gauche', x, y: gM, w, h: hFixe, c: '#bfe3e4', side: 'G', murG: j === 0, murD: false, porte: j === nL - 1 });
+    x += w + (j < nL - 1 ? gFF : gPA);
+  }
+  const xB = x, xC = nV === 2 ? xB + dw + gPP : xB;
+  x = xC + dw + gr;
+  for (let j = 0; j < nR; j++) {
+    const w = widths[nL + j], v = nR === 1 ? 'D' : 'D' + (j + 1);
+    fixes.push({ v, nom: v + ' – fixe droit', x, y: gM, w, h: hFixe, c: '#bfe3e4', side: 'D', murG: false, murD: j === nR - 1, porte: j === 0 });
+    x += w + gFF;
+  }
+  const xI = nL > 0 ? fixes[nL - 1].x + fixes[nL - 1].w + gIF : gM;
+  const xIend = nR > 0 ? fixes[nL].x - gIF : L - gM;
+  const wImp = xIend - xI;
+  const G = fixes.filter(f => f.side === 'G'), Dr = fixes.filter(f => f.side === 'D');
+  return { portes: true, kg40: mod === '11', sup40: mod !== '11' && $('sup').value === '40', nV, leaves, femFixe: nV === 1 ? ((leaves[0] === 'C' ? fixes[nL - 1] : fixes[nL]) || null) : null, L, H, dw, dh, hFixe, hImp: impOn ? hImp : 0, wImp: impOn ? wImp : 0, gM, gPS, gPI, hautPorte, xB, xC, xI, fixes, nL, nR,
+    ecart: nF > 0 && libres === 0 ? dispo - somme : 0,
+    vitres: [
+      ...G,
+      ...leaves.map(v => ({ v, nom: nomV(v), x: v === 'B' ? xB : xC, y: gPS, w: dw, h: dh, c: '#a9d9c9' })),
+      ...Dr,
+      ...(impOn ? [{ v: 'I', nom: 'Imposte', x: xI, y: hautPorte + gPI, w: wImp, h: hImp, c: '#9fd0d3' }] : [])
+    ] };
+}
+
+function afficher() {
+  const R = calcul();
+  const pb = [];
+  if (R.vitres.some(v => !(v.w > 0) || !(v.h > 0))) pb.push('Une vitre a une dimension nulle ou négative : vérifiez les cotes et les jeux.');
+  if (Math.abs(R.ecart) > 0.5) pb.push('Les largeurs saisies ne remplissent pas l\'ouverture : écart de ' + fmt(R.ecart) + ' mm.');
+  $('alerte').textContent = pb.join(' ');
+
+  const pad = R.L * 0.05, fs = R.L / 38;
+  const vw = R.L + 2 * pad, vh = R.H + 2 * pad;
+  let s = `<rect x="${pad}" y="${pad}" width="${R.L}" height="${R.H}" fill="none" stroke="#8a9b99" stroke-width="${fs/10}" stroke-dasharray="${fs/2} ${fs/3}"/>`;
+  R.vitres.forEach(v => {
+    if (!(v.w > 0) || !(v.h > 0)) return;
+    const X = pad + v.x, Y = pad + R.H - (v.y + v.h);
+    const lettre = v.v === 'I' ? 'Imp.' : v.v;
+    const grand = v.h > R.H * 0.3;
+    s += `<rect x="${X}" y="${Y}" width="${v.w}" height="${v.h}" fill="${v.c}" stroke="#136f74" stroke-width="${fs/8}"/>`;
+    s += `<text x="${X + v.w/2}" y="${Y + v.h/2 - (grand ? 0 : fs*0.05)}" font-size="${grand ? fs*3 : fs*1.1}" text-anchor="middle" dominant-baseline="middle" fill="#1d2b2a">${lettre}</text>`;
+    s += `<text x="${X + v.w/2}" y="${Y + v.h/2 + (grand ? fs*2.2 : fs*1.2)}" font-size="${fs*0.9}" text-anchor="middle" fill="#1d2b2a">${fmt(v.w/10)} × ${fmt(v.h/10)}</text>`;
+  });
+  s += `<text x="${pad + R.L/2}" y="${pad - fs*0.5}" font-size="${fs}" text-anchor="middle" fill="#5d6f6d">${fmt(R.L/10)}</text>`;
+  s += `<text x="${pad - fs*0.5}" y="${pad + R.H/2}" font-size="${fs}" text-anchor="middle" fill="#5d6f6d" transform="rotate(-90 ${pad - fs*0.5} ${pad + R.H/2})">${fmt(R.H/10)}</text>`;
+  const svg = $('dessin');
+  svg.setAttribute('viewBox', `0 ${-fs} ${vw} ${vh + fs}`);
+  svg.innerHTML = s;
+
+  let tot = 0, h = '';
+  R.vitres.forEach(v => {
+    const m2 = Math.max(0, v.w) * Math.max(0, v.h) / 1e6; tot += m2;
+    h += `<tr><td>${v.nom}</td><td>${fmt(v.w)}</td><td>${fmt(v.h)}</td><td>${fmt(v.w/10)}</td><td>${fmt(v.h/10)}</td><td>${m2.toFixed(3).replace('.', ',')}</td></tr>`;
+  });
+  $('corps').innerHTML = h;
+  $('total').textContent = tot.toFixed(3).replace('.', ',');
+  accessoires(R);
+  percages(R);
+  poseKTC(R);
+  planInstall(R);
+  feuilles(R);
+  compareSF(R);
+  const has = v => R.leaves.includes(v), disp = (e, on) => { if (e) e.style.display = on ? '' : 'none'; };
+  disp(document.querySelector('#vue3d [data-o=B]'), has('B')); disp(document.querySelector('#vue3d [data-o=C]'), has('C'));
+  disp(document.querySelector('#vue3d [data-o=BC]'), R.leaves.length === 2);
+  disp($('aB').parentNode, has('B')); disp($('aC').parentNode, has('C'));
+  R3 = R; draw3d();
+}
+function percages(R) {
+  const dw = R.dw, dh = R.dh, H = R.hFixe, bw = R.portes ? R.dw : R.fixes[0].w, gap = bw * 0.14, pad = bw * 0.12, fs = H / 42;
+  const cL = n('cL'), cH = n('cH'), cP = n('cP'), ch = n('ch'), pd = n('pd'), hd = n('hd'), hdia = n('hdia');
+  const px = cH, py = ch, fx = n('fx'), ncW = n('ncW') || 0, ncD = n('ncD') || 0;
+  const hh = n('hh') - R.gPS, lh = n('lh') - R.gPS;
+  const E = hand().ent;
+  const fp = f => ({ v: f.v, nom: f.nom, w: f.w, h: H, off: R.gM, c: '#bfe3e4', fixe: f });
+  const panes = !R.portes ? [...R.fixes.map(fp), ...(R.wImp > 0 ? [{ v: 'I', nom: 'Imposte', w: R.wImp, h: R.hImp, off: R.hautPorte + R.gPI, c: '#9fd0d3' }] : [])] : [
+    ...R.fixes.filter(f => f.side === 'G').map(fp),
+    ...R.vitres.filter(q => R.leaves.includes(q.v)).map(q => ({ v: q.v, nom: q.nom, w: dw, h: dh, off: R.gPS, c: '#a9d9c9' })),
+    ...R.fixes.filter(f => f.side === 'D').map(fp),
+    { v: 'I', nom: 'Imposte', w: R.wImp, h: R.hImp, off: R.hautPorte + R.gPI, c: '#9fd0d3' }
+  ];
+  const pane = v => panes.find(q => q.v === v);
+  const gapV = H * 0.025, base = fs * 3 + R.H + gapV, ox = {}, yb = {};
+  let cx = pad;
+  panes.filter(p => p.v !== 'I').forEach(p => { ox[p.v] = cx; cx += p.w + gap; yb[p.v] = base - p.off; });
+  if (R.portes) { ox.I = (ox[R.leaves[0]] + ox[R.leaves[R.leaves.length - 1]] + dw) / 2 - R.wImp / 2; yb.I = base - (R.hautPorte + R.gPI + gapV); }
+  else if (R.wImp > 0) { const fl = R.fixes, lf = fl[fl.length - 1]; ox.I = (ox[fl[0].v] + ox[lf.v] + lf.w) / 2 - R.wImp / 2; yb.I = base - (R.hautPorte + R.gPI + gapV); }
+  const yF = R.gPS + dh - ch - R.gM, desF = 'Trou au niveau du KG-20 (croisement imposte, porte, fixe)';
+  const pts = [], ent = [];
+  panes.forEach(p => {
+    const v = p.v, nom = p.nom;
+    if ((R.kg40 || R.sup40) && p.fixe && p.fixe.porte && (R.nV === 2 || (p.fixe.side === 'G') === (R.leaves[0] === 'B'))) {
+      const G = p.fixe.side === 'G', ancien = R.kg40 && $('kgo').value === 'H', sg = ancien ? -1 : 1, yc = (ancien ? R.hautPorte : R.hautPorte + R.gPI) - R.gM;
+      pts.push({ v, nom, code: v + 'T1', des: 'Trou KG-40 sur le fixe, au niveau du trou du pivot (37 mm du bord du vitrage)', d: pd, x: G ? p.w - fx : fx, y: yc + sg * 37 });
+      pts.push({ v, nom, code: v + 'T2', des: 'Trou KG-40 sur le fixe, 73 mm plus loin (36 mm au-delà du bord)', d: pd, x: G ? p.w - fx : fx, y: yc - sg * 36 });
+    }
+    if (!R.kg40 && !R.sup40 && p.fixe && p.fixe.porte && R.wImp > 0 && R.hImp > 0 && (R.nV === 2 || (p.fixe.side === 'G') === (R.leaves[0] === 'B'))) {
+      const G = p.fixe.side === 'G';
+      ent.push({ v, code: v + 'T', a: G ? 'I1 et B2' : 'I2 et C2', x0: G ? p.w - fx : 0, x1: G ? p.w : fx, y0: R.gPS + dh - ch - R.gM, y1: R.hautPorte + R.gPI + ch - R.gM });
+    }
+    if (v === 'B' || v === 'C') {
+      const m = v === 'C', ext = x => m ? dw - x : x, xh = m ? hd : dw - hd;
+      pts.push({ v, nom, code: v + '1', des: 'Pivot bas (KG-10)', d: pd, x: ext(px), y: py });
+      pts.push({ v, nom, code: v + '2', des: 'Pivot haut (KG-20)', d: pd, x: ext(px), y: dh - py });
+      pts.push({ v, nom, code: v + '3', des: 'Poignée, trou haut', d: hdia, x: xh, y: hh + E / 2 });
+      pts.push({ v, nom, code: v + '4', des: 'Poignée, trou bas', d: hdia, x: xh, y: hh - E / 2 });
+      if ((R.nV === 1 ? true : $('lvS').value === v)) pts.push({ v, nom, code: v + '5', des: 'Serrure mâle KG-100S (gabarit du fabricant)', d: null, x: m ? 0 : dw, y: lh });
+      if (R.nV === 1) {
+        const fa = m ? R.fixes[R.nL - 1] : R.fixes[R.nL];
+        if (fa) pts.push({ v: fa.v, nom: fa.nom, code: fa.v + '6', des: 'Serrure femelle KG-100K sur le fixe (gabarit du fabricant)', d: null, x: m ? fa.w : 0, y: n('lh') - R.gM });
+      }
+      if (R.nV === 2 && $('lvS').value !== v) pts.push({ v, nom, code: v + '6', des: 'Serrure femelle KG-100K (gabarit du fabricant)', d: null, x: m ? 0 : dw, y: lh });
+    }
+    if (v === 'I' && p.w > 0 && p.h > 0) {
+      if (!R.kg40 && (R.nV === 2 || R.leaves[0] === 'B')) pts.push({ v, nom, code: 'I1', des: 'Support de porte KG-30, côté gauche', d: pd, x: px, y: py });
+      if (!R.kg40 && (R.nV === 2 || R.leaves[0] === 'C')) pts.push({ v, nom, code: 'I2', des: 'Support de porte KG-30, côté droit', d: pd, x: p.w - px, y: py });
+    }
+  });
+  const kp = ktcPoints(R);
+  const nr = t => {
+    const q = pane(t.v), W = ncW / 2;
+    if (t.e === 'L') return [0, Math.max(0, t.c - W), ncD, Math.min(q.h, t.c + W)];
+    if (t.e === 'R') return [q.w - ncD, Math.max(0, t.c - W), q.w, Math.min(q.h, t.c + W)];
+    if (t.e === 'T') return [Math.max(0, t.c - W), q.h - ncD, Math.min(q.w, t.c + W), q.h];
+    return [Math.max(0, t.c - W), 0, Math.min(q.w, t.c + W), ncD];
+  };
+  const hp = (t, d) => {
+    const [x0, y0, x1, y1] = nr(t), q = pane(t.v);
+    if (t.e === 'L') return [d, (y0 + y1) / 2];
+    if (t.e === 'R') return [q.w - d, (y0 + y1) / 2];
+    if (t.e === 'T') return [(x0 + x1) / 2, q.h - d];
+    return [(x0 + x1) / 2, d];
+  };
+  const dKd = n('dKd') || 0;
+  let s = '';
+  panes.forEach(p => {
+    if (!(p.w > 0) || !(p.h > 0)) return;
+    s += `<rect x="${ox[p.v]}" y="${yb[p.v] - p.h}" width="${p.w}" height="${p.h}" fill="${p.c}" stroke="#136f74" stroke-width="${fs/8}"/>`;
+    s += `<text x="${ox[p.v] + p.w/2}" y="${p.v === 'I' ? yb.I - p.h - fs * 0.5 : (R.portes && R.leaves.includes(p.v) ? yb[p.v] - p.h + fs * 3.2 : (!R.portes && R.wImp > 0 && p.v !== 'I' ? yb[p.v] - p.h + fs * 4.4 : fs * 1.5))}" font-size="${fs*1.2}" text-anchor="middle" fill="#1d2b2a">${p.v === 'I' ? 'Imposte' : p.v} : ${fmt(p.w/10)} × ${fmt(p.h/10)} cm</text>`;
+  });
+  const coins = (!R.portes ? [] : [['B', false, true], ['B', false, false], ['C', true, true], ['C', true, false], ['I', false, true], ['I', true, true]]).filter(c => c[0] === 'I' ? (!R.kg40 && (R.nV === 2 || c[1] === (R.leaves[0] === 'C'))) : R.leaves.includes(c[0]));
+  coins.forEach(([v, m, bas]) => {
+    const q = pane(v);
+    if (!(q.w > 0)) return;
+    const P = (a, b) => (ox[v] + (m ? q.w - a : a)) + ' ' + (bas ? yb[v] - b : yb[v] - q.h + b);
+    const d = (cL - cP) / 2;
+    s += `<path d="M${P(0, 0)} L${P(0, ch)} L${P(cP, ch)} C${P(cP + d, ch)} ${P(cL - d, 0)} ${P(cL, 0)} Z" fill="#fafcfc" stroke="#b3401f" stroke-width="${fs/10}" stroke-dasharray="${fs/3} ${fs/4}"/>`;
+  });
+  ent.forEach(e => {
+    s += `<rect x="${ox[e.v] + e.x0}" y="${yb[e.v] - e.y1}" width="${e.x1 - e.x0}" height="${e.y1 - e.y0}" fill="#fafcfc" stroke="#b3401f" stroke-width="${fs/10}" stroke-dasharray="${fs/3} ${fs/4}"/>`;
+    s += `<text x="${ox[e.v] + (e.x0 === 0 ? e.x1 + fs * 0.4 : e.x0 - fs * 0.4)}" y="${yb[e.v] - (e.y0 + e.y1) / 2 + fs * 0.3}" font-size="${fs*0.8}" text-anchor="${e.x0 === 0 ? 'start' : 'end'}" fill="#b3401f">${e.code}</text>`;
+  });
+  kp.forEach(p => p.nt.forEach((t, k) => {
+    if (!pane(t.v)) return;
+    const [x0, y0, x1, y1] = nr(t);
+    s += `<rect x="${ox[t.v] + x0}" y="${yb[t.v] - y1}" width="${x1 - x0}" height="${y1 - y0}" fill="#fafcfc" stroke="#136f74" stroke-width="${fs/10}"/>`;
+    const [hx, hy] = hp(t, p.dist);
+    s += `<circle cx="${ox[t.v] + hx}" cy="${yb[t.v] - hy}" r="${Math.max(dKd / 2, fs * 0.28)}" fill="#fff" stroke="#136f74" stroke-width="${fs/12}"/>`;
+    if (k > 0) return;
+    let lx, ly, an = 'middle';
+    if (t.e === 'L') { lx = x1 + fs * 0.3; ly = (y0 + y1) / 2 - fs * 0.25; an = 'start'; }
+    else if (t.e === 'R') { lx = x0 - fs * 0.3; ly = (y0 + y1) / 2 - fs * 0.25; an = 'end'; }
+    else if (t.e === 'T') { lx = (x0 + x1) / 2; ly = y0 - fs * 0.9; }
+    else { lx = (x0 + x1) / 2; ly = y1 + fs * 0.4; }
+    s += `<text x="${ox[t.v] + lx}" y="${yb[t.v] - ly}" font-size="${fs*0.6}" text-anchor="${an}" fill="#136f74">${p.code}</text>`;
+  }));
+  pts.forEach(p => {
+    const X = ox[p.v] + p.x, Y = yb[p.v] - p.y, r = Math.max((p.d || 0) / 2, fs * 0.4);
+    if (p.d === null) s += `<rect x="${X - fs*0.5}" y="${Y - fs*0.5}" width="${fs}" height="${fs}" fill="${p.code.endsWith('5') ? '#b3401f' : '#fff'}" stroke="#b3401f" stroke-width="${fs/8}"/>`;
+    else s += `<circle cx="${X}" cy="${Y}" r="${r}" fill="#fff" stroke="#b3401f" stroke-width="${fs/8}"/><path d="M${X-r*1.5} ${Y}H${X+r*1.5}M${X} ${Y-r*1.5}V${Y+r*1.5}" stroke="#b3401f" stroke-width="${fs/16}"/>`;
+    const left = p.x > pane(p.v).w / 2;
+    s += `<text x="${X + (left ? -fs*1.1 : fs*1.1)}" y="${Y + fs*0.3}" font-size="${fs*0.8}" text-anchor="${left ? 'end' : 'start'}" fill="#b3401f">${p.code}</text>`;
+  });
+  ['perc', 'perc2'].forEach(id => { $(id).setAttribute('viewBox', `0 0 ${cx - gap + pad} ${base + fs}`); $(id).innerHTML = s; });
+  $('percAlerte').textContent = pts.some(p => p.x < 0 || p.x > pane(p.v).w || p.y < 0 || p.y > pane(p.v).h) ? 'Un perçage sort de la vitre : ajustez les cotes.' : '';
+  detail(cL, cH, cP, ch, pd);
+  encocheDetail();
+  const rowsH = pts.map(p => `<tr><td>${p.nom}</td><td>${p.code}</td><td>${p.des}</td><td>${p.d === null ? '–' : fmt(p.d)}</td><td>${fmt(p.x)}</td><td>${fmt(p.y)}</td></tr>`);
+  ent.forEach(e => rowsH.push(`<tr><td>${pane(e.v).nom}</td><td>${e.code}</td><td>Entaille ${fmt(e.x1 - e.x0)} × ${fmt(e.y1 - e.y0)} mm pour le KG-30 (entre les points ${e.a})</td><td>–</td><td>${fmt((e.x0 + e.x1) / 2)}</td><td>${fmt((e.y0 + e.y1) / 2)}</td></tr>`));
+  const rowsN = [];
+  kp.forEach(p => p.nt.forEach(t => {
+    const q = pane(t.v);
+    if (!q) return;
+    const [x0, y0, x1, y1] = nr(t);
+    const [hx, hy] = hp(t, p.dist);
+    rowsN.push(`<tr><td>${q.nom}</td><td>${p.code}</td><td>Encoche ${fmt(x1 - x0)} × ${fmt(y1 - y0)} mm + trou fraisé, axe à ${fmt(p.dist)} du bord</td><td>${fmt(dKd)}</td><td>${fmt(hx)}</td><td>${fmt(hy)}</td></tr>`);
+  }));
+  $('percCorps').innerHTML = rowsH.concat(rowsN).join('');
+  $('f3Perc').innerHTML = rowsH.join('');
+  $('f3Enc').innerHTML = rowsN.join('');
+}
+function detail(cL, cH, cP, ch, pd) {
+  const fs = 5.5, Yb = 12 + ch + 25, X = a => 14 + a, Y = b => Yb - b, d = (cL - cP) / 2;
+  const dl = (x1, x2, y, t) => `<path d="M${x1} ${y}H${x2}M${x1} ${y-2}V${y+2}M${x2} ${y-2}V${y+2}" stroke="#5d6f6d" stroke-width=".4"/><text x="${(x1+x2)/2}" y="${y-1.5}" font-size="${fs}" text-anchor="middle" fill="#1d2b2a">${t}</text>`;
+  let g = `<rect x="14" y="${Y(ch + 25)}" width="${cL + 10}" height="${ch + 25}" fill="#a9d9c9" stroke="#136f74" stroke-width=".6"/>`;
+  g += `<path d="M${X(0)} ${Y(0)} L${X(0)} ${Y(ch)} L${X(cP)} ${Y(ch)} C${X(cP + d)} ${Y(ch)} ${X(cL - d)} ${Y(0)} ${X(cL)} ${Y(0)} Z" fill="#fafcfc" stroke="#b3401f" stroke-width=".6" stroke-dasharray="2 1.5"/>`;
+  g += `<circle cx="${X(cH)}" cy="${Y(ch)}" r="${pd/2}" fill="#fafcfc" stroke="#b3401f" stroke-width=".6"/><path d="M${X(cH)-pd*.8} ${Y(ch)}H${X(cH)+pd*.8}M${X(cH)} ${Y(ch)-pd*.8}V${Y(ch)+pd*.8}" stroke="#b3401f" stroke-width=".3"/>`;
+  g += `<text x="${X(cH) + pd}" y="${Y(ch) - pd * 0.9}" font-size="${fs}" fill="#b3401f">⌀${fmt(pd)}</text>`;
+  g += `<text x="${X(cP / 2)}" y="${Y(ch / 2) + 2}" font-size="${fs}" text-anchor="middle" fill="#5d6f6d">R80 puis R55</text>`;
+  g += dl(X(0), X(cL), Yb + 10, cL) + dl(X(0), X(cH), Yb + 20, cH) + dl(X(0), X(cP), Yb + 30, cP);
+  const xv = X(cL + 10) + 8;
+  g += `<path d="M${xv} ${Y(ch)}V${Y(0)}M${xv - 2} ${Y(ch)}H${xv + 2}M${xv - 2} ${Y(0)}H${xv + 2}" stroke="#5d6f6d" stroke-width=".4"/><text x="${xv + 3}" y="${Y(ch/2) + 2}" font-size="${fs}" fill="#1d2b2a">${ch}</text>`;
+  ['detail', 'detail3'].forEach(id => { $(id).setAttribute('viewBox', `0 0 ${cL + 50} ${Yb + 36}`); $(id).innerHTML = g; });
+}
+function setK(c, v) { if (v === '') delete ovK[c]; else ovK[c] = parseFloat(v); afficher(); }
+function retirerK(c) { const el = $('rmK'), l = el.value.split(/[;,\s]+/).filter(Boolean); if (!l.includes(c)) l.push(c); el.value = l.join(','); afficher(); }
+function setD(c, v) { if (v === '') delete ovD[c]; else ovD[c] = parseFloat(v); afficher(); }
+function resetK() { Object.keys(ovK).forEach(k => delete ovK[k]); afficher(); }
+function ktcPoints(R) {
+  const nM = n('nM'), nT = n('nT'), nB = n('nB'), nJ = n('nJ'), nFJ = n('nF'), eK = n('eK');
+  const rep = (len, k) => {
+    if (!(k > 0)) return [];
+    if (k === 1) return [len / 2];
+    const e = Math.min(isNaN(eK) ? 0 : eK, len / 2);
+    return Array.from({ length: k }, (_, i) => e + i * (len - 2 * e) / (k - 1));
+  };
+  const out = [], F = R.fixes;
+  const rm = new Set($('rmK').value.split(/[;,\s]+/).map(t => t.toUpperCase()).filter(Boolean));
+  F.forEach((f, idx) => {
+    let i = 0;
+    const add = (cote, x, y, angle, mk, drop) => {
+      const code = f.v + 'K' + (++i), ax = cote === 'haut' || cote === 'bas';
+      if (drop || rm.has(code.toUpperCase())) return;
+      const ov = angle ? undefined : ovK[code];
+      if (ov !== undefined && !isNaN(ov)) { if (ax) x = ov; else y = ov; }
+      out.push({ v: f.v, code, cote, x, y, angle: !!angle, edit: !angle, axe: ax ? 'x' : 'y', ax: f.x + x, ay: R.gM + y, dist: ovD[code] !== undefined && !isNaN(ovD[code]) ? ovD[code] : n('dK'), nt: mk(x, y) });
+    };
+    if (f.murG) rep(R.hFixe, nM).forEach(y => add('côté mur', 0, y, false, (x, y) => [{ v: f.v, e: 'L', c: y }]));
+    if (f.murD) rep(R.hFixe, nM).forEach(y => add('côté mur', f.w, y, false, (x, y) => [{ v: f.v, e: 'R', c: y }]));
+    rep(f.w, nT).forEach((x0, j, arr) => {
+      const imp = f.porte && (f.side === 'G' ? j === arr.length - 1 : j === 0);
+      add('haut', imp ? (f.side === 'G' ? f.w : 0) : x0, R.hFixe, imp, x => !R.portes && R.wImp > 0 ? [{ v: f.v, e: 'T', c: x }, { v: 'I', e: 'B', c: f.x + x - R.xI }] : imp && R.wImp > 0 && R.hImp > 0 ? [{ v: f.v, e: 'T', c: x }, { v: 'I', e: 'T', c: f.side === 'G' ? 0 : R.wImp }] : [{ v: f.v, e: 'T', c: x }], !R.portes && arr.length > 1 && ((j === 0 && idx > 0) || (j === arr.length - 1 && idx < F.length - 1)));
+    });
+    rep(f.w, nB).forEach((x, j, arr) => add('bas', x, 0, false, x => [{ v: f.v, e: 'B', c: x }], !R.portes && arr.length > 1 && ((j === 0 && idx > 0) || (j === arr.length - 1 && idx < F.length - 1))));
+    const nx = F[idx + 1];
+    if (nx && nx.side === f.side) (nFJ === 1 ? [R.hFixe] : nFJ > 1 ? Array.from({ length: nFJ }, (_, q) => q * R.hFixe / (nFJ - 1)) : []).forEach(y => add('jonction fixes', f.w, y, false, (x, y) => y >= R.hFixe && !R.portes && R.wImp > 0 ? [{ v: f.v, e: 'R', c: y }, { v: nx.v, e: 'L', c: y }, { v: 'I', e: 'B', c: (f.x + f.w + nx.x) / 2 - R.xI }] : [{ v: f.v, e: 'R', c: y }, { v: nx.v, e: 'L', c: y }]));
+  });
+  if (!R.portes && R.wImp > 0 && R.hImp > 0) {
+    let i = 0;
+    const yI = R.hautPorte + R.gPI;
+    const pushI = (cote, x, y, nt) => {
+      const code = 'IK' + (++i), ax = cote === 'haut';
+      if (rm.has(code)) return;
+      const ov = ovK[code];
+      if (ov !== undefined && !isNaN(ov)) { if (ax) x = ov; else y = ov; }
+      out.push({ v: 'I', code, cote, x, y, angle: false, edit: true, axe: ax ? 'x' : 'y', ax: R.xI + x, ay: yI + y, dist: ovD[code] !== undefined && !isNaN(ovD[code]) ? ovD[code] : n('dK'), nt: nt(x, y) });
+    };
+    rep(R.hImp, nM).forEach(y => pushI('côté mur', 0, y, (x, y) => [{ v: 'I', e: 'L', c: y }]));
+    rep(R.hImp, nM).forEach(y => pushI('côté mur', R.wImp, y, (x, y) => [{ v: 'I', e: 'R', c: y }]));
+    rep(R.wImp, nT).forEach(x => pushI('haut', x, R.hImp, x => [{ v: 'I', e: 'T', c: x }]));
+  }
+  if (R.portes && R.wImp > 0 && R.hImp > 0) {
+    let i = 0;
+    const yI = R.hautPorte + R.gPI;
+    [[R.nL > 0 ? F[R.nL - 1] : null, 0, 'L', 'R'], [R.nR > 0 ? F[R.nL] : null, R.wImp, 'R', 'L']].forEach(([fa, x, eI, eF]) => {
+      if (!fa) return;
+      rep(R.hImp, nJ).forEach(y0 => {
+        const code = 'IK' + (++i);
+        if (rm.has(code)) return;
+        const ov = ovK[code], y = ov !== undefined && !isNaN(ov) ? ov : y0;
+        out.push({ v: 'I', code, cote: 'jonction fixe ' + fa.v, x, y, angle: false, edit: true, axe: 'y', dist: ovD[code] !== undefined && !isNaN(ovD[code]) ? ovD[code] : n('dK'), ax: R.xI + x, ay: yI + y,
+          nt: [{ v: 'I', e: eI, c: y }, { v: fa.v, e: eF, c: yI + y - R.gM }] });
+      });
+    });
+  }
+  return out;
+}
+function poseKTC(R) {
+  const pts = ktcPoints(R), H = R.hFixe, gap = R.L * 0.04, pad = R.L * 0.05, fs = H / 45;
+  const mk = f => ({ v: f.v, nom: f.v, w: f.w, h: H, y0: R.gM });
+  const panes = !R.portes ? [...R.fixes.map(mk), ...(R.wImp > 0 ? [{ v: 'I', nom: 'Imposte', w: R.wImp, h: R.hImp, y0: R.hautPorte + R.gPI }] : [])] : [
+    ...R.fixes.filter(f => f.side === 'G').map(mk),
+    { v: 'I', nom: 'Imposte', w: R.wImp, h: R.hImp, y0: R.hautPorte + R.gPI },
+    ...R.fixes.filter(f => f.side === 'D').map(mk)
+  ];
+  const base = fs * 3 + R.H, ox = {}, yb = {};
+  let cx = pad;
+  panes.forEach(p => { ox[p.v] = cx; cx += p.w + gap; yb[p.v] = base - p.y0; });
+  let s = '';
+  panes.forEach(p => {
+    if (!(p.w > 0) || !(p.h > 0)) return;
+    s += `<rect x="${ox[p.v]}" y="${yb[p.v] - p.h}" width="${p.w}" height="${p.h}" fill="${p.v === 'I' ? '#9fd0d3' : '#bfe3e4'}" stroke="#136f74" stroke-width="${fs/8}"/>`;
+    s += `<text x="${ox[p.v] + p.w/2}" y="${fs * 1.5}" font-size="${fs*1.2}" text-anchor="middle" fill="#1d2b2a">${p.nom} : ${fmt(p.w/10)} × ${fmt(p.h/10)} cm</text>`;
+  });
+  pts.forEach(p => {
+    const X = ox[p.v] + p.x, Y = yb[p.v] - p.y, k = fs * 1.1;
+    let lx = X, ly = Y, anc = 'middle';
+    if (p.angle) { anc = p.x === 0 ? 'start' : 'end'; lx = p.x === 0 ? X + k * 0.9 : X - k * 0.9; ly = Y + k * 1.7; }
+    else if (p.cote === 'haut') ly = Y + k * 1.7;
+    else if (p.cote === 'bas') ly = Y - k * 0.9;
+    else { anc = p.x === 0 ? 'start' : 'end'; lx = p.x === 0 ? X + k * 0.9 : X - k * 0.9; ly = Y + fs * 0.3; }
+    s += `<rect x="${X - k/2}" y="${Y - k/2}" width="${k}" height="${k}" fill="#136f74"/><text x="${lx}" y="${ly}" font-size="${fs*0.75}" text-anchor="${anc}" fill="#1d2b2a">${p.code}</text>`;
+  });
+  $('ktc').setAttribute('viewBox', `0 0 ${cx - gap + pad} ${base + fs}`);
+  $('ktc').innerHTML = s;
+  const inp = (c, v) => `<input type="number" step="1" value="${r1(v)}" onchange="setK('${c}', this.value)">`;
+  $('ktcCorps').innerHTML = pts.map(p => `<tr><td>${p.v === 'I' ? 'Imposte' : p.v}</td><td>${p.code}</td><td>${p.cote}${p.angle ? ' (angle fixe/imposte)' : ''}${p.cote === 'jonction fixes' && (p.y === 0 || p.y === R.hFixe) ? ' (angle)' : ''}</td><td>${p.edit && p.axe === 'x' ? inp(p.code, p.x) : fmt(p.x)}</td><td>${p.edit && p.axe === 'y' ? inp(p.code, p.y) : fmt(p.y)}</td><td><input type="number" step="0.5" value="${r1(p.dist)}" onchange="setD('${p.code}', this.value)"></td><td><button class="mini" onclick="retirerK('${p.code}')">Retirer</button></td></tr>`).join('');
+}
+function planInstall(R) {
+  const num = k => accKeys(R).indexOf(k) + 1;
+  const { L, H, dw, dh, gM, gPS } = R, fs = L / 75, padX = fs * 9, padT = fs * 8, padB = fs * 11, sw = fs / 9;
+  const X = x => padX + x, Y = y => padT + H - y;
+  const rect = (x, y, w, h, fill, stroke, dash) => `<rect x="${X(x)}" y="${Y(y + h)}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${fs/2} ${fs/3}"` : ''}/>`;
+  const txt = (x, y, t, o = {}) => `<text x="${X(x)}" y="${Y(y)}" font-size="${o.s || fs}" text-anchor="${o.a || 'middle'}" fill="${o.c || '#1d2b2a'}"${o.r ? ` transform="rotate(-90 ${X(x)} ${Y(y)})"` : ''}>${t}</text>`;
+  const dimH = (x1, x2, y, t) => `<path d="M${X(x1)} ${Y(y)}H${X(x2)}M${X(x1)} ${Y(y) - fs*0.5}V${Y(y) + fs*0.5}M${X(x2)} ${Y(y) - fs*0.5}V${Y(y) + fs*0.5}" stroke="#5d6f6d" stroke-width="${sw}"/>` + txt((x1 + x2) / 2, y + fs * 0.45, t, { s: fs * 0.85 });
+  const dimV = (y1, y2, x, t) => `<path d="M${X(x)} ${Y(y1)}V${Y(y2)}M${X(x) - fs*0.5} ${Y(y1)}H${X(x) + fs*0.5}M${X(x) - fs*0.5} ${Y(y2)}H${X(x) + fs*0.5}" stroke="#5d6f6d" stroke-width="${sw}"/>` + txt(x - fs * 0.5, (y1 + y2) / 2, t, { s: fs * 0.85, r: 1 });
+  const poly = (pts, fill, stroke) => `<path d="M${pts.map(q => X(q[0]) + ' ' + Y(q[1])).join('L')}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const tag = (i, x, y) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${fs*0.9}" fill="#fff" stroke="#1d2b2a" stroke-width="${sw}"/><text x="${X(x)}" y="${Y(y) + fs*0.33}" font-size="${fs*0.95}" text-anchor="middle" fill="#1d2b2a">${i}</text>`;
+  let s = `<rect x="${padX}" y="${padT}" width="${L}" height="${H}" fill="none" stroke="#8a9b99" stroke-width="${sw}" stroke-dasharray="${fs/2} ${fs/3}"/>`;
+  s += `<line x1="${padX - fs}" y1="${Y(0)}" x2="${padX + L + fs}" y2="${Y(0)}" stroke="#1d2b2a" stroke-width="${fs/5}"/>`;
+  R.vitres.forEach(v => {
+    if (!(v.w > 0) || !(v.h > 0)) return;
+    s += rect(v.x, v.y, v.w, v.h, v.c, '#136f74');
+    const imp = v.v === 'I', grand = v.h > H * 0.3;
+    s += txt(v.x + v.w / 2, v.y + v.h / 2 + (grand ? fs : -fs * 0.4), imp ? 'Imposte' : v.v, { s: grand ? fs * 3 : fs * 1.1, c: 'rgba(29,43,42,.55)' });
+    if (grand) s += txt(v.x + v.w / 2, v.y + v.h / 2 - fs * 1.2, fmt(v.w) + ' × ' + fmt(v.h), { s: fs });
+  });
+  const xs = { B: R.xB, C: R.xC }, pat = '#9aa8a6', len = hand().len;
+  R.leaves.forEach(v => {
+    const m = v === 'C', x0 = m ? xs[v] + dw - 164 : xs[v];
+    s += rect(x0, -fs * 3.4, 164, fs * 2.6, '#fff', '#1d2b2a', true);
+    s += rect(x0, gPS, 164, 51, pat, '#1d2b2a');
+    if (R.kg40) {
+      s += poly(kg40Poly(m ? x0 + 218 : x0 - 54, $('kgo').value === 'H' ? R.hautPorte - 51 : R.hautPorte + R.gPI, m), '#c9b46a', '#1d2b2a');
+    } else {
+      s += rect(x0, gPS + dh - 51, 164, 51, pat, '#1d2b2a');
+      if (R.sup40) { s += poly(kg40Poly(m ? x0 + 218 : x0 - 54, R.hautPorte + R.gPI, m), '#c9b46a', '#1d2b2a'); }
+      else s += R.wImp > 0 && R.hImp > 0 ? rect(x0, R.hautPorte + R.gPI, 164, 51, '#c9b46a', '#1d2b2a') : rect(x0, R.hautPorte + R.gPI, 120, 10, '#c9b46a', '#1d2b2a');
+    }
+    const xh = m ? xs[v] + n('hd') : xs[v] + dw - n('hd');
+    s += rect(xh - 16, n('hh') - len / 2, 32, len, '#5d6f6d', '#1d2b2a');
+    const k = fs * 1.3, xi = m ? xs[v] : xs[v] + dw, male = R.nV === 1 || $('lvS').value === v;
+    s += rect(xi - k / 2, n('lh') - k / 2, k, k, male ? '#b3401f' : '#fff', '#b3401f');
+    const dx = (m ? 1 : -1) * fs * 2.6, tx = m ? x0 : x0 + 164;
+    if (v === R.leaves[0]) {
+      const tx2 = tx + (m ? -1 : 1) * fs * 2.2;
+      s += tag(num('pivot'), tx2, -fs * 2.1) + tag(num('kg10'), tx2, gPS + 25) + tag(num('kg20') || num('kg40'), tx2, gPS + dh - 125) + (num('kg30') ? tag(num('kg30'), tx2, R.hautPorte + R.gPI + 25) : '') + (num('kg502') ? tag(num('kg502'), tx2, R.hautPorte + R.gPI + 25) : '') + (R.sup40 && num('kg40') ? tag(num('kg40'), tx2, R.hautPorte + R.gPI + 25) : '') + tag(num('poi'), xh, n('hh') - len / 2 - 70);
+    }
+    s += tag(num(male ? 'serS' : 'serK') || num('ser'), xi + dx, n('lh'));
+  });
+  [[R.nL > 0 ? R.fixes[R.nL - 1] : null, true], [R.nR > 0 ? R.fixes[R.nL] : null, false]].forEach(([f, G]) => {
+    if (!f || R.kg40 || R.sup40 || !(R.hImp > 0) || (R.nV === 1 && G !== (R.leaves[0] === 'B'))) return;
+    const fx = n('fx'), ch = n('ch');
+    s += rect(G ? f.x + f.w - fx : f.x, R.hautPorte - ch, fx, 2 * ch + R.gPI, '#c9b46a', '#1d2b2a');
+  });
+  if (R.nV === 1) {
+    const m = R.leaves[0] === 'C', fa = m ? R.fixes[R.nL - 1] : R.fixes[R.nL];
+    if (fa) { const k = fs * 1.3, xe = m ? fa.x + fa.w : fa.x; s += rect(xe - k / 2, n('lh') - k / 2, k, k, '#fff', '#b3401f') + tag(num('serK') || num('ser'), xe + (m ? -1 : 1) * fs * 2.6, n('lh')); }
+  }
+  const kp = ktcPoints(R);
+  kp.forEach(p => {
+    const k = fs * 1.1;
+    s += rect(p.ax - k / 2, p.ay - k / 2, k, k, '#136f74', '#136f74');
+  });
+  if (kp.length) s += tag(num('ktc10'), kp[0].ax + fs * 2.4, kp[0].ay);
+  const xf = R.vitres.filter(v => v.v !== 'I' && v.w > 0);
+  xf.forEach(v => { s += dimH(v.x, v.x + v.w, -fs * 5.5, fmt(v.w)); });
+  s += dimH(0, L, -fs * 8.5, fmt(L));
+  s += (R.fixes.length ? dimV(gM, gM + R.hFixe, -fs * 3.5, fmt(R.hFixe)) : '') + dimV(0, H, -fs * 6.5, fmt(H));
+  if (R.portes) s += dimV(gPS, gPS + dh, L + fs * 3.5, fmt(dh));
+  if (R.hImp > 0) s += dimV(R.hautPorte + R.gPI, R.hautPorte + R.gPI + R.hImp, L + fs * 3.5, fmt(R.hImp));
+  if (R.wImp > 0) s += dimH(R.xI, R.xI + R.wImp, H + fs * 3, fmt(R.wImp));
+  ['plan', 'plan1'].forEach(id => { $(id).setAttribute('viewBox', `0 0 ${L + 2 * padX} ${H + padT + padB}`); $(id).innerHTML = s; });
+}
+function nomencl() {
+  $('nomBody').innerHTML = [...$('accCorps').rows].map((r, i) => {
+    const k = r.dataset.k, ref = r.cells[0].textContent, c = CAT[ref];
+    return `<tr><td>${i + 1}</td><td>${CATK[k] || ''}</td><td>${ref}<small>${r.cells[1].textContent.replace(' (voir schéma de pose)', '')}</small>${c ? '<small>' + c.spec + '</small>' : ''}</td><td>${r.cells[2].firstChild.value}</td></tr>`;
+  }).join('');
+}
+function encocheDetail() {
+  const W = n('ncW') || 0, D = n('ncD') || 0, gw = Math.max(W * 3, 100), gh = Math.max(D * 4, 80), ox = 25, oy = 28, nx = ox + (gw - W) / 2, sw = 0.8;
+  let g = `<rect x="${ox}" y="${oy}" width="${gw}" height="${gh}" fill="#bfe3e4" stroke="#136f74" stroke-width="${sw}"/>`;
+  g += `<rect x="${nx}" y="${oy}" width="${W}" height="${D}" fill="#fff" stroke="#136f74" stroke-width="${sw}"/>`;
+  g += `<path d="M${nx} ${oy - 9}H${nx + W}M${nx} ${oy - 11}V${oy - 7}M${nx + W} ${oy - 11}V${oy - 7}" stroke="#5d6f6d" stroke-width=".5"/><text x="${nx + W/2}" y="${oy - 11.5}" font-size="7" text-anchor="middle" fill="#1d2b2a">${fmt(W)}</text>`;
+  g += `<path d="M${nx + W + 9} ${oy}V${oy + D}M${nx + W + 7} ${oy}H${nx + W + 11}M${nx + W + 7} ${oy + D}H${nx + W + 11}" stroke="#5d6f6d" stroke-width=".5"/><text x="${nx + W + 13}" y="${oy + D/2 + 2.5}" font-size="7" fill="#1d2b2a">${fmt(D)}</text>`;
+  const dd = n('dK') || 0, dz = n('dKd') || 0, cx0 = nx + W / 2;
+  g += `<circle cx="${cx0}" cy="${oy + dd}" r="${dz / 2}" fill="#fff" stroke="#136f74" stroke-width=".8"/><path d="M${cx0 - dz} ${oy + dd}H${cx0 + dz}M${cx0} ${oy + dd - dz}V${oy + dd + dz}" stroke="#136f74" stroke-width=".4"/>`;
+  g += `<path d="M${nx - 9} ${oy}V${oy + dd}M${nx - 11} ${oy}H${nx - 7}M${nx - 11} ${oy + dd}H${nx - 7}" stroke="#5d6f6d" stroke-width=".5"/><text x="${nx - 13}" y="${oy + dd/2 + 2.5}" font-size="7" text-anchor="end" fill="#1d2b2a">${fmt(dd)}</text>`;
+  g += `<text x="${ox + gw/2}" y="${oy + gh - 8}" font-size="7" text-anchor="middle" fill="#5d6f6d">Encoche + trou fraisé, pince KTC-10</text>`;
+  $('enc3').setAttribute('viewBox', `0 0 ${gw + 50} ${gh + 38}`);
+  $('enc3').innerHTML = g;
+}
+function feuilles(R) {
+  const ep = n('ep');
+  const info = [$('proj').value.trim(), 'Modèle ' + $('modele').value, 'Ouverture ' + fmt(R.L) + ' × ' + fmt(R.H) + ' mm', 'Verre ' + ep + ' mm', new Date().toLocaleDateString('fr-FR')].filter(Boolean).join(' · ');
+  [1, 2, 3].forEach(i => $('ci' + i).textContent = info + ' · Page ' + i + '/3');
+  if (!window.leg2m1) window.leg2m1 = $('leg2').innerHTML;
+  $('leg2').innerHTML = R.portes ? window.leg2m1 : '<span class="sq" style="border-color:#136f74"></span>Encoche et trou fraisé de pince KTC-10. Les vitres sont représentées écartées pour la lisibilité.';
+  if (!window.np1) window.np1 = $('notePerc').innerHTML;
+  $('notePerc').innerHTML = R.portes ? window.np1 : 'Vue de face. X : depuis le bord gauche de la vitre. Y : depuis le bord bas de la vitre. Seules les encoches des pinces KTC-10 (contours bleu-vert) et leurs trous fraisés sont à réaliser dans le verre ; leur taille est à régler, le catalogue ne la donne pas.';
+  document.body.classList.toggle('kg40', !!(R.kg40 || R.sup40));
+  if (R.kg40 || R.sup40) detail40();
+  nomencl();
+  $('vitBody').innerHTML = R.vitres.map(v => `<tr><td>${v.v === 'I' ? 'Imposte' : v.v}</td><td>${fmt(v.w)} × ${fmt(v.h)}</td><td>${ep}</td><td>${(Math.max(0, v.w) * Math.max(0, v.h) / 1e6).toFixed(3).replace('.', ',')}</td></tr>`).join('');
+  $('vitTot').textContent = R.vitres.reduce((a, v) => a + Math.max(0, v.w) * Math.max(0, v.h) / 1e6, 0).toFixed(3).replace('.', ',');
+  $('notes1').textContent = R.portes ? `Cotes en mm. Poignée : centre à ${n('hh')} mm du sol. Serrures : centre à ${n('lh')} mm du sol. Jeux (mm) : porte/porte ${n('gPP')}, porte/fixe ${n('gPA')} et ${n('gPD')}, porte/imposte ${n('gPI')}, imposte/fixe ${n('gIF')}, fixe/fixe ${n('gFF')}, vitre/mur ${n('gM')}, porte/sol ${n('gPS')}.` : `Cotes en mm. Jeux (mm) : fixe/fixe ${n('gFF')}, vitre/mur ${n('gM')}.`;
+  $('notes3').innerHTML = R.portes ? `<p><b>Découpe d'angle des pivots (${R.kg40 ? 'KG-10, KG-40' : 'KG-10, KG-20, KG-30'})</b> : longueur ${n('cL')} mm, palier de ${n('cP')} mm de long sur ${n('ch')} mm de haut, raccord R80 puis R55, trou ⌀${n('pd')} à ${n('cH')} mm du bord et ${n('ch')} mm de l'arête. Verre ${ep} mm.</p>${R.kg40 || R.sup40 ? `<p><b>KG-40</b> : le fixe reçoit 2 trous ⌀20 à 36 mm du bord, espacés de 73 mm : le premier au niveau du trou du pivot, le second 36 mm au-delà du niveau du bord du vitrage.</p>` : ''}${ktcPoints(R).length ? `<p><b>Encoche de pince KTC-10</b> : ${n('ncW')} × ${n('ncD')} mm, sur la tranche, centrée sur la pince. Trou fraisé ⌀${n('dKd')} dont l'axe est à ${n('dK')} mm du bord par défaut, réglable pince par pince. Une pince d'angle fixe/imposte (A2K2, DK3 par exemple) est partagée : les deux vitres reçoivent l'encoche et le trou.</p>` : ''}<p>Cotes en mm, vues de face, origine au coin bas gauche de chaque vitre. Gabarits des serrures et du pivot de sol à demander au fabricant. À faire valider avant découpe.</p>` : `<p><b>Encoche de pince KTC-10</b> : ${n('ncW')} × ${n('ncD')} mm, sur la tranche, centrée sur la pince. Trou fraisé ⌀${n('dKd')} dont l'axe est à ${n('dK')} mm du bord par défaut, réglable pince par pince.</p><p>Cotes en mm, vues de face, origine au coin bas gauche de chaque vitre. À faire valider avant découpe.</p>`;
+}
+let R3 = null, yaw = 0.6, pitch = 0.3, dist3 = 0, angB = 0, angC = 0, tB = 0, tC = 0, anim = false;
+function sceneBoxes(R) {
+  const out = [], ep = n('ep') || 10, { dw, dh, gPS, gPI, hautPorte } = R, ch = n('ch'), fx = n('fx');
+  const add = (x, y, z, w, h, d, col, al, door) => out.push({ x, y, z, w, h, d, col, al, door });
+  const dB = { ax: R.xB, a: angB * Math.PI / 180 }, dC = { ax: R.xC + dw, a: -angC * Math.PI / 180 };
+  R.vitres.forEach(v => { if (v.w > 0 && v.h > 0 && v.v !== 'B' && v.v !== 'C') add(v.x, v.y, -ep / 2, v.w, v.h, ep, v.v === 'I' ? [120, 190, 200] : [150, 205, 212], 0.33); });
+  if (R.leaves.includes('B')) add(R.xB, gPS, -ep / 2, dw, dh, ep, [140, 205, 185], 0.4, dB);
+  if (R.leaves.includes('C')) add(R.xC, gPS, -ep / 2, dw, dh, ep, [140, 205, 185], 0.4, dC);
+  if (!$('acc3').checked) return out;
+  const gris = [130, 140, 138], or = [201, 180, 106], len = hand().len;
+  [['B', dB], ['C', dC]].filter(([v]) => R.leaves.includes(v)).forEach(([v, d]) => {
+    const m = v === 'C', x0 = m ? R.xC + dw - 164 : R.xB;
+    add(x0, gPS, -17, 164, 51, 34, gris, 0.95, d);
+    if (R.kg40) {
+      const xa = m ? x0 : x0 - 54;
+      out.push({ poly: kg40Poly(m ? x0 + 218 : x0 - 54, $('kgo').value === 'H' ? hautPorte - 51 : hautPorte + gPI, m), z: -17, d: 34, col: or, al: 0.95 });
+    } else {
+      add(x0, gPS + dh - 51, -17, 164, 51, 34, gris, 0.95, d);
+      if (R.sup40) { const xa = m ? x0 : x0 - 54; out.push({ poly: kg40Poly(m ? x0 + 218 : x0 - 54, hautPorte + gPI, m), z: -17, d: 34, col: or, al: 0.95 }); }
+      else if (R.wImp > 0 && R.hImp > 0) add(x0, hautPorte + gPI, -17, 164, 51, 34, or, 0.95);
+      else add(x0, hautPorte + gPI, -17, 120, 10, 34, or, 0.95);
+    }
+    const xh = m ? R.xC + n('hd') : R.xB + dw - n('hd'), hh = n('hh');
+    add(xh - 16, hh - len / 2, ep / 2 + 4, 32, len, 32, [90, 100, 100], 0.95, d);
+    add(xh - 16, hh - len / 2, -ep / 2 - 36, 32, len, 32, [90, 100, 100], 0.95, d);
+    const xi = m ? R.xC : R.xB + dw, male = R.nV === 1 || $('lvS').value === v;
+    add(m ? xi : xi - 70, n('lh') - 55, -(ep + 60) / 2, 70, 110, ep + 60, male ? [179, 64, 31] : [217, 160, 144], 0.95, d);
+  });
+  [[R.nL > 0 ? R.fixes[R.nL - 1] : null, true], [R.nR > 0 ? R.fixes[R.nL] : null, false]].forEach(([f, G]) => {
+    if (f && !R.kg40 && !R.sup40 && R.hImp > 0 && (R.nV === 2 || G === (R.leaves[0] === 'B'))) add(G ? f.x + f.w - fx : f.x, hautPorte - ch, -17, fx, 2 * ch + gPI, 34, or, 0.95);
+  });
+  if (R.nV === 1) {
+    const m = R.leaves[0] === 'C', fa = m ? R.fixes[R.nL - 1] : R.fixes[R.nL];
+    if (fa) add(m ? fa.x + fa.w - 70 : fa.x, n('lh') - 55, -(ep + 60) / 2, 70, 110, ep + 60, [217, 160, 144], 0.95);
+  }
+  ktcPoints(R).forEach(p => add(p.ax - 20, p.ay - 20, -15, 40, 40, 30, [19, 111, 116], 0.95));
+  return out;
+}
+function draw3d() {
+  const R = R3, cv = $('cv3d');
+  const c = R && cv.getContext && cv.getContext('2d');
+  if (!c) return;
+  const W = cv.width, Hh = cv.height, f = Math.min(W, Hh * 1.96) * 1.05, T = [R.L / 2, R.H / 2, 0];
+  if (!dist3) dist3 = Math.max(R.L, R.H) * 1.9;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const cam = p => {
+    const x = p[0] - T[0], y = p[1] - T[1], z = p[2] - T[2];
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    return [x1, y * cp - z1 * sp, dist3 - (y * sp + z1 * cp)];
+  };
+  const prj = q => [W / 2 + f * q[0] / q[2], Hh / 2 - f * q[1] / q[2]];
+  c.clearRect(0, 0, W, Hh);
+  const poly = (pts, fill, stroke, dash) => {
+    c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+    if (fill) { c.closePath(); c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.setLineDash(dash || []); c.strokeStyle = stroke; c.lineWidth = 1; c.stroke(); c.setLineDash([]); }
+  };
+  const fl = [[-900, 0, -1800], [R.L + 900, 0, -1800], [R.L + 900, 0, 2800], [-900, 0, 2800]].map(cam);
+  if (fl.every(q => q[2] > 50)) poly(fl.map(prj), 'rgba(120,130,128,.13)', 'rgba(120,130,128,.35)');
+  [[R.xB, 1, 'B'], [R.xC + R.dw, -1, 'C']].filter(a => R.leaves.includes(a[2])).forEach(([ax, sg]) => {
+    const pts = [];
+    for (let t = -90; t <= 90; t += 6) { const a = t * Math.PI / 180; pts.push(cam([ax + sg * R.dw * Math.cos(a), 0, R.dw * Math.sin(a)])); }
+    if (pts.every(q => q[2] > 50)) poly(pts.map(prj), null, 'rgba(19,111,116,.6)', [6, 4]);
+  });
+  const faces = [], idx = [[0, 1, 3, 2, .9], [4, 5, 7, 6, .9], [0, 1, 5, 4, .6], [2, 3, 7, 6, 1], [0, 2, 6, 4, .78], [1, 3, 7, 5, .78]];
+  sceneBoxes(R).forEach(b => {
+    if (b.poly) {
+      const A = b.poly.map(q => cam([q[0], q[1], b.z])), Z = b.poly.map(q => cam([q[0], q[1], b.z + b.d]));
+      if (A.concat(Z).some(q => q[2] < 50)) return;
+      const add3 = (q, tone) => faces.push({ pts: q.map(prj), dep: q.reduce((t, v) => t + v[2], 0) / q.length, fill: `rgba(${Math.round(b.col[0] * tone)},${Math.round(b.col[1] * tone)},${Math.round(b.col[2] * tone)},${b.al})`, stroke: 'rgba(29,43,42,.5)' });
+      add3(A, 0.8); add3(Z, 0.95);
+      for (let i = 0; i < A.length; i++) { const k = (i + 1) % A.length; add3([A[i], A[k], Z[k], Z[i]], 0.75); }
+      return;
+    }
+    const V = [];
+    for (let i = 0; i < 8; i++) {
+      let x = b.x + (i & 1 ? b.w : 0), y = b.y + (i & 2 ? b.h : 0), z = b.z + (i & 4 ? b.d : 0);
+      if (b.door) { const dx = x - b.door.ax, a = b.door.a; x = b.door.ax + dx * Math.cos(a) - z * Math.sin(a); z = dx * Math.sin(a) + z * Math.cos(a); }
+      V.push(cam([x, y, z]));
+    }
+    if (V.some(q => q[2] < 50)) return;
+    idx.forEach(([a, b2, c2, d2, tone]) => {
+      const q = [V[a], V[b2], V[c2], V[d2]], dep = (q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4;
+      const col = b.col.map(v => Math.round(v * tone));
+      faces.push({ pts: q.map(prj), dep, fill: `rgba(${col[0]},${col[1]},${col[2]},${b.al})`, stroke: b.al < 0.6 ? 'rgba(19,111,116,.55)' : 'rgba(29,43,42,.5)' });
+    });
+  });
+  faces.sort((u, v) => v.dep - u.dep).forEach(fc => poly(fc.pts, fc.fill, fc.stroke));
+}
+function tick() {
+  const k = 0.2;
+  angB += (tB - angB) * k; angC += (tC - angC) * k;
+  if (Math.abs(tB - angB) < 0.4) angB = tB;
+  if (Math.abs(tC - angC) < 0.4) angC = tC;
+  $('aB').value = Math.round(angB); $('aC').value = Math.round(angC);
+  draw3d();
+  if (angB !== tB || angC !== tC) requestAnimationFrame(tick); else anim = false;
+}
+function go() { if (!anim) { anim = true; requestAnimationFrame(tick); } }
+function init3d() {
+  const cv = $('cv3d');
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    yaw += (e.clientX - drag[0]) * 0.008; pitch = Math.max(-0.1, Math.min(1.5, pitch + (e.clientY - drag[1]) * 0.008));
+    drag = [e.clientX, e.clientY]; draw3d();
+  });
+  cv.addEventListener('wheel', e => { e.preventDefault(); dist3 *= Math.exp(e.deltaY * 0.001); draw3d(); }, { passive: false });
+  document.querySelectorAll('#vue3d [data-o]').forEach(b => b.addEventListener('click', () => {
+    const o = b.dataset.o, a = 90 * parseFloat($('sens').value);
+    if (o === '0') { tB = 0; tC = 0; } else { if (o.includes('B')) tB = a; if (o.includes('C')) tC = a; }
+    go();
+  }));
+  document.querySelectorAll('#vue3d [data-v]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.v;
+    if (v === 'f') { yaw = 0; pitch = 0; } else if (v === 'p') { yaw = 0.6; pitch = 0.3; } else { yaw = 0; pitch = 1.45; }
+    draw3d();
+  }));
+  $('aB').addEventListener('input', () => { angB = tB = parseFloat($('aB').value); draw3d(); });
+  $('aC').addEventListener('input', () => { angC = tC = parseFloat($('aC').value); draw3d(); });
+  $('acc3').addEventListener('input', draw3d);
+}
+const over = {}, ovK = {}, ovD = {};
+function detail40() {
+  const cL = n('cL'), cH = n('cH'), cP = n('cP'), ch = n('ch'), d = (cL - cP) / 2, fs = 6;
+  const f = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  const P = (x, y) => (x + 205) + ' ' + (y + 150);
+  const hl = (x1, x2, y, t) => `<path d="M${P(x1, y)}H${x2 + 205}M${P(x1, y - 2)}V${y + 152}M${P(x2, y - 2)}V${y + 152}" stroke="#5d6f6d" stroke-width=".5"/><text x="${(x1 + x2) / 2 + 205}" y="${y + 148}" font-size="${fs}" text-anchor="middle" fill="#1d2b2a">${t}</text>`;
+  const vl = (y1, y2, x, t) => `<path d="M${P(x, y1)}V${y2 + 150}M${P(x - 2, y1).replace(' ', ' ')}h4M${P(x - 2, y2)}h4" stroke="#5d6f6d" stroke-width=".5"/><text x="${x + 207 + 3}" y="${(y1 + y2) / 2 + 152}" font-size="${fs}" fill="#1d2b2a">${t}</text>`;
+  const hole = (x, y) => `<circle cx="${x + 205}" cy="${y + 150}" r="10" fill="#fff" stroke="#b3401f" stroke-width=".8"/><path d="M${P(x - 14, y)}h28M${P(x, y - 14)}v28" stroke="#b3401f" stroke-width=".4"/>`;
+  let g = `<path d="M${P(-195, -120)}L${P(0, -120)}L${P(0, -ch)}L${P(-cP, -ch)}C${P(-cP - d, -ch)} ${P(-cL + d, 0)} ${P(-cL, 0)}L${P(-195, 0)}Z" fill="#a9d9c9" stroke="#136f74" stroke-width=".8"/>`;
+  g += `<rect x="205" y="50" width="110" height="180" fill="#bfe3e4" stroke="#136f74" stroke-width=".8"/>`;
+  g += `<path d="M10 150H315" stroke="#5d6f6d" stroke-width=".4" stroke-dasharray="3 2"/>`;
+  g += hole(-cH, -ch) + hole(36, -37) + hole(36, 36);
+  g += hl(-cL, 0, -127, f(cL)) + hl(-cH, 0, -135, f(cH)) + hl(-cP, 0, -143, f(cP)) + hl(0, 36, -107, '36');
+  g += vl(-37, 0, 124, '37') + vl(0, 36, 124, '36') + vl(-37, 36, 142, '73');
+  g += `<text x="${-cH + 205 - 12}" y="${-ch + 150 + 20}" font-size="${fs}" fill="#b3401f">⌀20</text><text x="${36 + 205 + 14}" y="${-37 + 150 + 2}" font-size="${fs}" fill="#b3401f">⌀20</text><text x="${36 + 205 + 14}" y="${36 + 150 + 2}" font-size="${fs}" fill="#b3401f">⌀20</text>`;
+  g += `<text x="${-cP / 2 + 205}" y="${-ch + 150 + 14}" font-size="${fs - 1}" text-anchor="middle" fill="#5d6f6d">R80 puis R55</text><text x="10" y="226" font-size="${fs - 1}" fill="#5d6f6d">Niveau du bord du vitrage (pointillés)</text>`;
+  $('det40').setAttribute('viewBox', '0 0 380 235');
+  $('det40').innerHTML = g;
+}
+function resize3d() {
+  const cv = $('cv3d'), w = cv.clientWidth, h = cv.clientHeight;
+  if (w > 50 && h > 50 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+  draw3d();
+}
+function ajusterFiches() {
+  const box = $('fiches'), pxmm = 3.7795;
+  box.style.setProperty('--z', Math.min(1, Math.max(0.3, (box.clientWidth - 40) / (281 * pxmm + 12))));
+}
+function setVue(v) {
+  document.body.dataset.vue = v;
+  document.querySelectorAll('#onglets button').forEach(b => b.classList.toggle('on', b.dataset.tab === v));
+  if (v === '3d') resize3d();
+  if (v === 'fiches') ajusterFiches();
+  const box = v === '3d' ? $('vue3d') : v === 'fiches' ? $('fiches') : document.querySelectorAll('main > section')[1];
+  if (box) box.scrollTop = 0;
+}
+function initOnglets() {
+  const right = document.querySelectorAll('main > section')[1];
+  const map = [['Schéma', 'vitrage'], ['Accessoires', 'accessoires'], ['Catalogue', 'accessoires'], ['Comparaison', 'accessoires'], ["Plan d'installation", 'installation'], ['Plan de perçage', 'percage'], ['Pose des pinces', 'pinces']];
+  const panels = {};
+  let cur = null;
+  [...right.children].forEach(el => {
+    if (el.tagName === 'H2') { const t = el.textContent.trim(), m = map.find(x => t.startsWith(x[0])); if (m) cur = m[1]; }
+    if (!cur) return;
+    if (!panels[cur]) { const d = document.createElement('div'); d.className = 'panel'; d.dataset.p = cur; panels[cur] = d; }
+    panels[cur].appendChild(el);
+  });
+  Object.keys(panels).forEach(k => right.appendChild(panels[k]));
+  document.querySelectorAll('#onglets button').forEach(b => b.addEventListener('click', () => setVue(b.dataset.tab)));
+  window.addEventListener('resize', () => { const v = document.body.dataset.vue; if (v === '3d') resize3d(); if (v === 'fiches') ajusterFiches(); });
+}
+const SF = {
+  'PORTE': [['FLOOR SPRING', 'KG-3035', 1], ['DOOR LOCK', 'KG-20', 1, 'la liste indique « DOOR LOCK », probablement une ferrure de pivot'], ['PATCH FITTING', 'KG-40', 1], ['PATCH FITTING', 'KGH-10', 1], ['DOOR LOCK', 'KG 100K', 1], ['HANDLE', 'KPH-114A', 1]],
+  'PORTE + IMPOSTE': [['FLOOR SPRING', 'KG-3035', 1], ['DOOR LOCK', 'KG 100K', 1], ['PATCH FITTING', 'KG-40', 1], ['PATCH FITTING', 'KGH-20', 1], ['PATCH FITTING', 'KGH-10', 1], ['GLASS CONNECTORS', 'KTC-10', 6], ['GLASS CONNECTORS', 'KTC-10A', 1], ['HANDLE', 'KPH-114A', 1]],
+  'PORTE DOUBLE': [['FLOOR SPRING', 'KG-3035', 2], ['DOOR LOCK', 'KG 100K', 1], ['PATCH FITTING', 'KG-40', 1], ['PATCH FITTING', 'KGH-20', 1], ['PATCH FITTING', 'KGH-10', 1], ['HANDLE', 'KPH-114A', 2]],
+  'PORTE DOUBLE + IMPOSTE': [['FLOOR SPRING', 'KG-3035', 2], ['DOOR LOCK', 'KG 100K', 1], ['PATCH FITTING', 'KG-40', 2], ['PATCH FITTING', 'KH-20', 2], ['PATCH FITTING', 'KG-10', 2], ['GLASS CONNECTORS', 'KTC-10', 12], ['HANDLE', 'KPH-114A', 2]]
+};
+const baseRef = r => r.toUpperCase().replace(/\s+/g, '-').replace(/^KGH-/, 'KG-').replace(/^KH-20$/, 'KG-20');
+function compareSF(R) {
+  if (!R) return;
+  const imp = R.wImp > 0 && R.hImp > 0;
+  const auto = !R.portes ? null : R.nV === 1 ? (imp ? 'PORTE + IMPOSTE' : 'PORTE') : (imp ? 'PORTE DOUBLE + IMPOSTE' : 'PORTE DOUBLE');
+  const cfg = $('cmp').value === 'auto' ? auto : $('cmp').value;
+  if (!cfg) { $('cmpBody').innerHTML = '<tr><td colspan="5">Aucune configuration de la liste ne correspond à ce modèle (pas de porte).</td></tr>'; return; }
+  const tool = {};
+  [...$('accCorps').rows].forEach(r => { const b = baseRef(r.cells[0].textContent); tool[b] = (tool[b] || 0) + (parseFloat(r.cells[2].firstChild.value) || 0); });
+  const used = new Set();
+  let h = `<tr><td colspan="5"><b>${cfg}</b></td></tr>`;
+  SF[cfg].forEach(([cat, ref, q, note]) => {
+    const b = baseRef(ref), t = tool[b] || 0; used.add(b);
+    const etat = t === q ? '<td class="ok">identique</td>' : t === 0 ? '<td class="ec">absent de l\'outil</td>' : '<td class="ec">écart</td>';
+    h += `<tr><td>${cat}${note ? '<small>' + note + '</small>' : ''}</td><td>${ref}</td><td>${q}</td><td>${t}</td>${etat}</tr>`;
+  });
+  Object.keys(tool).filter(b => !used.has(b) && tool[b] > 0).forEach(b => { h += `<tr><td>—</td><td>${b}</td><td>0</td><td>${tool[b]}</td><td class="ec">absent de la liste</td></tr>`; });
+  $('cmpBody').innerHTML = h;
+}
+function remplirCatalogue() {
+  $('catBody').innerHTML = Object.keys(CAT).map(k => `<tr><td>${k}</td><td>${CAT[k].des}</td><td>${CAT[k].spec}</td><td>${CAT[k].pg}</td></tr>`).join('');
+}
+const MODELES = {"1": {"proj": "", "L": "435", "H": "257.4", "dw": "90", "dh": "220", "nL": "2", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "A1K6,A1K4,A2K1,A2K3", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "2": {"proj": "", "L": "435", "H": "257.4", "dw": "90", "dh": "220", "nL": "1", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "3": {"proj": "", "L": "300", "H": "257.4", "dw": "90", "dh": "220", "nL": "1", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "4": {"proj": "", "L": "185", "H": "257.4", "dw": "90", "dh": "220", "nL": "0", "nR": "0", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "5", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "N", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "5": {"proj": "", "L": "100", "H": "257.4", "dw": "90", "dh": "220", "nL": "0", "nR": "0", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "5", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "N", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "6": {"proj": "", "L": "100", "H": "257.4", "dw": "90", "dh": "220", "nL": "0", "nR": "0", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "5", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "7": {"proj": "", "L": "185", "H": "257.4", "dw": "90", "dh": "220", "nL": "0", "nR": "0", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "5", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "8": {"proj": "", "L": "200", "H": "257.4", "dw": "90", "dh": "220", "nL": "1", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "9": {"proj": "", "L": "300", "H": "257.4", "dw": "90", "dh": "220", "nL": "2", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "10": {"proj": "", "L": "435", "H": "257.4", "dw": "90", "dh": "220", "nL": "1", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "D", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}, "11": {"proj": "", "L": "200", "H": "257.4", "dw": "90", "dh": "220", "nL": "1", "nR": "1", "nFix": "3", "aws": "", "gPP": "2", "gPA": "5", "gPD": "5", "gPI": "2", "gIF": "2", "gFF": "2", "gM": "4", "gPS": "10", "ep": "10", "poi": "KPH-114A", "cL": "161", "cH": "146", "cP": "68", "ch": "36", "fx": "36", "pd": "20", "hd": "60", "hh": "1000", "hdia": "14", "lh": "1050", "lvS": "B", "nM": "2", "nT": "2", "nB": "2", "nJ": "1", "nF": "2", "ncW": "50", "ncD": "25", "dK": "12.5", "dKd": "10", "eK": "150", "rmK": "", "charn": "G", "impo": "O", "cote": "G", "hI10": "50", "rs": "KG-3035", "lock": "E", "sup": "30", "hlen": "900", "hent": "580", "kgo": "V"}};
+function lireEtat() {
+  const v = {};
+  document.querySelectorAll('main input[id], main select[id]').forEach(e => { v[e.id] = e.type === 'checkbox' ? e.checked : e.value; });
+  return { v, over: Object.assign({}, over), ovK: Object.assign({}, ovK), ovD: Object.assign({}, ovD) };
+}
+function appliquer(m, defaut) {
+  let etat = null;
+  if (!defaut) { try { etat = JSON.parse(localStorage.getItem('shopfront-modele-' + m)); } catch (e) { etat = null; } }
+  const v = etat ? etat.v : MODELES[m];
+  Object.keys(v).forEach(id => { const e = $(id); if (!e) return; if (e.type === 'checkbox') e.checked = v[id]; else e.value = v[id]; });
+  [over, ovK, ovD].forEach(o => Object.keys(o).forEach(k => delete o[k]));
+  if (etat) { Object.assign(over, etat.over); Object.assign(ovK, etat.ovK); Object.assign(ovD, etat.ovD); }
+  $('modele').value = m;
+  const B = document.body.classList, pl = (...l) => l.includes(m);
+  B.toggle('m2', pl('2', '10')); B.toggle('m3', pl('3')); B.toggle('m4', pl('4', '5', '6', '7')); B.toggle('m5', pl('5')); B.toggle('m6', pl('6'));
+  B.toggle('ps', pl('3', '5', '6', '8', '11')); B.toggle('dhin', pl('6', '7')); B.toggle('cote1', pl('8', '9', '11')); B.toggle('m10', pl('10')); B.toggle('m11', pl('11'));
+  if (B.contains('m4') && document.body.dataset.vue === 'pinces') setVue('vitrage');
+  try { localStorage.setItem('shopfront-modele-actif', m); } catch (e) {}
+  afficher();
+}
+function enregistrer() {
+  const m = $('modele').value;
+  try { localStorage.setItem('shopfront-modele-' + m, JSON.stringify(lireEtat())); $('msgSave').textContent = 'Enregistré dans ce navigateur (modèle ' + m + ').'; }
+  catch (e) { $('msgSave').textContent = 'Enregistrement impossible dans ce navigateur.'; }
+}
+function retablir() {
+  try { localStorage.removeItem('shopfront-modele-' + $('modele').value); } catch (e) {}
+  appliquer($('modele').value, true);
+  $('msgSave').textContent = 'Valeurs d\'origine rétablies.';
+}
+const CAT = {
+  'KG-3035': { des: 'Pivot de sol à ressort', spec: 'charge max 120 kg · couple de fermeture 15 N·m · largeur de vantail max « 120 mm » (valeur imprimée, probablement une faute de frappe)', pw: 120, lw: null, pg: 4 },
+  'KG-4045': { des: 'Pivot de sol à ressort', spec: 'charge max 90 kg · couple de fermeture 12 N·m · largeur de vantail max 900 mm', pw: 90, lw: 900, pg: 4 },
+  'KG-7135': { des: 'Pivot de sol à ressort', spec: 'charge max 80 kg · couple de fermeture 15 N·m · largeur de vantail max 800 mm', pw: 80, lw: 800, pg: 4 },
+  'KG-2010': { des: 'Pivot de sol à plaque (alternative)', spec: 'largeur de vantail max 600 mm · plaque 89,5 × 49 mm', pw: null, lw: 600, pg: 4 },
+  'KG-10': { des: 'Platine basse de pivot', spec: '164 × 51 × 34 mm · alliage d\'aluminium et inox · finition 304 poli ou satiné · verre 10–12 mm', pg: 6 },
+  'KG-20': { des: 'Platine haute de pivot', spec: '164 × 51 × 34 mm · orifice ⌀12 pour l\'axe · alliage d\'aluminium et inox · 304 poli ou satiné · verre 10–12 mm', pg: 6 },
+  'KG-30': { des: 'Support de porte (platine latérale)', spec: '164 × 51 × 34 mm · axe sur la face supérieure · alliage d\'aluminium et inox · 304 poli ou satiné · verre 10–12 mm', pg: 6 },
+  'KG-40': { des: 'Platine d\'angle en L', spec: '218 × 51 × 34 mm, hauteur 106 mm · fixe percé de 2 trous ⌀20 à 36 mm du bord, entraxe 73 mm · alliage d\'aluminium et inox · 304 poli ou satiné · verre 10–12 mm', pg: 6 },
+  'KGH-10': { des: 'Platine basse de pivot (verre épais)', spec: 'inox 304 poli · verre 15–19 mm', pg: 8 },
+  'KGH-20': { des: 'Platine haute de pivot (verre épais)', spec: 'orifice ⌀12 · inox 304 poli · verre 15–19 mm', pg: 8 },
+  'KGH-40': { des: 'Platine d\'angle en L (verre épais)', spec: 'inox 304 poli · verre 15–19 mm', pg: 8 },
+  'KGA-40L': { des: 'Platine d\'angle à 3 verres, version gauche (alternative)', spec: 'inox 304 poli · verre 10–12 mm', pg: 8 },
+  'KGA-40R': { des: 'Platine d\'angle à 3 verres, version droite (alternative)', spec: 'alliage d\'aluminium et inox · 304 poli · verre 10–12 mm', pg: 8 },
+  'KG-502': { des: 'Platine de pivot haut à fixer à la maçonnerie', spec: 'axe ⌀11,8 mm · 3 trous de fixation · inox satiné · verre 10–12 mm', pg: 8 },
+  'KG-100S': { des: 'Serrure à cylindre (mâle)', spec: 'alliage d\'aluminium et inox · 304 poli ou satiné · plaque de gâche fournie · verre 10–12 mm', pg: 10 },
+  'KG-100K': { des: 'Serrure (femelle)', spec: 'alliage d\'aluminium et inox · 304 poli ou satiné · verre 10–12 mm', pg: 10 },
+  'KPH-101A': { des: 'Poignée de tirage', spec: '⌀32 · entraxe 400 · longueur 600 mm · inox 304 satiné', pg: 16 },
+  'KPH-101B': { des: 'Poignée de tirage', spec: '⌀32 · entraxe 580 · longueur 900 mm · inox 304 satiné', pg: 16 },
+  'KPH-114A': { des: 'Poignée de tirage', spec: 'dimensions à saisir (absentes du catalogue fourni)', pg: '–' },
+  'KPH-114B': { des: 'Poignée de tirage', spec: 'dimensions à saisir (absentes du catalogue fourni)', pg: '–' },
+  'KPH-112A': { des: 'Poignée de tirage', spec: 'dimensions à saisir (absentes du catalogue fourni)', pg: '–' },
+  'KPH-102': { des: 'Poignée de tirage', spec: '⌀32 · entraxe 500 · longueur 800 mm · inox 304 satiné', pg: 16 },
+  'KTC-10': { des: 'Pince verre / mur', spec: 'inox 304 poli', pg: 20 }
+};
+function kg40Poly(xe, y0, m) {
+  const o = $('kgo').value;
+  const P = o === 'H' ? [[0, 0], [218, 0], [218, 51], [51, 51], [51, 106], [0, 106]]
+    : o === 'V' ? [[0, -167], [51, -167], [51, 0], [106, 0], [106, 51], [0, 51]]
+    : [[0, -55], [51, -55], [51, 0], [218, 0], [218, 51], [0, 51]];
+  return P.map(q => [m ? xe - q[0] : xe + q[0], y0 + q[1]]);
+}
+const ACC_ORD = ['pivot', 'ser', 'serS', 'serK', 'kg10', 'kg20', 'kg30', 'kg502', 'kg40', 'ktc10', 'poi'];
+const CATK = { pivot: 'FLOOR SPRING', ser: 'DOOR LOCK', serS: 'DOOR LOCK', serK: 'DOOR LOCK', kg10: 'PATCH FITTING', kg20: 'PATCH FITTING', kg30: 'PATCH FITTING', kg502: 'PATCH FITTING', kg40: 'PATCH FITTING', ktc10: 'GLASS CONNECTORS', poi: 'HANDLE' };
+function hand() {
+  const T = { 'KPH-101A': [600, 400], 'KPH-101B': [900, 580], 'KPH-102': [800, 500] }[$('poi').value];
+  return T ? { len: T[0], ent: T[1] } : { len: n('hlen') || 900, ent: n('hent') || 580 };
+}
+function accKeys(R) {
+  return ACC_ORD.filter(k =>
+    (k !== 'ser' || $('lock').value === 'E') && ((k !== 'serS' && k !== 'serK') || $('lock').value !== 'E') &&
+    (R.portes || k === 'ktc10') && (k !== 'ktc10' || ktcPoints(R).length > 0) && !(k === 'serK' && R.nV === 1 && !R.femFixe) &&
+    (k !== 'kg30' || (R.wImp > 0 && R.hImp > 0 && !R.sup40)) && (k !== 'kg502' || (R.portes && !(R.wImp > 0 && R.hImp > 0) && !R.kg40 && !R.sup40)) &&
+    (k !== 'kg40' || R.kg40 || R.sup40) && !(R.kg40 && (k === 'kg20' || k === 'kg30')));
+}
+function accessoires(R) {
+  const ep = n('ep'), pr = r => ep > 12 ? r.replace('KG-', 'KGH-') : r;
+  const poids = R.dw * R.dh / 1e6 * ep * 2.5;
+  const lignes = [
+    { k: 'pivot', ref: $('rs').value, des: 'Pivot de sol, un par vantail', q: R.nV },
+    { k: 'kg10', ref: pr('KG-10'), des: 'Platine basse de pivot, coin bas extérieur de chaque vantail', q: R.nV },
+    { k: 'kg20', ref: pr('KG-20'), des: 'Platine haute de pivot, coin haut extérieur de chaque vantail', q: R.nV },
+    { k: 'kg30', ref: 'KG-30', des: 'Support de porte sur l\'imposte, au-dessus de chaque KG-20, platine dans l\'entaille du fixe', q: R.nV },
+    { k: 'kg502', ref: 'KG-502', des: 'Platine de pivot haut (axe ⌀11,8) fixée à la maçonnerie, au-dessus du KG-20', q: R.nV },
+    { k: 'kg40', ref: pr('KG-40'), des: 'Platine d\'angle en L, coin haut côté charnières' + (R.sup40 ? ', support de porte au-dessus du KG-20' : ' (remplace KG-20 et KG-30)'), q: R.nV },
+    { k: 'ktc10', ref: 'KTC-10', des: 'Pince verre/mur sur les fixes et entre fixe et imposte (voir schéma de pose)', q: ktcPoints(R).length },
+    { k: 'poi', ref: $('poi').value, des: 'Poignée de tirage, une par vantail', q: R.nV },
+    { k: 'serS', ref: 'KG-100S', des: R.nV === 1 ? 'Serrure mâle, au bord libre du vantail ' + R.leaves[0] : 'Serrure mâle, au bord central du vantail ' + $('lvS').value, q: 1 },
+    { k: 'serK', ref: 'KG-100K', des: R.nV === 1 ? 'Serrure femelle, sur le fixe côté bord libre' : 'Serrure femelle, au bord central du vantail ' + ($('lvS').value === 'B' ? 'C' : 'B'), q: 1 }
+  ];
+  lignes.push({ k: 'ser', ref: 'KG-100K', des: R.nV === 1 && !R.femFixe ? 'Serrure KG-100K avec plaque de gâche (un jeu)' : 'Serrure : ensemble mâle KG-100S + femelle KG-100K (un jeu)', q: 1 });
+  lignes.sort((a, b) => ACC_ORD.indexOf(a.k) - ACC_ORD.indexOf(b.k));
+  $('accCorps').innerHTML = lignes.filter(l => accKeys(R).includes(l.k)).map(l => {
+    const q = over[l.k] !== undefined ? over[l.k] : l.q;
+    return `<tr data-k="${l.k}"><td>${l.ref}</td><td>${l.des}</td><td><input type="number" min="0" step="1" value="${q}" oninput="over['${l.k}']=this.value;nomencl()"></td></tr>`;
+  }).join('');
+  const rs = $('rs').value, cs = CAT[rs];
+  let t = R.portes ? `Verre ${ep} mm : un vantail pèse environ ${fmt(poids)} kg (${rs} : ${cs.pw} kg max).` : `Verre ${ep} mm.`;
+  if (R.portes && poids > cs.pw) t += ` Poids trop élevé pour le ${rs}.`;
+  if (R.portes && cs.lw && R.dw > cs.lw) t += ` Vantail plus large que le maximum du ${rs} (${cs.lw} mm).`;
+  if (ep > 12) t += ' Verre de 15 à 19 mm : platines KGH ; le catalogue n\'a pas de KGH-30, et les serrures KG-100 sont prévues pour 10–12 mm.';
+  $('infoAcc').textContent = t;
+}
+champs.concat(['ep', 'poi', 'cL', 'cH', 'cP', 'ch', 'fx', 'pd', 'hd', 'hh', 'hdia', 'lh', 'lvS', 'nM', 'nT', 'nB', 'nJ', 'nF', 'ncW', 'ncD', 'eK', 'proj', 'rmK', 'dK', 'dKd']).forEach(id => $(id).addEventListener('input', afficher));
+init3d();
+remplirCatalogue();
+initOnglets();
+$('cmp').addEventListener('change', () => compareSF(R3));
+$('modele').addEventListener('change', () => { $('msgSave').textContent = ''; appliquer($('modele').value); });
+let m0 = '1';
+try { m0 = localStorage.getItem('shopfront-modele-actif') || '1'; } catch (e) {}
+appliquer(m0);
+</script>
+</body>
+</html>

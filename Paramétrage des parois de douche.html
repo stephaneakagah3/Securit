@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paramétrage des parois de douche</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#f1f4f3;--card:#fff;--ink:#14262b;--mute:#5d7075;--line:#d3dcdb;--acc:#0e7c86;--accink:#fff;--glass:#7fd0d8;--warn:#a85b00;--warnbg:#fff3e0;--wall:#8a9a9d;--dim:#1b7a3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--card:#172629;--ink:#e6efee;--mute:#8da4a8;--line:#2b4044;--acc:#4fc3cd;--accink:#06262a;--glass:#2e8c96;--warn:#ffc27a;--warnbg:#3a2a12;--wall:#6f8286;--dim:#6fd08a;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px clamp(14px,3vw,32px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+h1{font:600 26px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0;letter-spacing:.2px}
+header span{color:var(--mute)}
+nav#tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px clamp(14px,3vw,32px);border-bottom:1px solid var(--line)}
+.tab.on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}.sp{flex:1}
+.bad{border-color:var(--warn)!important;background:var(--warnbg)!important}.good{border-left:3px solid var(--dim)!important}
+.fmsg{display:block;color:var(--warn);margin-top:3px;font-size:12.5px}details{margin-bottom:10px}summary{cursor:pointer;color:var(--acc);margin-bottom:8px}
+@media(max-width:600px){main{padding:10px}section.card{padding:12px}h1{font-size:22px}input,select{font-size:16px}nav#tabs{flex-wrap:nowrap;overflow-x:auto}nav#tabs button{white-space:nowrap}.kpis{gap:14px}}
+#vtabs{display:flex;gap:6px;padding:10px clamp(14px,3vw,32px) 0}#vtabs button{border-radius:6px 6px 0 0;padding:8px 18px}
+#vtabs button[aria-selected=true]{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.grp td{background:var(--bg);font-weight:600}ul.sub{margin:4px 0 0 16px;padding:0;color:var(--mute);font-size:13px}
+.tot{margin:14px 0 0 auto;max-width:340px}.tot td{padding:5px 8px}.tot tr.ttc td{font:600 20px "Barlow Condensed",Barlow,sans-serif;border-top:2px solid var(--ink)}
+#pdf{margin-left:auto}#stat,#saved{font-size:13px;color:var(--mute)}.pr{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.pr.on{border-left:3px solid var(--acc);padding-left:10px}.banner{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:6px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+main{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:20px;padding:20px clamp(14px,3vw,32px);max-width:1400px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+input[type=text],input[type=number],select{display:block;width:100%;margin-top:3px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input:focus-visible,select:focus-visible,button:focus-visible,.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:3px}
+.seg label{flex:1;margin:0;color:var(--ink)}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:8px 6px;cursor:pointer;font-size:14px}
+.seg input:checked+span{background:var(--acc);color:var(--accink);font-weight:600}
+button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+#v3d{touch-action:none;cursor:grab;border-radius:8px}#v3d:focus-visible{outline:2px solid var(--acc)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tools button{padding:5px 10px;font-size:14px}
+svg{width:100%;height:auto;display:block}
+.views{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:end}
+@media(max-width:620px){.views{grid-template-columns:1fr}}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.kpis{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}
+.kpis b{display:block;font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.kpis small{color:var(--mute)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 12px;margin:0 0 8px;font-size:14px}
+.ok{color:var(--mute);font-size:14px;margin:0}
+.hide{display:none}.note{font-size:13px;color:var(--mute);margin:-4px 0 10px}.dim{fill:var(--dim);font-family:Barlow,sans-serif}
+</style></head><body>
+<header><h1>Paramétrage des parois de douche</h1><span id="sub"></span><span id="saved"></span><span id="stat" role="status"></span><button id="pdf" type="button" class="hide">Exporter en PDF</button><button id="reset" type="button">Réinitialiser</button></header>
+<nav id="vtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-p" aria-selected="true">Paramétrage</button><button type="button" role="tab" id="t-d" aria-selected="false">Devis</button><button type="button" role="tab" id="t-r" aria-selected="false">Projets</button></nav>
+<nav id="tabs" aria-label="Parois du projet"></nav><input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Ouvrir un projet">
+<main id="pm">
+<div>
+<section class="card"><h2>Projet</h2>
+<label>Client / projet<input type="text" data-m="projet"></label><div class="row"><label>Dessiné par<input type="text" data-m="dessine"></label><label>Vérifié par<input type="text" data-m="verifie"></label></div><label>Indice de révision<input type="text" data-m="indice" maxlength="3"></label>
+<div class="row"><label>Repère de la paroi<input type="text" data-k="repere"></label>
+<label>Type de paroi<select data-k="type"><option>Paroi fixe</option></select></label></div></section>
+
+<section class="card"><h2>Mesures du terrain</h2>
+<p class="note">Dimensions du cadre, ou de l'espace disponible pour poser la paroi. La hauteur se mesure depuis le sol (appui du verre).</p>
+<div class="row"><label>Largeur (mm)<input type="number" data-k="W" min="300" max="1400" step="1"></label>
+<label>Hauteur (mm)<input type="number" data-k="H" min="1500" max="2400" step="1"></label></div>
+<details><summary>Relevés réels (optionnel)</summary><p class="note">Plusieurs mesures : la plus petite devient la largeur et la hauteur du terrain.</p>
+<div class="row"><label>Largeur haut<input type="number" data-k="r_w1"></label><label>Largeur milieu<input type="number" data-k="r_w2"></label></div>
+<div class="row"><label>Largeur bas<input type="number" data-k="r_w3"></label><label>Hauteur gauche<input type="number" data-k="r_h1"></label></div>
+<div class="row"><label>Hauteur milieu<input type="number" data-k="r_h2"></label><label>Hauteur droite<input type="number" data-k="r_h3"></label></div>
+<div class="row"><label>Diagonale 1<input type="number" data-k="r_d1"></label><label>Diagonale 2<input type="number" data-k="r_d2"></label></div><p class="note" id="eqr"></p></details>
+<label>Mur de fixation
+<div class="seg" role="radiogroup"><label><input type="radio" name="side" data-k="side" value="L"><span>À gauche</span></label><label><input type="radio" name="side" data-k="side" value="R"><span>À droite</span></label></div></label></section>
+
+<section class="card"><h2>Pose et vitrage</h2>
+<label>Mode de pose
+<div class="seg" role="radiogroup"><label><input type="radio" name="mode" data-k="mode" value="P"><span>Pinces</span></label><label><input type="radio" name="mode" data-k="mode" value="U"><span>Profilé U</span></label></div></label>
+<p class="note" id="jeu"></p>
+<label>Épaisseur du verre trempé
+<div class="seg" role="radiogroup"><label><input type="radio" name="ep" data-k="ep" value="8"><span>8 mm</span></label><label><input type="radio" name="ep" data-k="ep" value="10"><span>10 mm</span></label><label><input type="radio" name="ep" data-k="ep" value="12"><span>12 mm</span></label></div></label>
+<div class="row"><label>Finition<select data-k="fin"><option>Inox brossé</option><option>Chrome</option><option>Noir mat</option></select></label>
+<label>Cheville<select data-k="chev"><option>Ø6</option><option>Ø8</option></select></label></div>
+<div class="onlyP"><div class="row"><label>Pinces au sol<select data-k="solN"><option value="auto">Auto selon la largeur</option><option value="1">1 pince</option><option value="2">2 pinces</option></select></label>
+<label>Pinces côté mur<input type="text" value="2" disabled></label></div>
+<div class="row"><label>Pince haute, depuis le haut (mm)<input type="number" data-k="offT" min="100" max="600" step="10"></label>
+<label>Pince basse, depuis le sol (mm)<input type="number" data-k="offB" min="100" max="600" step="10"></label></div></div></section>
+
+<section class="card"><h2>Accessoire</h2>
+<label>Bras stabilisateur<select data-k="acc"><option value="none">Aucun</option><option>KSB 200</option><option>KSB 300</option></select></label>
+<p class="note">Bras télescopique : il se fixe sur le dessus du verre et au mur parallèle à la paroi, pour stabiliser la paroi par le haut.</p>
+<div id="accP"><label>Position depuis le bord libre du verre (mm)<input type="number" data-k="accPos" min="30" max="600" step="10"></label></div></section>
+
+<section class="card"><h2>Receveur</h2>
+<div class="row"><label>Longueur (mm)<input type="number" data-k="RL" min="700" max="2000" step="10"></label>
+<label>Profondeur (mm)<input type="number" data-k="RP" min="700" max="1200" step="10"></label></div>
+<div class="row"><label>Hauteur (mm)<input type="number" data-k="rec" min="20" max="120" step="5"></label>
+<label>Siphon Ø (mm)<input type="number" data-k="siph" min="50" max="120" step="5"></label></div></section>
+</div>
+
+<div class="sticky">
+<section class="card" aria-live="polite"><div id="warns"></div><div class="views"><div><div id="plan"></div><p class="cap">Vue en plan</p></div><div><div id="elev"></div><p class="cap">Élévation</p></div></div>
+<div class="kpis" id="kpis"></div></section>
+<section class="card"><h2>Perspective 3D</h2><div id="v3d" tabindex="0" role="group" aria-label="Vue 3D de la paroi : faites glisser ou utilisez les flèches pour tourner"></div>
+<div class="tools"><button type="button" data-v="-0.6,0.4">Perspective</button><button type="button" data-v="0,0">Face</button><button type="button" data-v="-1.5708,0">Côté</button><button type="button" data-v="0,1.4">Dessus</button></div><p class="cap">Faites glisser pour tourner la vue.</p></section>
+<section class="card"><h2>Nomenclature</h2><table><thead><tr><th>Rep.</th><th>Désignation</th><th>Caractéristiques</th><th class="n">Qté</th></tr></thead><tbody id="nom"></tbody></table></section>
+</div>
+</main>
+<main id="prm" class="hide"><section class="card" style="grid-column:1/-1"><h2>Projets enregistrés</h2><p class="note">Les projets et leurs devis sont enregistrés automatiquement dans ce navigateur. Exportez un fichier pour les archiver ou les transmettre.</p><div class="tools"><button type="button" id="newp">Nouveau projet</button></div><div id="prList"></div></section></main>
+<main id="dvm" class="hide">
+<div>
+<section class="card"><h2>Prestation</h2>
+<div class="seg" role="radiogroup" aria-label="Prestation"><label><input type="radio" name="dmode" data-d="mode" value="pose"><span>Fourniture et pose</span></label><label><input type="radio" name="dmode" data-d="mode" value="four"><span>Fourniture uniquement</span></label></div></section>
+<section class="card"><h2>Tarifs et taxes</h2>
+<p class="note">Prix unitaires hors taxes. Le verre est facturé au m² selon son épaisseur.</p>
+<div class="row"><label>Verre 8 mm, prix du m²<input type="number" min="0" data-d="p8"></label><label>Verre 10 mm, prix du m²<input type="number" min="0" data-d="p10"></label></div>
+<div class="row"><label>Verre 12 mm, prix du m²<input type="number" min="0" data-d="p12"></label><label>Devise<input type="text" data-d="dev"></label></div>
+<div class="row"><label>TVA (%)<input type="number" step="0.1" min="0" data-d="tva"></label><label>CSS (%)<input type="number" step="0.1" min="0" data-d="css"></label></div>
+<div class="row"><label>Référence du devis<input type="text" data-d="ref"></label><label>Validité<input type="text" data-d="valid"></label></div></section>
+<section class="card"><h2>Par paroi</h2><div id="dvParois"></div></section>
+</div>
+<div><section class="card"><h2>Devis</h2><div id="dvTable"></div><div id="dvTot"></div><div class="tools"><button id="dvSave" type="button">Enregistrer le devis</button><button id="dvPdf" type="button" class="hide">Exporter le devis en PDF</button></div></section><section class="card"><h2>Devis enregistrés</h2><div id="dvSaved"></div></section></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.3/svg2pdf.umd.min.js"></script>
+<script>
+const DEF={projet:"SCI RAWAD - paroi de douche fixe",repere:"P1",type:"Paroi fixe",mode:"P",W:900,H:2000,ep:"10",side:"R",RL:1200,RP:900,rec:40,siph:90,solN:"auto",acc:"none",accPos:100,accPrix:0,mo:0,r_w1:0,r_w2:0,r_w3:0,r_h1:0,r_h2:0,r_h3:0,r_d1:0,r_d2:0,fin:"Inox brossé",offT:300,offB:300,chev:"Ø6"};
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NEWMETA={projet:"SCI RAWAD - paroi de douche fixe",dessine:"",verifie:"",indice:"A"};
+const DVDEF={mode:"pose",p8:0,p10:0,p12:0,tva:18,css:1,dev:"FCFA",valid:"30 jours",ref:""};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const LK="pd-lib",CK="pd-cur";
+let PR={meta:{...NEWMETA},parois:[{...DEF}],cur:0,dv:{...DVDEF},devs:[],id:uid()},S=PR.parois[0];
+function load(o){PR={meta:{...NEWMETA,...o.meta},parois:o.parois.map(x=>({...DEF,...x})),cur:Math.min(o.cur||0,o.parois.length-1),dv:{...DVDEF,...o.dv},devs:o.devs||[],id:o.id||uid(),upd:o.upd};S=PR.parois[PR.cur]}
+function libGet(){try{return JSON.parse(localStorage.getItem(LK))||{}}catch(e){return{}}}
+try{const L=libGet(),c=localStorage.getItem(CK);if(L[c])load(L[c]);else{const t=localStorage.getItem("paroi-douche-3");if(t){const o=JSON.parse(t);if(o&&o.parois&&o.parois.length)load(o)}else{const t2=localStorage.getItem("paroi-douche-2");if(t2){const o=JSON.parse(t2);PR.meta.projet=o.projet||PR.meta.projet;PR.parois=[{...DEF,...o}];S=PR.parois[0]}}}}catch(e){}
+const els=[...document.querySelectorAll("[data-k]")],mels=[...document.querySelectorAll("[data-m]")],dels=[...document.querySelectorAll("[data-d]")];
+function sync(){els.forEach(e=>{const k=e.dataset.k;if(e.type==="radio")e.checked=String(S[k])===e.value;else e.value=(k.startsWith("r_")&&!S[k])?"":(S[k]??"")});mels.forEach(e=>e.value=PR.meta[e.dataset.m]);dels.forEach(e=>{if(e===document.activeElement)return;const k=e.dataset.d;if(e.type==="radio")e.checked=String(PR.dv[k])===e.value;else e.value=PR.dv[k]??""})}
+const save=()=>{try{const L=libGet();PR.upd=Date.now();L[PR.id]=PR;localStorage.setItem(LK,JSON.stringify(L));localStorage.setItem(CK,PR.id);$("#saved").textContent="Enregistré à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}catch(x){$("#saved").textContent="Enregistrement local impossible : exportez un fichier."}};
+const evtOf=e=>e.tagName==="SELECT"||e.type==="radio"?"change":"input";
+els.forEach(e=>e.addEventListener(evtOf(e),()=>{
+ if(e.type==="radio"&&!e.checked)return;
+ const k=e.dataset.k;let v=e.value;
+ if(e.type==="number"){if(v===""){if(!k.startsWith("r_"))return;v=0}else v=+v}
+ S[k]=v;
+ if(k.startsWith("r_")){const mn=a=>{a=a.filter(x=>x>0);return a.length?Math.min(...a):0},w=mn([S.r_w1,S.r_w2,S.r_w3]),h=mn([S.r_h1,S.r_h2,S.r_h3]);if(w)S.W=w;if(h)S.H=h;sync()}
+ save();render()}));
+mels.forEach(e=>e.addEventListener("input",()=>{PR.meta[e.dataset.m]=e.value;save();render()}));
+$("#reset").onclick=()=>{Object.assign(S,{...DEF,repere:S.repere});sync();save();render()};
+function go(i){PR.cur=i;S=PR.parois[i];sync();save();render();if(VIEW==="d")drawDevis(true)}
+function tabs(){$("#tabs").innerHTML=PR.parois.map((p,i)=>`<button type="button" data-i="${i}" class="tab${i===PR.cur?" on":""}">${esc(p.repere||"?")}</button>`).join("")+`<button type="button" id="add">+ Paroi</button><button type="button" id="dup">Dupliquer</button><button type="button" id="del"${PR.parois.length<2?" disabled":""}>Supprimer</button><span class="sp"></span><button type="button" id="savep">Exporter (fichier)</button><button type="button" id="openp">Importer (fichier)</button>`}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.i!==undefined)return go(+b.dataset.i);
+ if(b.id==="add"){PR.parois.push({...DEF,repere:"P"+(PR.parois.length+1)});go(PR.parois.length-1)}
+ else if(b.id==="dup"){PR.parois.push({...S,repere:S.repere+"-bis"});go(PR.parois.length-1)}
+ else if(b.id==="del"&&PR.parois.length>1){PR.parois.splice(PR.cur,1);go(Math.max(0,PR.cur-1))}
+ else if(b.id==="savep")saveProject();else if(b.id==="openp")$("#file").click()});
+async function saveProject(){let dl=null;try{dl=window.claude?await claude.use("downloads"):null}catch(e){}
+ if(!dl){stat("L'enregistrement n'est pas disponible dans cette vue.");return}
+ try{await dl.save({filename:"Projet_"+(PR.meta.projet||"douche").replace(/[^A-Za-z0-9_-]+/g,"_")+".json",data:new Blob([JSON.stringify(PR,null,1)],{type:"application/json"})});stat("Projet enregistré.")}catch(e){stat("Enregistrement annulé.")}}
+$("#file").addEventListener("change",async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;
+ try{const o=JSON.parse(await fl.text());if(!o||!Array.isArray(o.parois)||!o.parois.length)throw 0;o.id=uid();load(o);sync();save();render();if(VIEW==="d")drawDevis(true);stat("Projet ouvert : "+PR.parois.length+" paroi(s).")}catch(x){stat("Fichier non reconnu.")}});
+
+const f=n=>Math.round(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," "),ink="var(--ink)",NS='vector-effect="non-scaling-stroke"';
+const T=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--dim)" ${NS}/>`;
+function dimH(x1,x2,y,t,fs){return `<g class="dim">${T(x1,y,x2,y)}${T(x1,y-fs*.5,x1,y+fs*.5)}${T(x2,y-fs*.5,x2,y+fs*.5)}<text x="${(x1+x2)/2}" y="${y-fs*.35}" font-size="${fs}" text-anchor="middle">${t}</text></g>`}
+function dimV(x,y1,y2,t,fs){return `<g class="dim">${T(x,y1,x,y2)}${T(x-fs*.5,y1,x+fs*.5,y1)}${T(x-fs*.5,y2,x+fs*.5,y2)}<text transform="translate(${x-fs*.35} ${(y1+y2)/2}) rotate(-90)" font-size="${fs}" text-anchor="middle">${t}</text></g>`}
+function render(){
+ const U=S.mode==="U";
+ if(U&&+S.ep>8){S.ep="8";save()}
+ const {W,H,RL,RP,rec,siph,offT,offB}=S,ep=+S.ep,L=S.side==="L",j=U?5:4;
+ const gW=W-j,gH=H-j,area=gW*gH/1e6,kg=area*2.5*ep;
+ const nSol=S.solN==="auto"?(W<=700?1:2):+S.solN, fr=nSol===1?[.5]:[.25,.75];
+ const zt=H-offT,zb=offB,nP=2+nSol;
+ const lenU=[gH,gW], fixU=lenU.reduce((a,l)=>a+Math.ceil(l/400)+1,0);
+ // élévation
+ const wt=200,fs=Math.max(W,H)/30,m=fs*6,wy=H+100,Y=z=>wy-z,gx0=L?j:0,wx=L?-wt:W;
+ let e=`<svg viewBox="${-wt*(L?1:0)-m} ${-fs*7} ${W+wt+m*2} ${H+100+rec+fs*9}" role="img" aria-label="Élévation de la paroi">`;
+ e+=`<rect x="${wx}" y="0" width="${wt}" height="${wy}" fill="var(--wall)" opacity=".35" stroke="${ink}" ${NS}/>`;
+ e+=`<rect x="${-wt*(L?1:0)-fs*3}" y="${Y(0)}" width="${W+wt+fs*6}" height="${rec}" fill="var(--wall)" opacity=".5" stroke="${ink}" ${NS}/>`;
+ e+=`<line x1="${-wt*(L?1:0)-fs*3}" x2="${W+wt*(L?0:1)+fs*3}" y1="${Y(0)}" y2="${Y(0)}" stroke="${ink}" stroke-width="2" ${NS}/>`;
+ e+=`<rect x="${gx0}" y="${Y(H)}" width="${gW}" height="${gH}" fill="var(--glass)" fill-opacity=".35" stroke="var(--acc)" stroke-width="2" ${NS}/>`;
+ if(U){e+=`<rect x="${L?0:W-20}" y="${Y(H)}" width="20" height="${H}" fill="var(--card)" stroke="${ink}" ${NS}/><rect x="0" y="${Y(20)}" width="${W}" height="20" fill="var(--card)" stroke="${ink}" ${NS}/>`}
+ else{[zb,zt].forEach(z=>{e+=`<rect x="${L?0:W-45}" y="${Y(z)-30}" width="45" height="60" fill="var(--card)" stroke="${ink}" ${NS}/>`});
+  fr.forEach(p=>{e+=`<rect x="${gx0+gW*p-30}" y="${Y(35)}" width="60" height="35" fill="var(--card)" stroke="${ink}" ${NS}/>`})}
+ const A=S.acc!=="none",az=H+12,ax=L?W-S.accPos:S.accPos,ay=Math.max(j+30,Math.min(j+gW-S.accPos,RP-30));
+ if(A)e+=`<rect x="${ax-25}" y="${Y(H+24)}" width="50" height="64" fill="var(--card)" stroke="${ink}" ${NS}/><circle cx="${ax}" cy="${Y(az)}" r="9" fill="${ink}"/><text x="${ax+40}" y="${Y(H)-30}" font-size="${fs}" fill="${ink}">7</text>`+(L?dimH(ax,W,Y(H)-fs*8,f(S.accPos),fs):dimH(0,ax,Y(H)-fs*8,f(S.accPos),fs));
+ const xl=L?W+fs*3:-fs*3, xl2=L?W+fs*6:-fs*6;
+ e+=dimV(xl,Y(0),Y(H),f(H),fs)+dimV(xl2,Y(j),Y(H),f(gH),fs)+dimH(0,W,Y(H)-fs*2.5,f(W),fs)+dimH(gx0,gx0+gW,Y(H)-fs*5.5,f(gW),fs);
+ if(!U){const xr=L?-fs*3:W+fs*3,ch=[0,zb,zt,H];for(let i=0;i<3;i++)e+=dimV(xr,Y(ch[i]),Y(ch[i+1]),f(ch[i+1]-ch[i]),fs)}
+ e+=`</svg>`;
+ // plan
+ const pf=Math.max(RL,RP)/30,pw=200,px0=L?0:pw;
+ let p=`<svg viewBox="${-pf*4} ${-pw-pf*3} ${RL+pw+pf*9} ${RP+pw+pf*10}" role="img" aria-label="Vue en plan">`;
+ p+=`<path d="${L?`M${-pw/2} ${-pw} H${RL+pw} V${RP} H${RL} V0 H${-pw/2} Z`:`M0 ${-pw} H${px0+RL+pw/2} V0 H${px0} V${RP} H0 Z`}" fill="var(--wall)" opacity=".35" stroke="${ink}" ${NS}/>`;
+ p+=`<rect x="${px0}" y="0" width="${RL}" height="${RP}" fill="var(--card)" stroke="${ink}" ${NS}/>`;
+ const gx=L?px0:px0+RL,y1=j,y2=Math.min(j+gW,RP);
+ p+=`<line x1="${gx}" x2="${gx}" y1="${y1}" y2="${y2}" stroke="var(--acc)" stroke-width="4" ${NS}/>`;
+ const mk=(y)=>`<rect x="${gx-35}" y="${y-30}" width="70" height="60" fill="var(--card)" stroke="${ink}" ${NS}/>`;
+ if(U)p+=`<rect x="${gx-14}" y="0" width="28" height="${y2}" fill="none" stroke="${ink}" stroke-dasharray="6 4" ${NS}/>`;
+ else{p+=mk(25);fr.forEach(q=>p+=mk(y1+gW*q))}
+ if(A){const wf=L?px0+RL:px0;p+=`<line x1="${gx}" x2="${wf}" y1="${ay}" y2="${ay}" stroke="${ink}" stroke-width="3" ${NS}/><text x="${(gx+wf)/2}" y="${ay-pf*.5}" font-size="${pf*1.1}" text-anchor="middle" fill="${ink}">7 - ${S.acc}</text>`}
+ p+=`<circle cx="${px0+RL/2}" cy="${RP/2}" r="${siph/2}" fill="none" stroke="${ink}" ${NS}/>`;
+ p+=dimH(px0,px0+RL,RP+pf*3,f(RL),pf)+dimV(L?px0-pf*3:px0+RL+pf*3,0,RP,f(RP),pf)+`</svg>`;
+ $("#elev").innerHTML=e;$("#plan").innerHTML=p;
+ $("#sub").textContent=`${PR.meta.projet} · repère ${S.repere}`;tabs();
+ // interface selon le mode
+ $("#accP").classList.toggle("hide",!A);
+ document.querySelectorAll(".onlyP").forEach(n=>n.classList.toggle("hide",U));
+ document.querySelectorAll('[data-k="ep"]').forEach(r=>{if(r.value!=="8")r.disabled=U});
+ sync();
+ $("#jeu").textContent=U?"Profilé en U aluminium, 8 mm de verre maximum : on retire 5 mm côté mur et 5 mm côté sol.":"Pose sur pinces : on retire 4 mm côté mur et 4 mm côté sol.";
+ // alertes
+ const w=[];
+ if(W>RP+1)w.push(`La paroi (${f(W)} mm) dépasse la profondeur du receveur (${f(RP)} mm) : elle sera dessinée limitée à ${f(RP)} mm.`);
+ if(ep===8&&(H>2100||W>1000))w.push("En 8 mm, la paroi est limite au-delà de 2100 mm de haut ou 1000 mm de large : préférez le 10 mm avec des pinces.");
+ if(W>1200)w.push("Au-delà de 1200 mm de large, prévoyez une barre de stabilité.");
+ if(!U&&offT+offB>H/2)w.push("Les pinces haute et basse sont trop proches du centre de la paroi.");
+ if(kg>40)w.push(`Le vitrage pèse ${f(kg)} kg : pose à deux personnes avec ventouses.`);
+ const dg=Math.abs((S.r_d1||0)-(S.r_d2||0)),sp=a=>{a=a.filter(x=>x>0);return a.length>1?Math.max(...a)-Math.min(...a):0};
+ if(S.r_d1&&S.r_d2&&dg>5)w.push(`Terrain non d'équerre : les diagonales diffèrent de ${f(dg)} mm (au-delà de 5 mm, vérifiez les jeux).`);
+ const sw=sp([S.r_w1,S.r_w2,S.r_w3]),sh=sp([S.r_h1,S.r_h2,S.r_h3]);
+ if(sw>10)w.push(`Les largeurs relevées varient de ${f(sw)} mm : le plus petit relevé est retenu.`);
+ if(sh>10)w.push(`Les hauteurs relevées varient de ${f(sh)} mm : le plus petit relevé est retenu.`);
+ $("#eqr").textContent=S.r_d1&&S.r_d2?`Écart d'équerrage : ${f(dg)} mm`:"";
+ $("#warns").innerHTML=w.length?w.map(t=>`<p class="warn">${t}</p>`).join(""):`<p class="ok">Aucune alerte : les paramètres sont cohérents.</p>`;
+ const MAP=[["La paroi (",["W","RP"]],["En 8 mm",["H","W"]],["Au-delà de 1200",["W"]],["Les pinces haute",["offT","offB"]],["Le vitrage pèse",["H"]],["Terrain non",["r_d1","r_d2"]],["Les largeurs",["r_w1"]],["Les hauteurs",["r_h1"]]];
+ document.querySelectorAll(".fmsg").forEach(n=>n.remove());els.forEach(e=>e.classList.remove("bad","good"));
+ w.forEach(t=>{const m=MAP.find(x=>t.startsWith(x[0]));if(m)m[1].forEach((k,i)=>{const el=els.find(e=>e.dataset.k===k),lab=el&&el.closest("label");if(lab){el.classList.add("bad");if(i===0){const sm=document.createElement("small");sm.className="fmsg";sm.textContent=t;lab.appendChild(sm)}}})});
+ ["W","H","RP","offT","offB"].forEach(k=>{const el=els.find(e=>e.dataset.k===k);if(el&&!el.classList.contains("bad"))el.classList.add("good")});
+ $("#kpis").innerHTML=`<div><b>${f(W)} × ${f(H)} mm</b><small>Terrain</small></div><div><b>${f(gW)} × ${f(gH)} mm</b><small>Verre à commander, ${ep} mm</small></div><div><b>${area.toFixed(2).replace(".",",")} m²</b><small>Surface</small></div><div><b>${f(kg)} kg</b><small>Poids du verre</small></div>`;
+ const ml=((gW+gH)/1000).toFixed(2).replace(".",",");
+ const rows=[[1,"Vitrage fixe trempé",`Verre sécurité ${ep} mm (EN 12150) - ${f(gW)} x ${f(gH)}`,1],
+ U?[2,"Profilé U aluminium",`${S.fin} - mur : ${f(gH)} mm, sol : ${f(gW)} mm`,2]:[2,"Pince murale",`${S.fin} - pour verre ${ep} mm : 2 côté mur + ${nSol} au sol`,nP],
+ [3,"Vis + cheville",U?`${S.chev} - 1 fixation tous les 400 mm environ`:`${S.chev} - 1 jeu par pince`,(U?fixU:nP)+(A?2:0)],
+ [4,"Joint silicone sanitaire",`Pied de vitrage et côté mur - ${ml} ml`,1],
+ [5,"Receveur de douche",`${f(RL)} x ${f(RP)} - hauteur ${f(rec)}`,1],[6,"Siphon",`Ø${f(siph)}`,1]];
+ if(A)rows.push([7,"Bras stabilisateur télescopique",`${S.acc} - sur le dessus du verre et au mur parallèle à la paroi`,1]);
+ $("#nom").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td></tr>`).join("");
+ M={e,p,rows,gW,gH,j,U,ep,L,fr,zt,zb,nSol,nP,A,az,ay};
+ draw3D();
+}
+let yaw=-.6,pitch=.4,M=null;
+function boxes3(){
+ const {RL,RP,rec,H}=S,{gW,gH,j,U,L,ep,fr,zt,zb}=M,wt=200,Hw=H+100,wl='var(--wall)',c='var(--card)';
+ const g=[[-wt,0,-wt,RL+wt,Hw,0,wl,.35],L?[RL,0,0,RL+wt,Hw,RP,wl,.35]:[-wt,0,0,0,Hw,RP,wl,.35],[0,-rec,0,RL,0,RP,wl,.6]],fx=[];
+ const x0=L?0:RL-ep,x1=x0+ep,a=x0-6,b=x1+6;
+ if(M.A)fx.push([x0-8,M.az-52,M.ay-25,x1+8,M.az-2,M.ay+25,c,1],L?[x0,M.az-12,M.ay-12,RL,M.az+12,M.ay+12,c,1]:[0,M.az-12,M.ay-12,x1,M.az+12,M.ay+12,c,1]);
+ if(U)fx.push([a,0,0,b,H,20,c,1],[a,0,0,b,20,j+gW,c,1]);
+ else{[zb,zt].forEach(z=>fx.push([a,z-30,0,b,z+30,32,c,1]));fr.forEach(q=>{const z=j+gW*q;fx.push([a,0,z-30,b,35,z+30,c,1])})}
+ return [g,fx,[[x0,j,j,x1,H,j+gW,'var(--glass)',.4]]];
+}
+function svg3D(){
+ const {RL,RP,rec,H}=S,wt=200,r=Math.hypot(RL+2*wt,H+100+rec,RP+wt)/2,d=r*3,F=250/r*d;
+ const C=[RL/2,(H+100-rec)/2,RP/2],cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=q=>{const x=q[0]-C[0],y=q[1]-C[1],z=q[2]-C[2],x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp,s=F/(d-z2);return[400+x1*s,300-y2*s,z2]};
+ let out="";
+ for(const grp of boxes3()){const faces=[];
+  for(const [x0,y0,z0,x1,y1,z1,fill,fo] of grp){
+   const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(P);
+   [[0,1,2,3,.8],[4,5,6,7,.8],[0,1,5,4,1],[3,2,6,7,1],[0,3,7,4,.65],[1,2,6,5,.65]].forEach(q=>{
+    const pts=q.slice(0,4).map(i=>v[i]),steel=fill==="var(--card)",g=Math.round(255*(.62+.38*q[4]));
+    faces.push({pts,z:pts.reduce((a,t)=>a+t[2],0)/4,fill:steel?`rgb(${g},${g},${g})`:fill,o:steel?1:fo*q[4]})})}
+  faces.sort((a,b)=>a.z-b.z);
+  faces.forEach(q=>out+=`<polygon points="${q.pts.map(t=>t[0].toFixed(1)+","+t[1].toFixed(1)).join(" ")}" fill="${q.fill}" fill-opacity="${q.o.toFixed(2)}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" ${NS}/>`)}
+ return `<svg viewBox="0 0 800 600" role="img" aria-label="Perspective 3D de la paroi">${out}</svg>`;
+}
+function draw3D(){$("#v3d").innerHTML=svg3D()}
+const v3=$("#v3d");let drag=null;
+const clampP=v=>Math.max(-.2,Math.min(1.4,v));
+v3.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];v3.setPointerCapture(e.pointerId)});
+v3.addEventListener("pointermove",e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=clampP(pitch+(e.clientY-drag[1])*.008);drag=[e.clientX,e.clientY];draw3D()});
+["pointerup","pointercancel"].forEach(t=>v3.addEventListener(t,()=>{drag=null}));
+v3.addEventListener("keydown",e=>{const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pitch=clampP(pitch+m[1]);draw3D()}});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{[yaw,pitch]=b.dataset.v.split(",").map(Number);draw3D()});
+// ---- export PDF
+const LIGHT={"--ink":"#14262b","--glass":"#7fd0d8","--acc":"#0e7c86","--wall":"#8a9a9d","--card":"#ffffff","--dim":"#1b7a3a"};
+const flat=s=>s.replace(/var\((--[a-z]+)\)/g,(m,k)=>LIGHT[k]||"#000").replace(/class="dim"/g,'font-family="Helvetica,Arial,sans-serif" fill="#1b7a3a"').replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" ');
+function toPng(svg,wpx){return new Promise((res,rej)=>{
+ const m=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number),hpx=Math.round(wpx*m[3]/m[2]);
+ const x=flat(svg).replace("<svg ",`<svg width="${wpx}" height="${hpx}" `),img=new Image();
+ img.onload=()=>{const cv=document.createElement("canvas");cv.width=wpx;cv.height=hpx;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,wpx,hpx);g.drawImage(img,0,0);res({url:cv.toDataURL("image/png"),ratio:m[3]/m[2]})};
+ img.onerror=()=>rej(new Error("image"));img.src="data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(x)))})}
+const stat=t=>{$("#stat").textContent=t};
+const flatV=(svg)=>{const m=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);return flat(svg).replace(/ vector-effect="non-scaling-stroke"/g,"").replace(/ stroke-width="(?!1\.5")[\d.]+"/g,"").replace('stroke-width="1.5"',`stroke-width="${(m[2]/420).toFixed(2)}"`)};
+async function exportPdf(){
+ let dl=null;try{dl=window.claude?await claude.use("downloads"):null}catch(e){}
+ if(!dl){stat("L'export PDF n'est pas disponible dans cette vue.");return}
+ if(!window.jspdf){stat("Le moteur PDF n'a pas pu se charger : vérifiez la connexion.");return}
+ const b=$("#pdf");b.disabled=true;stat("Création du PDF…");
+ const keep=PR.cur,N=PR.parois.length,MT=PR.meta;
+ try{
+  const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a3"}),K=2.8346,PH=297,OC=[128,97,0],INK=[20,38,43],LG=[235,235,235],date=new Date().toLocaleDateString("fr-FR");
+  const s2p=window.svg2pdf&&(window.svg2pdf.svg2pdf||window.svg2pdf),vec=doc.svg?(el,o)=>doc.svg(el,o):(typeof s2p==="function"?(el,o)=>s2p(el,doc,o):null);
+  const tx=(t,x,y,sz=2.4,o={})=>{doc.setFont("helvetica",o.b?"bold":"normal");doc.setFontSize(sz*K);doc.setTextColor(...(o.c||INK));doc.text(String(t),x,PH-y,{align:o.a||"left"})};
+  const bx=(x,y,w,h,fill,lw=.25)=>{doc.setLineWidth(lw);doc.setDrawColor(...INK);if(fill){doc.setFillColor(...fill);doc.rect(x,PH-y-h,w,h,"FD")}else doc.rect(x,PH-y-h,w,h)};
+  const fit=async(svg,x,y,w,h)=>{const m=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number),ratio=m[3]/m[2];let iw=w,ih=w*ratio;if(ih>h){ih=h;iw=h/ratio}
+   const X=x+(w-iw)/2,Yt=PH-y-h+(h-ih)/2;
+   if(vec){try{const host=document.createElement("div");host.style.cssText="position:absolute;left:-99999px;top:0";host.innerHTML=flatV(svg).replace("<svg ",`<svg width="800" height="${Math.round(800*ratio)}" `);document.body.appendChild(host);try{await vec(host.firstChild,{x:X,y:Yt,width:iw,height:ih})}finally{host.remove()}return}catch(e){}}
+   const im=await toPng(svg,1800);doc.addImage(im.url,"PNG",X,Yt,iw,ih)};
+  const cell=(x,y,w,h,l,v,sz=2.8,b=0)=>{bx(x,y,w,h,null);tx(l,x+1.2,y+h-2.5,1.6,{c:[110,110,110]});tx(v,x+1.2,y+1.8,sz,{b})};
+  const cart=(titre,pl)=>{cell(220,48,190,17,"PROJET",MT.projet,4.4,1);cell(220,36,190,12,"TITRE",titre,3);
+   [["ÉCHELLES","Schéma, hors échelle"],["UNITÉ","mm"],["FORMAT","A3"]].forEach(([l,v],i)=>cell(220+i*190/3,24,190/3,12,l,v,3));
+   [["DATE",date],["DESSINÉ PAR",MT.dessine],["VÉRIFIÉ PAR",MT.verifie],["PLANCHE / INDICE",`${pl}  -  ${MT.indice}`]].forEach(([l,v],i)=>cell(220+i*47.5,10,47.5,14,l,v,3,i===3))};
+  const NN=n=>String(n).padStart(2,"0"),sums=[];
+  for(let k=0;k<N;k++){S=PR.parois[k];render();sums.push({r:S.repere,d:`Paroi fixe - pose ${M.U?"profilé U":"pinces"} - terrain ${f(S.W)} x ${f(S.H)} mm - verre ${f(M.gW)} x ${f(M.gH)} mm, ${M.ep} mm${M.A?" - bras "+S.acc:""}`})}
+  // page 1 : index
+  bx(10,10,400,277,null,.7);tx("DOSSIER - PAROIS DE DOUCHE",15,268,7,{b:1,c:OC});tx(MT.projet,15,257,4.5);
+  const ic=[[15,14,"N°"],[29,34,"REPÈRE"],[63,262,"DÉSIGNATION"],[325,30,"PLANCHE"],[355,20,"IND."]];
+  ic.forEach(([x,w,h])=>{bx(x,240,w,7,LG);tx(h,x+1.2,242.4,2.2,{b:1})});
+  sums.slice(0,24).forEach((q,i)=>{const y=233-7*i;[NN(i+1),q.r,q.d,NN(i+2),MT.indice].forEach((v,c)=>{bx(ic[c][0],y,ic[c][1],7,[255,255,255]);tx(v,ic[c][0]+1.2,y+2.4,2.2)})});
+  cart("INDEX DES PLANCHES",`01/${NN(N+1)}`);
+  for(let k=0;k<N;k++){
+   S=PR.parois[k];render();doc.addPage();
+   const {U,ep}=M;
+   bx(10,10,400,277,null,.7);
+   tx("ÉLÉVATION",15,278,3.6,{c:OC});await fit(M.e,15,22,135,252);
+   tx("VUE EN PLAN",155,274,3.6,{c:OC});await fit(M.p,155,156,120,114);
+   tx("PERSPECTIVE 3D",280,274,3.6,{c:OC});await fit(svg3D(),280,156,128,114);
+   const notes=["1. Toutes les cotes sont en millimètres.","2. Dimensions indicatives - À CONFIRMER sur site.",`3. Verre trempé de sécurité ${ep} mm (EN 12150).`,U?`4. Profilés U aluminium, fixation vis + cheville ${S.chev}.`:`4. Pinces murales, fixation vis + cheville ${S.chev}.`,"5. Joint silicone sanitaire en pied de vitrage et côté mur.","6. Schéma de principe : vues non à l'échelle.",`7. Les repères 1 à ${M.rows.length} renvoient à la nomenclature.`].concat(M.A?[`8. Bras ${S.acc} fixé sur le dessus du verre et au mur parallèle à la paroi.`]:[]);
+   tx("NOTES",155,135,3,{b:1,c:OC});let y=129;
+   notes.forEach(n=>doc.splitTextToSize(n,58).forEach(l=>{doc.setFontSize(2.3*K);tx(l,155,y,2.3,{c:OC});y-=4.6}));
+   y-=6;tx("DONNÉES",155,y,3,{b:1,c:OC});y-=6;
+   [`Terrain : ${f(S.W)} x ${f(S.H)} mm`,`Verre à commander : ${f(M.gW)} x ${f(M.gH)} mm, ${ep} mm`,`Pose : ${U?"profilé U aluminium":"pinces"}`,`Jeu retiré : ${M.j} mm côté mur et côté sol`,`Mur de fixation : ${M.L?"à gauche":"à droite"}`].concat(M.A?[`Accessoire : bras ${S.acc} sur le dessus du verre, à ${f(S.accPos)} mm du bord libre`]:[]).forEach(l=>{doc.splitTextToSize(l,58).forEach(t=>{tx(t,155,y,2.3,{c:OC});y-=4.6})});
+   const cx=[220,232,302,394,410];tx("NOMENCLATURE",220,149,3,{b:1,c:OC});
+   ["REP.","DÉSIGNATION","CARACTÉRISTIQUES","QTÉ"].forEach((h,i)=>{bx(cx[i],139,cx[i+1]-cx[i],7,LG);tx(h,cx[i]+1.2,141.4,2.2,{b:1})});
+   M.rows.forEach((r,j)=>{const yy=139-7*(j+1);r.forEach((v,i)=>{bx(cx[i],yy,cx[i+1]-cx[i],7,[255,255,255]);tx(v,cx[i]+1.2,yy+2.4,2.2,{b:i===0})})});
+   tx("INDEX DES PLANCHES / RÉVISIONS",220,86.8,2.4,{b:1,c:OC});
+   const ix=[[220,12],[232,118],[350,16],[366,44]];
+   [["N°","DÉSIGNATION","IND.","DATE"],[NN(k+2),`PAROI ${S.repere} - ${sums[k].d.slice(0,60)}`,MT.indice,date]].forEach((row,r)=>row.forEach((v,i)=>{const yy=r?73:79;bx(ix[i][0],yy,ix[i][1],6,LG);tx(v,ix[i][0]+1.2,yy+1.9,2.2,{b:1})}));
+   cart(`PAROI DE DOUCHE - REPÈRE ${S.repere} - POSE ${U?"PROFILÉ U":"PINCES"}`,`${NN(k+2)}/${NN(N+1)}`);
+  }
+  await dl.save({filename:"Projet_"+(MT.projet||"douche").replace(/[^A-Za-z0-9_-]+/g,"_")+".pdf",data:doc.output("blob")});
+  stat(`PDF enregistré : ${N+1} planches${vec?" (vecteur)":""}.`);
+ }catch(e){stat(e&&e.code==="declined"?"Enregistrement annulé.":"L'export a échoué : réessayez.")}
+ S=PR.parois[keep];PR.cur=keep;render();
+ b.disabled=false;
+}
+// ---- devis
+let VIEW="p";
+const mon=(n,d)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0]/g," ");
+function setView(v){VIEW=v;$("#pm").classList.toggle("hide",v!=="p");$("#dvm").classList.toggle("hide",v!=="d");$("#prm").classList.toggle("hide",v!=="r");$("#t-r").setAttribute("aria-selected",String(v==="r"));
+ $("#t-p").setAttribute("aria-selected",String(v==="p"));$("#t-d").setAttribute("aria-selected",String(v==="d"));
+ $("#pdf").style.display=v==="p"?"":"none";if(v==="d")drawDevis(true);if(v==="r")drawProjects()}
+$("#t-p").onclick=()=>setView("p");$("#t-d").onclick=()=>setView("d");$("#t-r").onclick=()=>setView("r");
+function collect(){const keep=PR.cur,out=[];PR.parois.forEach(p=>{S=p;render();out.push({p,M:{...M}})});S=PR.parois[keep];render();return out}
+function devisData(){const D=PR.dv,dec=/fcfa|xaf|xof/i.test(D.dev)?0:2,k=10**dec,r=n=>Math.round(n*k)/k,lines=[];let ht=0;
+ collect().forEach(({p,M})=>{
+  const m2=Math.ceil(M.gW*M.gH/1e4)/100,pu=+D["p"+M.ep]||0,acc=M.rows.filter(w=>[2,3,4,7].includes(w[0])).map(w=>`${w[3]} x ${w[1]} (${w[2]})`);
+  const L=[{d:`Vitrage trempé ${M.ep} mm - ${f(M.gW)} x ${f(M.gH)} mm`,q:m2,u:"m²",pu,t:r(m2*pu)},{d:"Accessoires de pose (ensemble)",q:1,u:"ens.",pu:p.accPrix||0,t:r(p.accPrix||0),sub:acc}];
+  if(D.mode==="pose")L.push({d:"Main d'œuvre - pose (forfait)",q:1,u:"forfait",pu:p.mo||0,t:r(p.mo||0)});
+  L.forEach(l=>ht+=l.t);lines.push({rep:p.repere,L})});
+ const tva=r(ht*D.tva/100),css=r(ht*D.css/100);return {lines,ht:r(ht),tva,css,ttc:r(ht+tva+css),dec,D}}
+const qf=l=>l.u==="m²"?l.q.toFixed(2).replace(".",","):l.q;
+function drawDevis(full){paintDevis(devisData(),full,"");drawSaved()}
+function paintDevis(d,full,banner){const D=d.D,m=n=>mon(n,d.dec);
+ if(full)$("#dvParois").innerHTML=PR.parois.map((p,i)=>`<div class="row"><label>${esc(p.repere)} - accessoires, prix de l'ensemble (${esc(D.dev)})<input type="number" min="0" data-pi="${i}" data-pf="accPrix" value="${p.accPrix||""}"></label>${D.mode==="pose"?`<label>${esc(p.repere)} - main d'œuvre, forfait (${esc(D.dev)})<input type="number" min="0" data-pi="${i}" data-pf="mo" value="${p.mo||""}"></label>`:""}</div>`).join("");
+ $("#dvTable").innerHTML=banner+`<table><thead><tr><th>Désignation</th><th class="n">Qté</th><th>Unité</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>`+d.lines.map(g=>`<tr class="grp"><td colspan="5">Paroi ${esc(g.rep)}</td></tr>`+g.L.map(l=>`<tr><td>${esc(l.d)}${l.sub?`<ul class="sub">${l.sub.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:""}</td><td class="n">${qf(l)}</td><td>${l.u}</td><td class="n">${m(l.pu)}</td><td class="n">${m(l.t)}</td></tr>`).join("")).join("")+`</tbody></table>`;
+ $("#dvTot").innerHTML=`<table class="tot"><tr><td>Total HT</td><td class="n">${m(d.ht)} ${esc(D.dev)}</td></tr><tr><td>TVA (${D.tva} %)</td><td class="n">${m(d.tva)} ${esc(D.dev)}</td></tr><tr><td>CSS (${D.css} %)</td><td class="n">${m(d.css)} ${esc(D.dev)}</td></tr><tr class="ttc"><td>Total TTC</td><td class="n">${m(d.ttc)} ${esc(D.dev)}</td></tr></table><p class="cap">TVA et CSS calculées sur le total HT. ${D.mode==="pose"?"Fourniture et pose.":"Fourniture uniquement : la pose n'est pas incluse."}${d.ht?"":" Renseignez les prix pour obtenir un total."}</p>`}
+dels.forEach(e=>e.addEventListener(evtOf(e),()=>{if(e.type==="radio"&&!e.checked)return;const k=e.dataset.d;PR.dv[k]=e.type==="number"?(+e.value||0):e.value;save();drawDevis(k==="mode"||k==="dev")}));
+$("#dvParois").addEventListener("input",e=>{const t=e.target;if(t.dataset.pi===undefined)return;PR.parois[+t.dataset.pi][t.dataset.pf]=+t.value||0;save();drawDevis(false)});
+async function devisPdf(d0,ref0,date0){
+ let dl=null;try{dl=window.claude?await claude.use("downloads"):null}catch(e){}
+ if(!dl){stat("L'export n'est pas disponible dans cette vue.");return}
+ if(!window.jspdf){stat("Le moteur PDF n'a pas pu se charger.");return}
+ try{const d=d0,D=d.D,doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),m=n=>mon(n,d.dec),date=date0;let y=20;
+  const T=(t,x,sz=9,o={})=>{doc.setFont("helvetica",o.b?"bold":"normal");doc.setFontSize(sz);doc.setTextColor(...(o.c||[20,38,43]));doc.text(String(t),x,y,{align:o.a||"left"})};
+  const nl=h=>{y+=h;if(y>272){doc.addPage();y=20}};
+  T("DEVIS",15,20,{b:1,c:[14,124,134]});if(ref0)T("N° "+ref0,195,11,{a:"right"});nl(9);
+  T(PR.meta.projet,15,12,{b:1});nl(6);T(`Date : ${date}   -   Validité : ${D.valid}`,15,9);nl(5);
+  T(D.mode==="pose"?"Prestation : fourniture et pose":"Prestation : fourniture uniquement (pose non incluse)",15,9);nl(9);
+  doc.setFillColor(235,235,235);doc.rect(15,y-4.8,180,7,"F");
+  T("Désignation",16,8.5,{b:1});T("Qté",114,8.5,{b:1,a:"right"});T("Unité",117,8.5,{b:1});T("PU HT",160,8.5,{b:1,a:"right"});T("Total HT",194,8.5,{b:1,a:"right"});nl(8);
+  d.lines.forEach(g=>{T(`Paroi ${g.rep}`,16,9.5,{b:1,c:[128,97,0]});nl(6);
+   g.L.forEach(l=>{const w=doc.splitTextToSize(l.d,86);T(w[0],16,9);T(qf(l),114,9,{a:"right"});T(l.u,117,9);T(m(l.pu),160,9,{a:"right"});T(m(l.t),194,9,{a:"right"});nl(5);
+    w.slice(1).forEach(x=>{T(x,16,9);nl(5)});
+    if(l.sub){T("Fournitures comprises :",20,8,{c:[93,112,117]});nl(4.5);l.sub.forEach(a=>doc.splitTextToSize("- "+a,160).forEach(x=>{T(x,22,8,{c:[93,112,117]});nl(4.2)}))}
+    nl(2)});nl(2)});
+  nl(2);[["Total HT",d.ht],[`TVA (${D.tva} %)`,d.tva],[`CSS (${D.css} %)`,d.css]].forEach(([a,v])=>{T(a,130,9.5);T(`${m(v)} ${D.dev}`,194,9.5,{a:"right"});nl(6)});
+  doc.setDrawColor(20,38,43);doc.line(130,y-4.5,195,y-4.5);nl(1);T("TOTAL TTC",130,11,{b:1});T(`${m(d.ttc)} ${D.dev}`,194,11,{b:1,a:"right"});nl(10);
+  T("TVA et CSS calculées sur le total HT. Dimensions indicatives, à confirmer sur site. Verre trempé de sécurité (EN 12150).",15,7.5,{c:[93,112,117]});
+  await dl.save({filename:"Devis_"+(PR.meta.projet||"douche").replace(/[^A-Za-z0-9_-]+/g,"_")+".pdf",data:doc.output("blob")});stat("Devis enregistré.")
+ }catch(e){stat(e&&e.code==="declined"?"Enregistrement annulé.":"L'export a échoué : réessayez.")}}
+$("#dvPdf").onclick=()=>devisPdf(devisData(),PR.dv.ref,new Date().toLocaleDateString("fr-FR"));
+const fdate=t=>new Date(t).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+let ARM="";
+$("#dvSave").onclick=()=>{const d=devisData();d.D={...d.D};const n=PR.devs.reduce((a,x)=>Math.max(a,x.n),0)+1,ref=PR.dv.ref||"DV-"+String(n).padStart(3,"0");
+ PR.devs.push({n,ref,t:Date.now(),dv:{...PR.dv},pp:PR.parois.map(p=>({r:p.repere,accPrix:p.accPrix||0,mo:p.mo||0})),d});save();drawSaved();stat(`Devis ${ref} enregistré.`)};
+function drawSaved(){$("#dvSaved").innerHTML=PR.devs.length?PR.devs.map((q,i)=>`<div class="pr"><div><b>${esc(q.ref)}</b><br><span class="sub">${fdate(q.t)} - ${q.dv.mode==="pose"?"fourniture et pose":"fourniture seule"} - ${mon(q.d.ttc,q.d.dec)} ${esc(q.dv.dev)} TTC</span></div><div class="tools"><button type="button" data-a="view" data-i="${i}">Revoir</button><button type="button" data-a="edit" data-i="${i}">Modifier</button><button type="button" data-a="pdf" data-i="${i}">PDF</button><button type="button" data-a="del" data-i="${i}">Supprimer</button></div></div>`).reverse().join(""):`<p class="ok">Aucun devis enregistré.</p>`}
+$("#dvSaved").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=PR.devs[+b.dataset.i],a=b.dataset.a;if(!q)return;
+ if(a==="view")paintDevis(q.d,false,`<div class="banner">Devis ${esc(q.ref)} du ${fdate(q.t)} (lecture seule)<button type="button" id="back">Revenir au devis en cours</button></div>`);
+ else if(a==="edit"){PR.dv={...DVDEF,...q.dv};q.pp.forEach(x=>{const p=PR.parois.find(z=>z.repere===x.r);if(p){p.accPrix=x.accPrix;p.mo=x.mo}});sync();save();drawDevis(true);stat(`Devis ${q.ref} repris : modifiez, puis enregistrez une nouvelle version.`)}
+ else if(a==="pdf")devisPdf(q.d,q.ref,new Date(q.t).toLocaleDateString("fr-FR"));
+ else if(a==="del"){if(ARM!=="d"+b.dataset.i){ARM="d"+b.dataset.i;b.textContent="Confirmer ?";return}PR.devs.splice(+b.dataset.i,1);ARM="";save();drawSaved()}});
+$("#dvTable").addEventListener("click",e=>{if(e.target.id==="back")drawDevis(false)});
+function drawProjects(){const L=libGet();L[PR.id]=PR;
+ $("#prList").innerHTML=Object.values(L).sort((a,b)=>(b.upd||0)-(a.upd||0)).map(o=>`<div class="pr${o.id===PR.id?" on":""}"><div><b>${esc(o.meta.projet||"Sans nom")}</b>${o.id===PR.id?" (ouvert)":""}<br><span class="sub">${o.parois.length} paroi(s) - ${(o.devs||[]).length} devis enregistré(s) - modifié le ${o.upd?fdate(o.upd):"-"}</span></div><div class="tools"><button type="button" data-a="open" data-id="${o.id}">${o.id===PR.id?"Retour au projet":"Ouvrir"}</button><button type="button" data-a="dup" data-id="${o.id}">Dupliquer</button><button type="button" data-a="del" data-id="${o.id}">Supprimer</button></div></div>`).join("")}
+const fresh=()=>{PR={meta:{...NEWMETA},parois:[{...DEF}],cur:0,dv:{...DVDEF},devs:[],id:uid()};S=PR.parois[0]};
+$("#prList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const L=libGet(),id=b.dataset.id,a=b.dataset.a;
+ if(a==="open"){if(id!==PR.id){if(!L[id])return;load(L[id])}sync();save();render();setView("p")}
+ else if(a==="dup"){const o=JSON.parse(JSON.stringify(id===PR.id?PR:L[id]));o.id=uid();o.meta.projet+=" (copie)";o.upd=Date.now();L[o.id]=o;try{localStorage.setItem(LK,JSON.stringify(L))}catch(x){}drawProjects()}
+ else if(a==="del"){if(ARM!=="p"+id){ARM="p"+id;b.textContent="Confirmer ?";return}ARM="";delete L[id];try{localStorage.setItem(LK,JSON.stringify(L))}catch(x){}
+  if(id===PR.id){const rest=Object.values(L);if(rest.length)load(rest[0]);else fresh();sync();save();render()}drawProjects()}});
+$("#newp").onclick=()=>{fresh();PR.meta.projet="Nouveau projet";sync();save();render();setView("p")};
+$("#pdf").onclick=exportPdf;
+(async()=>{try{const d=window.claude?await claude.use("downloads"):null;if(d){$("#pdf").classList.remove("hide");$("#dvPdf").classList.remove("hide")}}catch(e){}})();
+sync();render();
+</script></body></html>

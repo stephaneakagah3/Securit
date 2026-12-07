@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paroi de douche 90° – 2 fixes + 2 coulissants</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5b6573;--ac:#0b6bcb;--bd:#d8dde4;--gl:#dcecf7;--ho:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--card:#1d232a;--tx:#e8ecf1;--mu:#9aa5b3;--ac:#5aa9f0;--bd:#323b46;--gl:#22384a;--ho:#ff7b6b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:14px}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}
+input,select{font:inherit;padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);width:100%;box-sizing:border-box}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--mu)}
+.pc{display:flex;flex-wrap:wrap;gap:12px}
+.pc figure{margin:0;flex:1 1 220px;max-width:320px}
+figcaption{font-size:13px;margin-top:4px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--tx);font-size:11px}
+.al{font-size:13px;border-color:var(--ho)}
+#pl{flex-wrap:nowrap;overflow-x:auto}#pl figure{flex:1 0 110px;max-width:none}
+button{font:inherit;padding:8px 12px;border:1px solid var(--ac);border-radius:6px;background:var(--ac);color:#fff;margin-top:8px}
+.ct{display:grid;grid-template-columns:100px 1fr 1fr;border:1.5px solid var(--tx);margin:10px 0}.ct>div{padding:5px 8px;border:1px solid var(--bd);font-size:13px}.ct small{display:block;color:var(--mu);font-size:10px}#lg{max-width:90px;max-height:56px}
+@media print{@page{size:A4 portrait;margin:8mm}:root{padding:0}body{padding:0;font-size:11px;background:#fff}.np{display:none!important}.card{margin:5px 0;padding:6px;break-inside:avoid}h1{font-size:15px}table{min-width:0}th,td{padding:3px 6px}.pc{flex-wrap:nowrap;gap:6px}.pc figure{max-width:none;flex:1 1 0;min-width:0}#vw svg{max-height:76mm}#pl svg{max-height:82mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<h1>Paroi de douche 90° – 2 fixes + 2 coulissants</h1>
+<div class="mu">Verre 8 mm · porte et fixe rectangulaires · cotes en cm</div>
+<div id="rec" class="mu"></div>
+<div class="ct"><div style="grid-row:span 2;display:flex;align-items:center;justify-content:center"><img id="lg" alt="Logo" style="display:none"><span id="lt" class="mu">LOGO</span></div><div><small>Client</small><span id="c_cl"></span></div><div><small>Localisation</small><span id="c_lo"></span></div><div><small>Type de verre</small><span id="c_vt"></span></div><div><small>Date</small><span id="c_dt"></span></div></div>
+<button class="np" onclick="window.print()">Exporter en PDF (A4)</button>
+<div class="mu np">Dans la fenêtre qui s’ouvre, choisis « Enregistrer au format PDF », papier A4, échelle 100 %.</div>
+
+<div class="card np"><h2>Cartouche</h2><div class="g"><label>Nom du client<input id="cl" type="text"></label><label>Localisation<input id="lo" type="text"></label><label>Type de verre<input id="vt" type="text" value="Verre trempé 8 mm"></label><label>Date<input id="dt" type="date"></label><label>Logo entreprise<input id="lf" type="file" accept="image/*"></label></div></div>
+<div class="card np"><h2>Mesures chantier</h2>
+<div class="g">
+<label>Ouverture bas – panneau 1<input id="L1" type="number" step="0.1" value="92"></label>
+<label>Ouverture bas – panneau 2<input id="L2" type="number" step="0.1" value="88"></label>
+<label>Hauteur totale<input id="H" type="number" step="0.1" value="210"></label>
+</div>
+<h2 style="margin-top:12px">Défauts de planéité (facultatif, vide = valeur nominale)</h2>
+<div class="g">
+<label>Ouverture haut – panneau 1<input id="L1h" type="number" step="0.1" placeholder="= bas"></label>
+<label>Ouverture haut – panneau 2<input id="L2h" type="number" step="0.1" placeholder="= bas"></label>
+<label>Hauteur côté mur – panneau 1<input id="H1m" type="number" step="0.1" placeholder="= totale"></label>
+<label>Hauteur côté angle – panneau 1<input id="H1a" type="number" step="0.1" placeholder="= totale"></label>
+<label>Hauteur côté mur – panneau 2<input id="H2m" type="number" step="0.1" placeholder="= totale"></label>
+<label>Hauteur côté angle – panneau 2<input id="H2a" type="number" step="0.1" placeholder="= totale"></label>
+</div>
+<details style="margin-top:10px"><summary>Paramètres (à confirmer avec la fiche BM)</summary>
+<div class="g" style="margin-top:8px">
+<label>Déduction côté fixe<input id="d90f" type="number" step="0.1" value="1.1"></label>
+<label>Déduction côté porte d’angle<input id="d90pa" type="number" step="0.1" value="3.5"></label>
+<label>Chevauchement fixe/porte<input id="chev" type="number" step="0.1" value="4"></label>
+<label>Débord porte sur fixe<input id="plus" type="number" step="0.1" value="4"></label>
+<label>Déduction hauteur fixe (H − x)<input id="dHf" type="number" step="0.1" value="5.2"></label>
+<label>Porte plus haute que fixe de<input id="dHp" type="number" step="0.1" value="3.2"></label>
+<label>Bouton : hauteur depuis le bas<input id="ky" type="number" step="0.1" value="102.4"></label>
+<label>Bouton : distance au bord<input id="kd" type="number" step="0.1" value="5.7"></label>
+<label>Bouton : ø du trou<input id="kdia" type="number" step="0.1" value="4"></label>
+<label>Bouton : côté<select id="ks"><option value="G">côté angle</option><option value="D">côté mur</option></select></label>
+<label>Galets : ø trou<input id="gd" type="number" step="0.1" value="1"></label>
+<label>Galets : distance au bord<input id="gx" type="number" step="0.1" value="5"></label>
+<label>Galets : distance au haut<input id="gy" type="number" step="0.1" value="4"></label>
+<label>Largeur max verre (0 = aucune)<input id="wmax" type="number" step="0.1" value="0"></label>
+<label>Hauteur max verre (0 = aucune)<input id="hmax" type="number" step="0.1" value="0"></label>
+<label>Distance mini trou–bord<input id="dmin" type="number" step="0.1" value="1.6"></label>
+</div></details></div>
+
+<div id="al"></div>
+<div class="card"><h2>Vues d’ensemble</h2><div class="pc" id="vw"></div></div>
+<div class="card"><h2>Bon de coupe</h2><div class="sc"><table id="tb"></table></div></div>
+<div class="card"><h2>Plans de perçage : fixe 1 · porte 1 · porte 2 · fixe 2 (vue de face, origine = coin bas gauche)</h2><div class="pc" id="pl"></div>
+<p class="mu">Les fixes ne sont pas percés : les rails se fixent sur le profilé et le mur, hors verre. Traits fins avec valeur en mm : écart de planéité, dessiné exagéré.</p></div>
+
+<script>
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value)||0,r=x=>Math.round(x*10)/10;
+function val(id,def){const e=$(id);return e&&e.value!==''?parseFloat(e.value)||0:def}
+function geoT(){
+ const d=v('d90f'),a=v('d90pa'),c=v('chev'),p=v('plus'),H=v('H'),dHf=v('dHf'),dHp=v('dHp');
+ return [1,2].map(n=>{
+  const B=v('L'+n),A=val('L'+n+'h',B),Hm=val('H'+n+'m',H),Ha=val('H'+n+'a',H);
+  const wb=(B-(d+a-c+p))/2,wt=wb-(B-A),pw=wb+p;
+  const h=u=>Ha+(Hm-Ha)*u/B;                 // hauteur à la distance u de l'angle
+  const uw=B-d,uf=uw-wb;                       // bord mur et bord libre du fixe
+  return{n,wb,wt,pw,F:{hw:h(uw)-dHf,hf:h(uf)-dHf},Pd:{hc:h(a)-dHf+dHp,hfar:h(a+pw)-dHf+dHp}};
+ });
+}
+function quad(wb,wt,hL,hR){
+ const T=Math.max(hL,hR),m=Math.min(0,wb-wt);
+ return [[0,T-hL],[wb,T-hR],[wb,T],[wb-wt,T]].map(p=>[p[0]-m,p[1]]);
+}
+function mk(nom,pts,holes){
+ const W=Math.max(...pts.map(p=>p[0])),T=Math.max(...pts.map(p=>p[1]));
+ const bt=[pts[0],pts[1]].sort((a,b)=>a[0]-b[0]),tp=[pts[2],pts[3]].sort((a,b)=>a[0]-b[0]);
+ const o={nom,ref:nom,poly:pts,w:r(W),h:r(T),holes,bl:bt[0],br:bt[1],tl:tp[0],tr:tp[1]};
+ o.wbot=r(o.br[0]-o.bl[0]);o.wtop=r(o.tr[0]-o.tl[0]);o.hl=r(o.tl[1]-o.bl[1]);o.hr=r(o.tr[1]-o.br[1]);
+ o.trap=Math.abs(o.wbot-o.wtop)>.04||Math.abs(o.hl-o.hr)>.04||Math.abs(o.bl[0]-o.tl[0])>.04;
+ return o;
+}
+function pieces(){
+ const g=geoT(),gx=v('gx'),gy=v('gy'),gd=v('gd'),kd=v('kd'),ks=$('ks').value,out=[];
+ g.forEach(q=>{
+  const n=q.n;
+  let f=quad(q.wb,q.wt,q.F.hw,q.F.hf);          // mur à gauche
+  if(n===2){const W=Math.max(...f.map(p=>p[0]));f=f.map(p=>[W-p[0],p[1]]);}
+  out.push(mk('Fixe '+n,f,[]));
+  const hl=n===1?q.Pd.hfar:q.Pd.hc,hr=n===1?q.Pd.hc:q.Pd.hfar,T=Math.max(hl,hr);
+  const px=(ks==='G')===(n===2)?kd:q.pw-kd;
+  out.push(mk('Porte '+n,[[0,T-hl],[q.pw,T-hr],[q.pw,T],[0,T]],[
+   {x:r(px),y:r(v('ky')),d:v('kdia'),t:'Bouton'},
+   {x:r(gx),y:r(T-gy),d:gd,t:'Galet'},
+   {x:r(q.pw-gx),y:r(T-gy),d:gd,t:'Galet'}]));
+ });
+ return out;
+}
+function draw(c){
+ const s=2,ox=92,oy=30,w=c.w*s,h=c.h*s,W=ox+w+100,Hh=oy+h+64,bl="style='fill:var(--ac);font-weight:700'";
+ const X=x=>ox+x*s,Y=y=>oy+(c.h-y)*s;
+ const P=(d,x)=>`<path d='${d}' stroke='${x||'var(--tx)'}' stroke-width='1' fill='none'/>`;
+ const vt=(x,y,q,st)=>`<text x='${x}' y='${y}' text-anchor='middle' transform='rotate(-90 ${x} ${y})' ${st||''}>${q}</text>`;
+ const dl=(x1,y1,x2,y2)=>`<path d='M${x1} ${y1}L${x2} ${y2}' stroke='var(--ac)' stroke-width='1' stroke-dasharray='3 2'/>`;
+ let g=`<svg viewBox='0 0 ${W} ${Hh}'><polygon points='${c.poly.map(p=>X(p[0])+','+Y(p[1])).join(' ')}' fill='var(--gl)' stroke='var(--ac)' stroke-width='1.5'/>`;
+ const yw=oy+h+14,xh=ox-44,xr=ox+w+44;
+ g+=P(`M${X(c.bl[0])} ${yw}H${X(c.br[0])}M${X(c.bl[0])} ${yw-3}v6M${X(c.br[0])} ${yw-3}v6`)+`<text x='${(X(c.bl[0])+X(c.br[0]))/2}' y='${yw+14}' text-anchor='middle'>${c.wbot}</text>`;
+ if(c.trap){
+  const yt=oy-12;
+  g+=P(`M${X(c.tl[0])} ${yt}H${X(c.tr[0])}M${X(c.tl[0])} ${yt-3}v6M${X(c.tr[0])} ${yt-3}v6`)+`<text x='${(X(c.tl[0])+X(c.tr[0]))/2}' y='${yt-5}' text-anchor='middle'>${c.wtop}</text>`;
+  g+=P(`M${xr} ${Y(c.br[1])}V${Y(c.tr[1])}M${xr-3} ${Y(c.br[1])}h6M${xr-3} ${Y(c.tr[1])}h6`)+vt(xr+12,(Y(c.br[1])+Y(c.tr[1]))/2,c.hr);
+ }
+ g+=P(`M${xh} ${Y(c.bl[1])}V${Y(c.tl[1])}M${xh-3} ${Y(c.bl[1])}h6M${xh-3} ${Y(c.tl[1])}h6`)+vt(xh-5,(Y(c.bl[1])+Y(c.tl[1]))/2,c.hl);
+ c.holes.forEach(o=>{const cx=ox+o.x*s,cy=Y(o.y),R=o.x>c.w/2,ex=R?ox+w:ox,bot=o.t==='Bouton'||o.y<=c.h/2,ey=bot?oy+h:oy;
+  g+=`<circle cx='${cx}' cy='${cy}' r='${Math.max(o.d*s/2,3)}' fill='none' stroke='var(--ho)' stroke-width='1.5'/><path d='M${cx-6} ${cy}h12M${cx} ${cy-6}v12' stroke='var(--ho)'/>`
+   +((o.t!=='Bouton'&&R)?'':`<text x='${R?cx-8:cx+8}' text-anchor='${R?'end':'start'}' y='${cy<oy+20?cy+18:cy-8}'>${o.t==='Bouton'?'':'2 × '}ø${r(o.d*10)} mm</text>`)
+   +dl(ex,cy,cx,cy)+`<text x='${(ex+cx)/2}' y='${cy+17}' text-anchor='middle' ${bl}>${r(R?c.w-o.x:o.x)}</text>`
+   +dl(cx,ey,cx,cy)+vt(R?cx-7:cx+16,(ey+cy)/2,r(bot?o.y:c.h-o.y),bl);});
+ // écarts de planéité représentés exagérés (traits fins + valeur en mm), comme sur le plan de référence
+ const K=2.5,co=(x1,y1,x2,y2,lab,an)=>`<path d='M${x1} ${y1}L${x2} ${y2}' stroke='var(--tx)' stroke-width='.8' fill='none'/>`+(an==='mid'?`<text x='${x2}' y='${y2+13}' text-anchor='middle'>${lab}</text>`:`<text x='${x2+4}' y='${y2+4}' text-anchor='start'>${lab}</text>`);
+ const dB=r(Math.abs(c.bl[1]-c.br[1])*10),dL=r(Math.abs(c.tl[0]-c.bl[0])*10),dR=r(Math.abs(c.tr[0]-c.br[0])*10);
+ if(dB>=1){const yb=oy+h+34,sg=c.br[1]<c.bl[1]?1:-1;g+=co(X(c.bl[0]),yb,X(c.bl[0])+w*.55,yb+sg*dB*K,dB+' mm','start');}
+ if(dL>=1){const sg=Math.sign(c.bl[0]-c.tl[0]);g+=co(X(c.tl[0]),Y(c.tl[1]),X(c.tl[0])+sg*dL*K,Y(c.tl[1])+h*.55,dL+' mm','mid');}
+ if(dR>=1){const sg=Math.sign(c.br[0]-c.tr[0]);g+=co(X(c.tr[0]),Y(c.tr[1]),X(c.tr[0])+sg*dR*K,Y(c.tr[1])+h*.55,dR+' mm','mid');}
+ const cap=c.trap?`trapèze · bas ${c.wbot} / haut ${c.wtop} · h ${c.hl} / ${c.hr} cm`:`${c.w} × ${c.h} cm`;
+ return `<figure>${g}</svg><figcaption><b>${c.nom}</b> – ${cap}</figcaption></figure>`;
+}
+function geo(){const d=v('d90f'),a=v('d90pa'),c=v('chev'),p=v('plus'),hf=v('H')-v('dHf');return [v('L1'),v('L2')].map(l=>{const fx=(l-d-a+c-p)/2,pw=fx+p;return{l,fx,pw,f0:d,d0:l-a-pw,hf,hp:hf+v('dHp'),pl:l-a-d-pw}})}
+function vdessus(){
+ const g=geo(),A=g[0],B=g[1],L1=A.l,L2=B.l,s=Math.min(2.4,200/Math.max(L1,L2)),mL=72,mT=58,W=mL+L1*s+80,Hh=mT+L2*s+17*s+22,t=Math.max(.8*s,3)/s,rl=2.5,gl='#1ca0e0',rd="style='fill:var(--ho);font-weight:700'";
+ const X=x=>mL+x*s,Y=y=>mT+y*s;
+ const R=(x,y,w,h,f)=>`<rect x='${X(x)}' y='${Y(y)}' width='${w*s}' height='${h*s}' fill='${f}'/>`;
+ const ln=(a,b,c,d,x='')=>`<line x1='${X(a)}' y1='${Y(b)}' x2='${X(c)}' y2='${Y(d)}' stroke='var(--tx)' stroke-width='.8' ${x}/>`;
+ const tx=(x,y,an,q,x2='')=>`<text x='${X(x)}' y='${Y(y)}' text-anchor='${an}' ${x2}>${q}</text>`;
+ const mk="marker-end='url(#ah)'";
+ let o=`<defs><marker id='ah' viewBox='0 0 6 6' refX='5' refY='3' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L6 3L0 6z' fill='var(--tx)'/></marker></defs>`;
+ o+=R(-4,-4,L1+4,4,'#888')+R(-4,0,4,L2,'#888');
+ o+=`<rect x='${X(6)}' y='${Y(6)}' width='${(L1-14)*s}' height='${(L2-14)*s}' rx='14' fill='none' stroke='var(--mu)' stroke-dasharray='2 3'/>`;
+ o+=R(A.f0,L2-t,A.fx,t,gl)+R(A.d0,L2-rl-t,A.pw,t,gl)+R(L1-t,B.f0,t,B.fx,gl)+R(L1-rl-t,B.d0,t,B.pw,gl);
+ o+=ln(A.d0+A.pw*.8,L2-rl-t-6,A.d0+A.pw*.3,L2-rl-t-6,mk)+ln(L1-rl-t-6,B.d0+B.pw*.8,L1-rl-t-6,B.d0+B.pw*.3,mk);
+ o+=tx(A.d0+A.pw*.5,L2-rl-t-9,'middle','P1 '+r(A.pw))+tx(L1-rl-t-9,B.d0+B.pw*.55,'end','P2 '+r(B.pw));
+ o+=ln(0,-12,L1,-12)+ln(0,-14,0,-10)+ln(L1,-14,L1,-10)+tx(L1/2,-15,'middle','A '+r(L1),rd);
+ o+=ln(-12,0,-12,L2)+ln(-14,0,-10,0)+ln(-14,L2,-10,L2)+tx(-14,L2/2,'end','F '+r(L2),rd);
+ o+=ln(A.f0,L2+10,A.f0+A.fx,L2+10)+ln(A.f0,L2+8,A.f0,L2+12)+ln(A.f0+A.fx,L2+8,A.f0+A.fx,L2+12)+tx(A.f0+A.fx/2,L2+17,'middle','F1 '+r(A.fx),rd);
+ o+=ln(L1+10,B.f0,L1+10,B.f0+B.fx)+ln(L1+8,B.f0,L1+12,B.f0)+ln(L1+8,B.f0+B.fx,L1+12,B.f0+B.fx)+tx(L1+13,B.f0+B.fx/2,'start','F1 '+r(B.fx),rd);
+ return `<figure><svg viewBox='0 0 ${W} ${Hh}'>${o}</svg><figcaption><b>Vue de dessus</b> (épaisseurs agrandies)</figcaption></figure>`}
+function persp(){
+ const g=geo(),A=g[0],B=g[1],L1=A.l,L2=B.l,H=v('H'),c=.866,n=.5,rl=2.5,rd="style='fill:var(--ho);font-weight:700'";
+ const P=(x,y,z)=>[(x-y)*c,(x+y)*n-z];
+ const q=(p,f,op,st)=>`<polygon points='${p.map(a=>a.map(b=>b.toFixed(1)).join(',')).join(' ')}' fill='${f}' fill-opacity='${op}' stroke='${st||'var(--tx)'}' stroke-width='.7'/>`;
+ const pl=(k,u,off)=>k?[L1-off,u]:[u,L2-off];
+ const gz=(k,u0,u1,off,h)=>{const a=pl(k,u0,off),b=pl(k,u1,off);return q([P(a[0],a[1],0),P(b[0],b[1],0),P(b[0],b[1],h),P(a[0],a[1],h)],'#8fd0f5',.55)};
+ const ls=(x1,y1,x2,y2,d)=>`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' stroke='var(--tx)' stroke-width='.8' ${d?"stroke-dasharray='2 2'":''}/>`;
+ let o=q([P(0,0,0),P(L1,0,0),P(L1,L2,0),P(0,L2,0)],'var(--bd)',.35,'var(--mu)')+q([P(0,0,0),P(0,L2,0),P(0,L2,H),P(0,0,H)],'#888',.6)+q([P(0,0,0),P(L1,0,0),P(L1,0,H),P(0,0,H)],'#888',.6);
+ [A,B].forEach((x,k)=>{o+=gz(k,x.d0,x.d0+x.pw,rl,x.hp)});
+ [A,B].forEach((x,k)=>{o+=gz(k,x.f0,x.f0+x.fx,0,x.hf)});
+ const ps=pieces();
+ [1,3].forEach((i,k)=>{const d=[A,B][k];ps[i].holes.forEach(h=>{const u=k?d.d0+d.pw-h.x:d.d0+h.x,w=pl(k,u,rl),p=P(w[0],w[1],h.y);
+  o+=h.t==='Bouton'?`<circle cx='${p[0]}' cy='${p[1]}' r='4' fill='var(--tx)'/><circle cx='${p[0]}' cy='${p[1]}' r='1.6' fill='#fff'/><text x='${p[0]+(k?7:-7)}' y='${p[1]+3}' text-anchor='${k?"start":"end"}'>Poignée</text>`:`<circle cx='${p[0]}' cy='${p[1]}' r='2.4' fill='#fff' stroke='var(--ho)' stroke-width='1.2'/>`})});
+ const e=P(0,L2,0),xd=e[0]-24;
+ o+=ls(xd,e[1],xd,e[1]-H)+ls(xd-3,e[1],xd+3,e[1])+ls(xd-3,e[1]-H,xd+3,e[1]-H)+ls(xd,e[1],e[0],e[1],1)+ls(xd,e[1]-H,e[0],e[1]-H,1)+`<text x='${xd-4}' y='${e[1]-H/2}' text-anchor='end' ${rd}>${r(H)}</text>`;
+ const a=P(A.f0+A.fx,L2,0),b=P(L1,B.f0+B.fx,0),yy=(L1+L2)*n+22;
+ o+=ls(a[0],a[1],a[0],yy,1)+ls(b[0],b[1],b[0],yy,1)+ls(a[0],yy,b[0],yy)+`<text x='${(a[0]+b[0])/2}' y='${yy+15}' text-anchor='middle' ${rd}>*</text>`;
+ const x0=xd-44,y0=-H-12;
+ return `<figure><svg viewBox='${x0} ${y0} ${L1*c+14-x0} ${yy+24-y0}'>${o}</svg><figcaption><b>Perspective</b> · ● poignée (bouton) · ○ trous des galets (rail) · * passage libre : P1 ${r(A.pl)} cm / P2 ${r(B.pl)} cm</figcaption></figure>`}
+function calc(){
+ const ps=pieces(),A=[],wm=v('wmax'),hm=v('hmax'),dm=v('dmin');
+ ps.forEach(c=>{
+  if(c.w<=0||c.h<=0)A.push(c.nom+' : dimension nulle ou négative, ouverture trop petite.');
+  if(wm&&c.w>wm)A.push(c.nom+' : largeur '+c.w+' > max '+wm+' cm.');
+  if(hm&&c.h>hm)A.push(c.nom+' : hauteur '+c.h+' > max '+hm+' cm.');
+  c.holes.forEach(o=>{const q=o.d/2;
+   if(o.x-q<dm||c.w-o.x-q<dm||o.y-q<dm||c.h-o.y-q<dm)A.push(c.nom+' : '+o.t+' trop près du bord (< '+dm+' cm).');});
+ });
+ const tr=ps.filter(c=>c.trap).map(c=>c.nom),inf=tr.length?'<br>ℹ Verres en trapèze (défauts de planéité pris en compte) : '+tr.join(', ')+'. Vues d’ensemble en cotes nominales.':'';
+ $('al').innerHTML=A.length?'<div class="card al">⚠ '+A.join('<br>⚠ ')+inf+'</div>':'<div class="card al" style="border-color:var(--ac)">✓ Contrôles OK'+inf+'</div>';
+ $('tb').innerHTML='<tr><th>Réf.</th><th>Larg. bas</th><th>Larg. haut</th><th>H gauche</th><th>H droite</th><th>Ép.</th><th>Perçages</th><th>Qté</th></tr>'+
+  [ps[0],ps[1],ps[3],ps[2]].map(c=>`<tr><td>${c.nom}${c.trap?' (trapèze)':''}</td><td>${c.wbot}</td><td>${c.wtop}</td><td>${c.hl}</td><td>${c.hr}</td><td>8 mm</td><td>${c.holes.length?c.holes.length+' (bouton ø'+r(v('kdia')*10)+' mm + 2 galets)':'–'}</td><td>1</td></tr>`).join('');
+ $('pl').innerHTML=[ps[0],ps[1],ps[3],ps[2]].map(draw).join('');
+ $('vw').innerHTML=vdessus()+persp();
+ $('rec').textContent='Ouverture 1 : '+v('L1')+' cm · Ouverture 2 : '+v('L2')+' cm · Hauteur : '+v('H')+' cm';
+}
+function setLogo(s){$('lg').src=s;$('lg').style.display='block';$('lt').style.display='none'}
+function ct(){['cl','lo','vt'].forEach(k=>{$('c_'+k).textContent=$(k).value||'—'});const d=$('dt').value;$('c_dt').textContent=d?d.split('-').reverse().join('/'):'—';try{['cl','lo','vt','dt'].forEach(k=>localStorage.setItem('p90_'+k,$(k).value))}catch(e){}}
+try{['cl','lo','vt','dt'].forEach(k=>{const x=localStorage.getItem('p90_'+k);if(x!==null)$(k).value=x});const lg=localStorage.getItem('p90_logo');if(lg)setLogo(lg)}catch(e){}
+if(!$('dt').value){const t=new Date(),p=n=>String(n).padStart(2,'0');$('dt').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())}
+$('lf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{setLogo(R.result);try{localStorage.setItem('p90_logo',R.result)}catch(x){}};R.readAsDataURL(f)});
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{calc();ct()}));calc();ct();
+</script></body></html>
