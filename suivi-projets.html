@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+  <title>Suivi de projets — SECURIT</title>
+  <style>
+    :root{--ink:#102b32;--muted:#587078;--paper:#f4f7f6;--card:#fff;--line:#dce7e5;--accent:#087f82;--soft:#e4f3f0;--danger:#a43f36;--shadow:0 12px 32px #102b3210}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{color:inherit}
+    header{background:linear-gradient(120deg,#102b32,#17434a);color:white;padding:22px max(20px,calc((100vw - 1200px)/2)) 26px}.head{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.1em;text-decoration:none}.brand span{display:inline-grid;width:34px;height:34px;margin-right:8px;place-items:center;border-radius:10px;background:var(--accent);letter-spacing:0}.back{color:#d8e6e5;text-decoration:none}.back:hover{text-decoration:underline}h1{margin:22px 0 4px;font-size:clamp(28px,4vw,42px);line-height:1.1}.subtitle{margin:0;color:#d5e4e3}
+    main{max-width:1200px;margin:auto;padding:24px 20px 60px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.btn{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{border-color:var(--accent);background:var(--accent);color:#fff}.btn.danger{color:var(--danger)}.btn.small{min-height:34px;padding:5px 10px;font-size:13px}.layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr);gap:18px;align-items:start}.panel{padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow)}.panel h2{margin:0 0 16px;font-size:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,.search{width:100%;min-height:40px;padding:8px 10px;border:1px solid #cbd9d7;border-radius:8px;background:#fff;color:var(--ink)}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{outline:2px solid #087f8240;border-color:var(--accent)}.hint{color:var(--muted);font-size:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}.section-title h3{margin:0;font-size:16px}.measure-row{display:grid;grid-template-columns:minmax(100px,1fr) 90px 90px 72px 36px;gap:7px;align-items:center;margin:8px 0}.measure-row input{width:100%;min-width:0;padding:7px;border:1px solid #cbd9d7;border-radius:7px}.measure-row button{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:white;cursor:pointer}.measure-head{display:grid;grid-template-columns:minmax(100px,1fr) 90px 90px 72px 36px;gap:7px;color:var(--muted);font-size:11px}.measure-total{margin:8px 0;color:var(--muted);font-size:13px}.quote-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border-radius:10px;background:#f0f7f6}.quote-total{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:18px;font-weight:850}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.list-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.list-header h2{margin:0}.search{max-width:260px;min-height:38px}.project-list{display:grid;gap:10px}.project-card{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer}.project-card:hover,.project-card.active{border-color:var(--accent);box-shadow:0 5px 18px #102b3210}.project-top{display:flex;justify-content:space-between;gap:10px}.project-name{font-weight:800}.project-sub{color:var(--muted);font-size:13px}.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:var(--soft);color:#075e61;font-size:11px;font-weight:800;white-space:nowrap}.badge.lost,.badge.cancel{background:#f9e9e7;color:#8f332c}.badge.sent{background:#fff3d8;color:#80590b}.badge.won{background:#e5f3e7;color:#276b36}.empty{padding:28px 14px;text-align:center;color:var(--muted)}.hidden{display:none!important}.diary{display:grid;gap:9px;margin:12px 0 0;padding:0;list-style:none}.diary li{padding:10px 12px;border-left:3px solid #9ccfc8;border-radius:0 8px 8px 0;background:#f5f9f8}.diary time{display:block;color:var(--muted);font-size:11px}.notice{margin:16px 0 0;padding:12px 14px;border-radius:9px;background:#e9f4f2;color:#38575c;font-size:13px}.statusline{margin:10px 0 0;color:var(--muted);font-size:13px}footer{max-width:1200px;margin:auto;padding:20px;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.list-panel{order:2}.edit-panel{order:1}}
+    @media(max-width:520px){header{padding:16px 18px 22px}.head{align-items:flex-start}.back{font-size:13px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.measure-row,.measure-head{grid-template-columns:minmax(80px,1fr) 65px 65px 55px 34px;font-size:11px}.panel{padding:15px}.quote-box{grid-template-columns:1fr}.quote-total{grid-column:auto}.list-header{align-items:flex-start;flex-direction:column}.search{max-width:none}}
+    @media print{header,.toolbar,.list-panel,.actions,.notice,.back,.no-print{display:none!important}body{background:white}main{max-width:none;padding:0}.layout{display:block}.panel{border:0;box-shadow:none;padding:0}.edit-panel{display:block!important}.edit-panel h2{font-size:24px}.fields{grid-template-columns:1fr 1fr}.quote-box{break-inside:avoid}.diary li{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head"><a class="brand" href="index.html"><span aria-hidden="true">S</span>SECURIT</a><a class="back" href="index.html">← Retour aux outils</a></div>
+    <h1>Suivi de projets & devis</h1>
+    <p class="subtitle">Centralisez les mesures, l’avancement et les estimations de vos projets de vitrage.</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <button class="btn primary" id="new-project" type="button">＋ Nouveau projet</button>
+      <button class="btn" id="export-data" type="button">Exporter la sauvegarde</button>
+      <button class="btn" id="import-button" type="button">Importer une sauvegarde</button>
+      <input id="import-file" type="file" accept="application/json,.json" class="hidden" aria-label="Choisir une sauvegarde JSON">
+    </div>
+    <div class="layout">
+      <aside class="panel list-panel">
+        <div class="list-header"><h2>Projets</h2><input class="search" id="filter" type="search" placeholder="Rechercher…" aria-label="Rechercher un projet"></div>
+        <div id="project-list" class="project-list"></div>
+        <div id="list-empty" class="empty">Aucun projet enregistré. Créez-en un pour commencer.</div>
+      </aside>
+      <section class="panel edit-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Nouveau projet</h2>
+        <form id="project-form">
+          <div class="fields">
+            <div class="field"><label for="name">Nom du projet *</label><input id="name" required maxlength="100" placeholder="Ex. Vitrine — rue du Centre"></div>
+            <div class="field"><label for="customer">Client</label><input id="customer" maxlength="100" placeholder="Nom du client"></div>
+            <div class="field"><label for="email">Courriel</label><input id="email" type="email" maxlength="160" placeholder="client@exemple.com"></div>
+            <div class="field"><label for="phone">Téléphone</label><input id="phone" type="tel" maxlength="40" placeholder="+1 …"></div>
+            <div class="field"><label for="application">Type de projet</label><select id="application"><option>Vitrine / shopfront</option><option>Paroi de douche</option><option>Entrée / partition</option><option>Garde-corps</option><option>Miroir / verre plat</option><option>Autre</option></select></div>
+            <div class="field"><label for="status">Statut</label><select id="status"><option>Brouillon</option><option>À envoyer</option><option>Envoyé au client</option><option>Relance à faire</option><option>Gagné</option><option>Perdu</option><option>Annulé</option></select></div>
+            <div class="field"><label for="followup">Date de relance</label><input id="followup" type="date"></div>
+            <div class="field"><label for="ref">Référence / chantier</label><input id="ref" maxlength="80" placeholder="Référence interne"></div>
+          </div>
+
+          <div class="section-title"><h3>Mesures des vitrages</h3><button class="btn small" id="add-measure" type="button">＋ Ajouter une ligne</button></div>
+          <div class="measure-head" aria-hidden="true"><span>Repère</span><span>Largeur mm</span><span>Hauteur mm</span><span>Qté</span><span></span></div>
+          <div id="measurements"></div>
+          <p class="measure-total" id="area-total">Surface calculée : 0,00 m²</p>
+
+          <div class="section-title"><h3>Estimation (à compléter)</h3></div>
+          <div class="quote-box">
+            <div class="field"><label for="glass-rate">Prix verre / m²</label><input id="glass-rate" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="hardware-cost">Quincaillerie</label><input id="hardware-cost" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="other-cost">Autres coûts</label><input id="other-cost" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="margin">Marge (%)</label><input id="margin" type="number" min="0" max="99" step="0.1" value="30"></div>
+            <div class="quote-total"><span>Prix estimatif HT</span><span id="quote-total">0,00</span></div>
+          </div>
+          <p class="hint">Estimation indicative calculée à partir des prix que vous saisissez. Vérifiez les taxes, la fabrication, le transport et les tarifs réels avant d’envoyer un devis.</p>
+
+          <div class="section-title"><h3>Journal du projet</h3></div>
+          <div class="field"><label for="diary-entry">Ajouter une note, une mesure de site ou un suivi</label><textarea id="diary-entry" maxlength="2000" placeholder="Note de visite, décision client, point à vérifier…"></textarea></div>
+          <ul id="diary" class="diary"></ul>
+          <div class="field" style="margin-top:14px"><label for="notes">Notes complémentaires</label><textarea id="notes" maxlength="4000" placeholder="Informations utiles au projet…"></textarea></div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Enregistrer le projet</button>
+            <button class="btn" id="print-project" type="button">Imprimer / PDF</button>
+            <button class="btn danger" id="delete-project" type="button">Supprimer</button>
+          </div>
+          <p class="statusline" id="save-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <div class="notice"><strong>Stockage local :</strong> les dossiers sont enregistrés dans le navigateur de cet appareil, pas dans un compte en ligne. Exportez régulièrement une sauvegarde JSON. Cette page ne transmet pas les devis et ne remplace pas la validation d’un spécialiste ni les normes applicables.</div>
+  </main>
+  <footer>SECURIT · Outil local de suivi de projets et d’estimation.</footer>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'securit-projects-v1';
+      const $ = (id) => document.getElementById(id);
+      const form = $('project-form');
+      let projects = loadProjects();
+      let activeId = null;
+      let measures = [];
+
+      function loadProjects() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); $('save-status').textContent = 'Enregistré sur cet appareil.'; }
+        catch { $('save-status').textContent = 'Sauvegarde impossible : espace local insuffisant.'; }
+      }
+      function id() { return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+      function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+      function money(value) { return new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' }).format(Number(value) || 0); }
+      function totalArea() { return measures.reduce((sum, m) => sum + (Number(m.width) * Number(m.height) * Number(m.quantity)) / 1e6, 0); }
+      function renderMeasures() {
+        $('measurements').innerHTML = measures.map((m, i) => `<div class="measure-row" data-index="${i}"><input aria-label="Repère" data-key="label" maxlength="40" value="${escapeHtml(m.label)}" placeholder="Vitre ${i + 1}"><input aria-label="Largeur en millimètres" data-key="width" type="number" min="0" step="1" value="${escapeHtml(m.width)}"><input aria-label="Hauteur en millimètres" data-key="height" type="number" min="0" step="1" value="${escapeHtml(m.height)}"><input aria-label="Quantité" data-key="quantity" type="number" min="1" step="1" value="${escapeHtml(m.quantity)}"><button type="button" data-remove="${i}" aria-label="Supprimer la ligne">×</button></div>`).join('');
+        $('area-total').textContent = `Surface calculée : ${totalArea().toLocaleString('fr-CA', {minimumFractionDigits:2, maximumFractionDigits:2})} m²`;
+        calculateQuote();
+      }
+      function calculateQuote() {
+        const rate = Number($('glass-rate').value) || 0;
+        const hardware = Number($('hardware-cost').value) || 0;
+        const other = Number($('other-cost').value) || 0;
+        const margin = Math.min(99, Math.max(0, Number($('margin').value) || 0)) / 100;
+        const costs = totalArea() * rate + hardware + other;
+        $('quote-total').textContent = money(margin ? costs / (1 - margin) : costs);
+      }
+      function readForm() {
+        const value = (key) => $(key).value.trim();
+        return {
+          id: activeId || id(), name: value('name'), customer: value('customer'), email: value('email'), phone: value('phone'),
+          application: value('application'), status: value('status'), followup: value('followup'), ref: value('ref'), measures,
+          glassRate: Number(value('glass-rate')) || 0, hardwareCost: Number(value('hardware-cost')) || 0,
+          otherCost: Number(value('other-cost')) || 0, margin: Number(value('margin')) || 0, notes: value('notes'),
+          diary: $('diary').dataset.entries ? JSON.parse($('diary').dataset.entries) : [], updatedAt: new Date().toISOString()
+        };
+      }
+      function setField(key, value) { $(key).value = value ?? ''; }
+      function renderDiary(entries = []) {
+        $('diary').dataset.entries = JSON.stringify(entries);
+        $('diary').innerHTML = [...entries].reverse().map(entry => `<li><time>${escapeHtml(new Date(entry.at).toLocaleString('fr-CA'))}</time>${escapeHtml(entry.text)}</li>`).join('');
+      }
+      function renderList() {
+        const query = $('filter').value.trim().toLocaleLowerCase('fr');
+        const filtered = projects.filter(p => `${p.name} ${p.customer} ${p.ref} ${p.application}`.toLocaleLowerCase('fr').includes(query));
+        $('project-list').innerHTML = filtered.map(p => `<article class="project-card ${p.id === activeId ? 'active' : ''}" data-open="${escapeHtml(p.id)}" tabindex="0"><div class="project-top"><span class="project-name">${escapeHtml(p.name || 'Projet sans nom')}</span><span class="badge ${p.status === 'Gagné' ? 'won' : p.status === 'Perdu' ? 'lost' : p.status === 'Annulé' ? 'cancel' : p.status === 'Envoyé au client' ? 'sent' : ''}">${escapeHtml(p.status || 'Brouillon')}</span></div><div class="project-sub">${escapeHtml(p.customer || 'Client non renseigné')} · ${escapeHtml(p.application || 'Projet')}</div><div class="project-sub">${p.followup ? `Relance : ${escapeHtml(p.followup)}` : `Mis à jour : ${escapeHtml(new Date(p.updatedAt || Date.now()).toLocaleDateString('fr-CA'))}`}</div></article>`).join('');
+        $('list-empty').classList.toggle('hidden', filtered.length > 0);
+        if (!filtered.length && projects.length) $('list-empty').textContent = 'Aucun résultat pour cette recherche.';
+        else $('list-empty').textContent = 'Aucun projet enregistré. Créez-en un pour commencer.';
+      }
+      function resetForm() {
+        activeId = null; measures = [{label:'', width:'', height:'', quantity:1}]; form.reset(); $('status').value = 'Brouillon'; $('margin').value = 30; $('form-title').textContent = 'Nouveau projet'; $('save-status').textContent = ''; renderDiary([]); renderMeasures(); renderList();
+      }
+      function openProject(projectId) {
+        const p = projects.find(item => item.id === projectId); if (!p) return;
+        activeId = p.id;
+        ['name','customer','email','phone','application','status','followup','ref','notes'].forEach(key => setField(key, p[key]));
+        setField('glass-rate', p.glassRate); setField('hardware-cost', p.hardwareCost); setField('other-cost', p.otherCost); setField('margin', p.margin);
+        measures = Array.isArray(p.measures) && p.measures.length ? p.measures.map(m => ({...m})) : [{label:'',width:'',height:'',quantity:1}];
+        renderDiary(Array.isArray(p.diary) ? p.diary : []); renderMeasures(); $('form-title').textContent = 'Modifier le projet'; $('save-status').textContent = ''; renderList();
+      }
+      $('new-project').addEventListener('click', resetForm);
+      $('add-measure').addEventListener('click', () => { measures.push({label:'',width:'',height:'',quantity:1}); renderMeasures(); });
+      $('measurements').addEventListener('input', e => {
+        const input = e.target.closest('[data-key]'); if (!input) return;
+        const row = input.closest('.measure-row'); measures[Number(row.dataset.index)][input.dataset.key] = input.value; $('area-total').textContent = `Surface calculée : ${totalArea().toLocaleString('fr-CA', {minimumFractionDigits:2, maximumFractionDigits:2})} m²`; calculateQuote();
+      });
+      $('measurements').addEventListener('click', e => { const button = e.target.closest('[data-remove]'); if (!button) return; measures.splice(Number(button.dataset.remove),1); if (!measures.length) measures.push({label:'',width:'',height:'',quantity:1}); renderMeasures(); });
+      ['glass-rate','hardware-cost','other-cost','margin'].forEach(key => $(key).addEventListener('input', calculateQuote));
+      $('diary-entry').addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.shiftKey) return; e.preventDefault();
+        const text = $('diary-entry').value.trim(); if (!text) return;
+        const entries = JSON.parse($('diary').dataset.entries || '[]'); entries.push({text, at:new Date().toISOString()}); renderDiary(entries); $('diary-entry').value = '';
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault(); const project = readForm();
+        if (!project.name) { $('name').focus(); return; }
+        const index = projects.findIndex(p => p.id === project.id);
+        if (index >= 0) projects[index] = project; else projects.unshift(project);
+        activeId = project.id; persist(); renderList(); $('form-title').textContent = 'Modifier le projet';
+      });
+      $('project-list').addEventListener('click', e => { const card = e.target.closest('[data-open]'); if (card) openProject(card.dataset.open); });
+      $('project-list').addEventListener('keydown', e => { const card = e.target.closest('[data-open]'); if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProject(card.dataset.open); } });
+      $('filter').addEventListener('input', renderList);
+      $('delete-project').addEventListener('click', () => {
+        if (!activeId) { resetForm(); return; }
+        if (!confirm('Supprimer ce projet de cet appareil ?')) return;
+        projects = projects.filter(p => p.id !== activeId); persist(); resetForm();
+      });
+      $('print-project').addEventListener('click', () => { if (!activeId && !$('name').value.trim()) { $('name').focus(); return; } window.print(); });
+      $('export-data').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({format:'securit-projects-v1', exportedAt:new Date().toISOString(), projects}, null, 2)], {type:'application/json'});
+        const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'securit-projets.json'; link.click(); URL.revokeObjectURL(link.href);
+      });
+      $('import-button').addEventListener('click', () => $('import-file').click());
+      $('import-file').addEventListener('change', async e => {
+        const file = e.target.files?.[0]; if (!file) return;
+        try {
+          const data = JSON.parse(await file.text()); const incoming = Array.isArray(data) ? data : data.projects;
+          if (!Array.isArray(incoming) || !incoming.every(p => p && typeof p.name === 'string')) throw new Error('format');
+          if (!confirm(`Importer ${incoming.length} projet(s) ? Les projets importés seront ajoutés aux projets actuels.`)) return;
+          const ids = new Set(projects.map(p => p.id)); incoming.forEach(p => { if (ids.has(p.id)) p.id = id(); projects.push(p); }); persist(); renderList(); $('save-status').textContent = `${incoming.length} projet(s) importé(s).`;
+        } catch { alert('Fichier invalide. Sélectionnez une sauvegarde JSON SECURIT.'); }
+        finally { e.target.value = ''; }
+      });
+      renderList(); resetForm();
+    })();
+  </script>
+</body>
+</html>
