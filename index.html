@@ -21,29 +21,21 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
     a { color: inherit; }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      max-width: 1180px;
-      margin: auto;
-      padding: 18px 24px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .12em; }
+    .hero-wrap { color: white; background: radial-gradient(ellipse at 80% 5%, #1d7274 0, transparent 38%), linear-gradient(125deg, #102b32, #17434a); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1180px; margin: auto; padding: 16px 24px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .12em; }
     .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: white; background: var(--accent); font-size: 19px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    .topbar-tools { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; }
     .nav a { color: #d8e6e5; text-decoration: none; font-size: 14px; font-weight: 650; }
     .nav a:hover, .nav a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
-    .hero-wrap { color: white; background: radial-gradient(ellipse at 80% 5%, #1d7274 0, transparent 38%), linear-gradient(125deg, #102b32, #17434a); }
+    .search { display: flex; width: min(250px, 30vw); min-width: 190px; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #ffffff55; border-radius: 10px; background: #ffffff10; }
+    .search svg { flex: 0 0 auto; color: #c6dcda; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; color: white; background: transparent; font: inherit; font-size: 13px; }
+    .search input::placeholder { color: #c6dcda; }
+    .search:focus-within { border-color: #a7e4d8; box-shadow: 0 0 0 3px #a7e4d833; }
     .hero { max-width: 1180px; margin: auto; padding: 62px 24px 78px; }
     .eyebrow { color: #9ce0d4; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h1 { max-width: 760px; margin: 14px 0; font-size: clamp(38px, 6vw, 66px); line-height: 1.04; letter-spacing: -.045em; }
@@ -59,13 +51,19 @@
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 54px 0 20px; }
     h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
     .section-heading p { max-width: 480px; margin: 0; color: var(--muted); }
+    .category { margin-top: 30px; }
+    .category-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 13px; }
+    .category-heading h3 { margin: 0; font-size: 19px; }
+    .category-heading span { color: var(--muted); font-size: 13px; }
     .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
     .tool-card { display: flex; min-height: 218px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 16px rgb(16 43 50 / 3%); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .tool-card:hover, .tool-card:focus-visible { transform: translateY(-4px); border-color: #8bcac1; box-shadow: var(--shadow); }
+    .tool-card[hidden], .category[hidden] { display: none; }
     .tool-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 17px; border-radius: 13px; color: var(--accent-dark); background: var(--soft); font-size: 21px; }
-    .tool-card h3 { margin: 0 0 7px; font-size: 19px; }
+    .tool-card h4 { margin: 0 0 7px; font-size: 19px; }
     .tool-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
-    .tool-card span { margin-top: auto; color: var(--accent-dark); font-size: 14px; font-weight: 800; }
+    .tool-card .card-link { margin-top: auto; color: var(--accent-dark); font-size: 14px; font-weight: 800; }
+    .search-status { min-height: 24px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
     .guide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 26px; align-items: start; margin-top: 64px; }
     .guide-copy, .notice { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
     .guide-copy h2 { margin-bottom: 12px; }
@@ -82,8 +80,14 @@
     .notice strong { color: var(--ink); }
     footer { border-top: 1px solid var(--line); color: var(--muted); background: #fff; }
     .footer-inner { display: flex; max-width: 1180px; justify-content: space-between; gap: 16px; margin: auto; padding: 23px 24px; font-size: 13px; }
+    @media (max-width: 800px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .topbar-tools { width: 100%; align-items: stretch; justify-content: space-between; }
+      .search { width: min(280px, 45vw); }
+    }
     @media (max-width: 700px) {
-      .topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .topbar-tools { align-items: flex-start; flex-direction: column-reverse; }
+      .search { width: 100%; }
       .nav { gap: 14px; }
       .hero { padding-top: 48px; padding-bottom: 60px; }
       .section-heading { align-items: flex-start; flex-direction: column; }
@@ -97,10 +101,18 @@
   <div class="hero-wrap">
     <header class="topbar">
       <a class="brand" href="#accueil" aria-label="SECURIT, accueil"><span class="brand-mark" aria-hidden="true">S</span><span>SECURIT</span></a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="#outils">Les outils</a>
-        <a href="#garde-corps">Guide garde-corps</a>
-      </nav>
+      <div class="topbar-tools">
+        <nav class="nav" aria-label="Raccourcis principaux">
+          <a href="#devis">Devis</a>
+          <a href="#parois">Parois</a>
+          <a href="#vitrines">Vitrines</a>
+          <a href="#garde-corps">Guide</a>
+        </nav>
+        <label class="search" for="tool-search">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="tool-search" type="search" placeholder="Rechercher un outil…" autocomplete="off" aria-label="Rechercher un outil">
+        </label>
+      </div>
     </header>
     <div class="hero" id="accueil">
       <div class="eyebrow">Vitrage · configuration · devis</div>
@@ -117,26 +129,43 @@
     <section id="outils" aria-labelledby="tools-title">
       <div class="section-heading">
         <div><div class="eyebrow" style="color:var(--accent-dark)">Applications SECURIT</div><h2 id="tools-title">Choisissez votre outil</h2></div>
-        <p>Ouvrez directement l’application adaptée à votre besoin. Les outils sont conçus pour être utilisés sur ordinateur, tablette ou mobile.</p>
+        <p>Recherchez une application ou accédez directement à une catégorie depuis les raccourcis en haut de page.</p>
       </div>
-      <div class="tool-grid">
-        <a class="tool-card" href="INDEX%20%E2%80%94%20Gestion%20devis.html">
-          <span class="tool-icon" aria-hidden="true">▤</span><h3>Gestion des devis</h3>
-          <p>Préparez vos documents commerciaux, clients, vitrages, matériel, devis et factures.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="tool-card" href="Param%C3%A9trage%20des%20parois%20de%20douche.html">
-          <span class="tool-icon" aria-hidden="true">▥</span><h3>Parois de douche</h3>
-          <p>Configurez les parois, consultez les vues techniques et préparez la nomenclature.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="tool-card" href="paroi_90b%20(9).html">
-          <span class="tool-icon" aria-hidden="true">⌟</span><h3>Paroi 90°</h3>
-          <p>Travaillez sur une configuration à deux fixes et deux coulissants, avec plan de perçage.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="tool-card" href="shopfront-vitrage%20(12).html">
-          <span class="tool-icon" aria-hidden="true">▱</span><h3>Shopfront vitrage</h3>
-          <p>Préparez les vitrages, accessoires, plans et fiches de votre façade vitrée.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+
+      <section class="category" id="devis" aria-labelledby="devis-title">
+        <div class="category-heading"><h3 id="devis-title">Devis</h3><span>Gestion commerciale</span></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="INDEX%20%E2%80%94%20Gestion%20devis.html" data-search="gestion des devis devis clients documents commerciaux vitrages matériel factures">
+            <span class="tool-icon" aria-hidden="true">▤</span><h4>Gestion des devis</h4>
+            <p>Préparez vos documents commerciaux, clients, vitrages, matériel, devis et factures.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="category" id="parois" aria-labelledby="parois-title">
+        <div class="category-heading"><h3 id="parois-title">Parois</h3><span>Douche et configurations techniques</span></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="Param%C3%A9trage%20des%20parois%20de%20douche.html" data-search="parois douche paramétrage configuration vues techniques nomenclature export pdf">
+            <span class="tool-icon" aria-hidden="true">▥</span><h4>Parois de douche</h4>
+            <p>Configurez les parois, consultez les vues techniques et préparez la nomenclature.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="tool-card" href="paroi_90b%20(9).html" data-search="paroi 90 degrés deux fixes coulissants plan perçage">
+            <span class="tool-icon" aria-hidden="true">⌟</span><h4>Paroi 90°</h4>
+            <p>Travaillez sur une configuration à deux fixes et deux coulissants, avec plan de perçage.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="category" id="vitrines" aria-labelledby="vitrines-title">
+        <div class="category-heading"><h3 id="vitrines-title">Vitrines</h3><span>Façades vitrées et shopfront</span></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="shopfront-vitrage%20(12).html" data-search="shopfront vitrine vitrage façades accessoires plans fiches vue 3d">
+            <span class="tool-icon" aria-hidden="true">▱</span><h4>Shopfront vitrage</h4>
+            <p>Préparez les vitrages, accessoires, plans et fiches de votre façade vitrée.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
     </section>
 
     <section class="guide" id="garde-corps" aria-labelledby="guide-title">
@@ -163,5 +192,32 @@
   </main>
 
   <footer><div class="footer-inner"><span>© SECURIT — Outils de gestion et de configuration de vitrages</span><span>Les données des applications peuvent être enregistrées localement dans votre navigateur.</span></div></footer>
+  <script>
+    const searchInput = document.querySelector('#tool-search');
+    const cards = [...document.querySelectorAll('.tool-card')];
+    const categories = [...document.querySelectorAll('.category')];
+    const status = document.querySelector('#search-status');
+
+    function normalize(value) {
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
+    }
+
+    searchInput.addEventListener('input', () => {
+      const query = normalize(searchInput.value.trim());
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const searchableText = normalize(`${card.dataset.search} ${card.innerText}`);
+        const matches = !query || searchableText.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      categories.forEach((category) => {
+        category.hidden = !category.querySelector('.tool-card:not([hidden])');
+      });
+      status.textContent = query
+        ? (visibleCount ? `${visibleCount} outil${visibleCount > 1 ? 's' : ''} trouvé${visibleCount > 1 ? 's' : ''}.` : 'Aucun outil trouvé. Essayez un autre terme.')
+        : '';
+    });
+  </script>
 </body>
 </html>
