@@ -3,30 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SECURIT — Gestion vitrages</title>
+  <meta name="theme-color" content="#102b32">
+  <meta name="description" content="SECURIT — outils de gestion des devis et de configuration de vitrages, parois de douche et garde-corps.">
+  <title>SECURIT — Outils vitrage & garde-corps</title>
   <style>
-    :root{--bg:#eef3f2;--card:#fff;--ink:#143136;--muted:#65777a;--accent:#0e7c86;--line:#d4dfdd}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-    header{padding:28px clamp(18px,5vw,72px);background:var(--ink);color:white}
-    header h1{margin:0;font-size:clamp(26px,4vw,44px)}header p{margin:8px 0 0;opacity:.75}
-    main{max-width:1100px;margin:auto;padding:30px 18px 50px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-    .card{display:flex;flex-direction:column;min-height:190px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:.15s}
-    .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 28px #14313618}
-    .card b{font-size:19px}.card p{color:var(--muted);line-height:1.5;margin:8px 0 18px}.card span{margin-top:auto;color:var(--accent);font-weight:700}
-    footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:13px}
+    :root {
+      color-scheme: light;
+      --ink: #102b32;
+      --muted: #587078;
+      --paper: #f4f7f6;
+      --card: #fff;
+      --line: #dce7e5;
+      --accent: #087f82;
+      --accent-dark: #066568;
+      --soft: #e4f3f0;
+      --shadow: 0 16px 44px rgb(16 43 50 / 8%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .12em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: white; background: var(--accent); font-size: 19px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav a { color: #d8e6e5; text-decoration: none; font-size: 14px; font-weight: 650; }
+    .nav a:hover, .nav a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
+    .hero-wrap { color: white; background: radial-gradient(ellipse at 80% 5%, #1d7274 0, transparent 38%), linear-gradient(125deg, #102b32, #17434a); }
+    .hero { max-width: 1180px; margin: auto; padding: 62px 24px 78px; }
+    .eyebrow { color: #9ce0d4; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 14px 0; font-size: clamp(38px, 6vw, 66px); line-height: 1.04; letter-spacing: -.045em; }
+    .hero p { max-width: 670px; margin: 0; color: #d5e4e3; font-size: clamp(16px, 2vw, 19px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid transparent; border-radius: 10px; text-decoration: none; font-weight: 750; }
+    .button-primary { color: #0e3338; background: #a7e4d8; }
+    .button-primary:hover { background: white; }
+    .button-ghost { color: white; border-color: #ffffff55; }
+    .button-ghost:hover { background: #ffffff12; }
+    main { max-width: 1180px; margin: auto; padding: 0 24px 70px; }
+    section { scroll-margin-top: 24px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 54px 0 20px; }
+    h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
+    .section-heading p { max-width: 480px; margin: 0; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+    .tool-card { display: flex; min-height: 218px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 16px rgb(16 43 50 / 3%); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .tool-card:hover, .tool-card:focus-visible { transform: translateY(-4px); border-color: #8bcac1; box-shadow: var(--shadow); }
+    .tool-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 17px; border-radius: 13px; color: var(--accent-dark); background: var(--soft); font-size: 21px; }
+    .tool-card h3 { margin: 0 0 7px; font-size: 19px; }
+    .tool-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .tool-card span { margin-top: auto; color: var(--accent-dark); font-size: 14px; font-weight: 800; }
+    .guide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 26px; align-items: start; margin-top: 64px; }
+    .guide-copy, .notice { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .guide-copy h2 { margin-bottom: 12px; }
+    .guide-copy > p { margin-top: 0; color: var(--muted); }
+    .steps { display: grid; gap: 17px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; min-height: 38px; padding-left: 52px; counter-increment: step; }
+    .steps li::before { position: absolute; top: 0; left: 0; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: var(--accent-dark); background: var(--soft); content: counter(step); font-weight: 850; }
+    .steps strong { display: block; margin-bottom: 2px; }
+    .steps span { color: var(--muted); font-size: 14px; }
+    .notice { color: #26474c; background: #e9f4f2; }
+    .notice h3 { margin: 0 0 10px; font-size: 19px; }
+    .notice p { margin: 0 0 12px; font-size: 14px; }
+    .notice p:last-child { margin-bottom: 0; }
+    .notice strong { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); background: #fff; }
+    .footer-inner { display: flex; max-width: 1180px; justify-content: space-between; gap: 16px; margin: auto; padding: 23px 24px; font-size: 13px; }
+    @media (max-width: 700px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav { gap: 14px; }
+      .hero { padding-top: 48px; padding-bottom: 60px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .guide { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <header><h1>SECURIT</h1><p>Outils de gestion, configuration et devis pour vitrages</p></header>
-  <main>
-    <div class="grid">
-      <a class="card" href="INDEX%20%E2%80%94%20Gestion%20devis.html"><b>Gestion des devis</b><p>Documents commerciaux, clients, vitrages, matériel, devis et factures.</p><span>Ouvrir →</span></a>
-      <a class="card" href="Param%C3%A9trage%20des%20parois%20de%20douche.html"><b>Parois de douche</b><p>Paramétrage, vues techniques, nomenclature et export PDF.</p><span>Ouvrir →</span></a>
-      <a class="card" href="paroi_90b%20(9).html"><b>Paroi 90°</b><p>Deux fixes et deux coulissants, calculs et plan de perçage.</p><span>Ouvrir →</span></a>
-      <a class="card" href="shopfront-vitrage%20(12).html"><b>Shopfront vitrage</b><p>Calcul des vitrages, accessoires, plans, fiches et vue 3D.</p><span>Ouvrir →</span></a>
+  <div class="hero-wrap">
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="SECURIT, accueil"><span class="brand-mark" aria-hidden="true">S</span><span>SECURIT</span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#outils">Les outils</a>
+        <a href="#garde-corps">Guide garde-corps</a>
+      </nav>
+    </header>
+    <div class="hero" id="accueil">
+      <div class="eyebrow">Vitrage · configuration · devis</div>
+      <h1>Vos projets de vitrage, plus simples à préparer.</h1>
+      <p>Retrouvez les outils SECURIT pour préparer vos devis et configurer vos vitrages. Choisissez un outil pour commencer, ou consultez le guide de préparation d’un projet de garde-corps.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#outils">Découvrir les outils <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="button button-ghost" href="#garde-corps">Préparer un garde-corps</a>
+      </div>
     </div>
+  </div>
+
+  <main>
+    <section id="outils" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <div><div class="eyebrow" style="color:var(--accent-dark)">Applications SECURIT</div><h2 id="tools-title">Choisissez votre outil</h2></div>
+        <p>Ouvrez directement l’application adaptée à votre besoin. Les outils sont conçus pour être utilisés sur ordinateur, tablette ou mobile.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="INDEX%20%E2%80%94%20Gestion%20devis.html">
+          <span class="tool-icon" aria-hidden="true">▤</span><h3>Gestion des devis</h3>
+          <p>Préparez vos documents commerciaux, clients, vitrages, matériel, devis et factures.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-card" href="Param%C3%A9trage%20des%20parois%20de%20douche.html">
+          <span class="tool-icon" aria-hidden="true">▥</span><h3>Parois de douche</h3>
+          <p>Configurez les parois, consultez les vues techniques et préparez la nomenclature.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-card" href="paroi_90b%20(9).html">
+          <span class="tool-icon" aria-hidden="true">⌟</span><h3>Paroi 90°</h3>
+          <p>Travaillez sur une configuration à deux fixes et deux coulissants, avec plan de perçage.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-card" href="shopfront-vitrage%20(12).html">
+          <span class="tool-icon" aria-hidden="true">▱</span><h3>Shopfront vitrage</h3>
+          <p>Préparez les vitrages, accessoires, plans et fiches de votre façade vitrée.</p><span>Ouvrir l’outil <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="guide" id="garde-corps" aria-labelledby="guide-title">
+      <div class="guide-copy">
+        <div class="eyebrow" style="color:var(--accent-dark)">Guide de préparation</div>
+        <h2 id="guide-title">Un projet de garde-corps en quelques étapes</h2>
+        <p>La démarche ci-dessous est indicative. Les options et fonctions disponibles dépendent du configurateur utilisé : confirmez les caractéristiques, le prix et les délais auprès du fournisseur avant de commander.</p>
+        <ol class="steps">
+          <li><strong>Définir l’application</strong><span>Terrasse, balcon, escalier, piscine ou installation intérieure.</span></li>
+          <li><strong>Choisir le système de fixation</strong><span>Spigots, fixations déportées (standoffs), rail de base ou cadre d’aluminium, selon le support : bois, béton, rebord ou côté de dalle.</span></li>
+          <li><strong>Mesurer et dessiner les tronçons</strong><span>Relever les longueurs, angles et coins, ainsi que l’emplacement d’un éventuel portillon. Pour un escalier, noter l’angle ou la hauteur et la profondeur des marches.</span></li>
+          <li><strong>Régler la hauteur et les options</strong><span>Choisir les finitions de quincaillerie, la main courante et le type de verre. Vérifier les exigences du code local avant de commander.</span></li>
+          <li><strong>Vérifier le plan et le devis</strong><span>Faire confirmer les mesures et la configuration, puis enregistrer le projet ou passer commande selon les fonctions offertes par le fournisseur.</span></li>
+        </ol>
+      </div>
+      <aside class="notice" aria-label="Informations à vérifier avant commande">
+        <h3>À vérifier avant de commander</h3>
+        <p><strong>Verre et sécurité.</strong> Les informations fournies indiquent un verre de 1/2 po, coupé sur mesure dans les limites des essais de charge du produit. Faites confirmer ces spécifications pour votre configuration et votre lieu d’installation.</p>
+        <p><strong>Mesures et plans.</strong> Certains clients réalisent eux-mêmes les mesures, tandis que d’autres ont besoin de plusieurs révisions de plans avec l’équipe. Un spécialiste peut vous aider à valider les détails avant fabrication.</p>
+        <p><strong>Enregistrement et délais.</strong> La sauvegarde de la configuration, l’envoi d’un devis ou d’un lien de reprise par courriel, la planification d’un appel et l’envoi de fichiers dépendent du service choisi. Le délai indicatif communiqué est de 2 à 3 semaines avant expédition; confirmez-le au moment de la commande.</p>
+        <p>Les avis et délais peuvent varier. Respectez les normes locales et demandez conseil à un professionnel lorsque le support ou la conformité est incertain.</p>
+      </aside>
+    </section>
   </main>
-  <footer>Données enregistrées localement dans le navigateur</footer>
+
+  <footer><div class="footer-inner"><span>© SECURIT — Outils de gestion et de configuration de vitrages</span><span>Les données des applications peuvent être enregistrées localement dans votre navigateur.</span></div></footer>
 </body>
 </html>
