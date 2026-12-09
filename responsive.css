@@ -1,0 +1,199 @@
+:root {
+  --viewport-height: 100dvh;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  min-height: var(--viewport-height);
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video,
+iframe {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+main,
+.app,
+.layout,
+.planner,
+.guide,
+.views,
+.c1,
+.c2,
+.c3,
+.hero,
+.tool-grid,
+.grid,
+.fields,
+.features,
+.notice-grid {
+  min-width: 0;
+}
+
+.wrap,
+.tablewrap,
+.sc,
+.card,
+.panel {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.tablewrap,
+.sc,
+.wrap {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    min-height: 100svh;
+  }
+
+  main,
+  .app,
+  .layout,
+  .planner,
+  .guide,
+  .views,
+  .hero,
+  .c1,
+  .c2,
+  .c3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tool-grid,
+  .grid,
+  .fields,
+  .features,
+  .notice-grid,
+  .layout-grid,
+  .kpis,
+  .pc {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+  }
+
+  .side,
+  .list-panel,
+  .aside,
+  aside {
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .side {
+    border-right: 0 !important;
+  }
+
+  header,
+  .topbar,
+  .bar,
+  .head,
+  .toolbar {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  html,
+  body {
+    font-size: 14px;
+  }
+
+  body {
+    overflow-y: auto;
+  }
+
+  main,
+  .wrap,
+  .main,
+  .panel,
+  section.card,
+  .card,
+  .tool-card,
+  .guide-copy,
+  .notice {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  main,
+  .wrap,
+  .footer-inner,
+  header,
+  .topbar,
+  .hero,
+  .bar,
+  .toolbar {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .row,
+  .fields,
+  .grid,
+  .tool-grid,
+  .features,
+  .notice-grid,
+  .layout-grid,
+  .kpis,
+  .pc,
+  .sigs {
+    grid-template-columns: 1fr !important;
+  }
+
+  h1 {
+    font-size: clamp(28px, 10vw, 42px) !important;
+  }
+
+  h2 {
+    font-size: clamp(22px, 7vw, 30px) !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button,
+  .button,
+  .btn {
+    min-height: 42px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  .feuille,
+  .feuille.f3 {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100svh;
+  }
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    max-width: none;
+  }
+}
