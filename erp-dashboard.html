@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b32">
+  <title>Tableau de bord — SECURIT ERP</title>
+  <link rel="stylesheet" href="assets/css/erp.css">
+</head>
+<body>
+  <header class="erp-header">
+    <a class="erp-brand" href="index.html" aria-label="Retour à SECURIT"><span>S</span> SECURIT</a>
+    <div>
+      <strong>ERP métier</strong>
+      <small id="erp-date"></small>
+    </div>
+  </header>
+  <main class="erp-main">
+    <section class="erp-title">
+      <div><p class="eyebrow">Pilotage</p><h1>Tableau de bord</h1></div>
+      <div class="erp-actions">
+        <button id="erp-refresh" type="button">Actualiser</button>
+        <button id="erp-export" class="primary" type="button">Sauvegarder les données</button>
+        <button id="erp-import" type="button">Importer</button>
+        <input id="erp-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <p id="erp-alert" class="erp-alert" role="status"></p>
+
+    <section class="kpi-grid" aria-label="Indicateurs clés">
+      <article class="kpi"><span>Chiffre d'affaires du mois</span><strong id="kpi-revenue">Non renseigné</strong><small id="kpi-revenue-detail"></small></article>
+      <article class="kpi"><span>Bénéfice réalisé</span><strong id="kpi-profit">Non renseigné</strong><small>Besoin des coûts réels</small></article>
+      <article class="kpi"><span>Bénéfice prévisionnel</span><strong id="kpi-forecast">Non renseigné</strong><small id="kpi-forecast-detail"></small></article>
+      <article class="kpi"><span>Devis en attente</span><strong id="kpi-quotes">0</strong><small id="kpi-quotes-detail"></small></article>
+      <article class="kpi"><span>Factures impayées</span><strong id="kpi-invoices">0</strong><small id="kpi-invoices-detail"></small></article>
+      <article class="kpi"><span>Chantiers en cours</span><strong id="kpi-sites">0</strong><small id="kpi-sites-detail"></small></article>
+      <article class="kpi"><span>Projets en retard</span><strong id="kpi-late">0</strong><small id="kpi-late-detail"></small></article>
+      <article class="kpi"><span>Relances client</span><strong id="kpi-reminders">0</strong><small id="kpi-reminders-detail"></small></article>
+    </section>
+
+    <section class="erp-grid">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Activité</p><h2>CA, dépenses et bénéfices</h2></div><span id="chart-period">12 derniers mois</span></div>
+        <div id="erp-chart" class="erp-chart" aria-label="Graphique mensuel"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Inventaire</p><h2>Sources de données</h2></div></div>
+        <div id="erp-inventory" class="inventory"></div>
+      </article>
+    </section>
+
+    <section class="panel data-preview">
+      <div class="panel-head"><div><p class="eyebrow">Diagnostic</p><h2>Données détectées</h2></div></div>
+      <p id="erp-summary" class="muted"></p>
+    </section>
+  </main>
+  <script src="assets/js/erp-core.js"></script>
+</body>
+</html>
