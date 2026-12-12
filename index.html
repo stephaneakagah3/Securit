@@ -23,7 +23,7 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
     a { color: inherit; }
-    .hero-wrap { color: white; background: radial-gradient(ellipse at 80% 5%, #1d7274 0, transparent 38%), linear-gradient(125deg, #102b32, #17434a); }
+    .hero-wrap { color: white; background: radial-gradient(ellipse at 80% 5%, #247b7b 0, transparent 38%), linear-gradient(125deg, #0c252b, #17484c); }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1180px; margin: auto; padding: 16px 24px; }
     .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .12em; }
     .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: white; background: var(--accent); font-size: 19px; }
@@ -36,7 +36,13 @@
     .search input { width: 100%; min-width: 0; border: 0; outline: 0; color: white; background: transparent; font: inherit; font-size: 13px; }
     .search input::placeholder { color: #c6dcda; }
     .search:focus-within { border-color: #a7e4d8; box-shadow: 0 0 0 3px #a7e4d833; }
-    .hero { max-width: 1180px; margin: auto; padding: 62px 24px 78px; }
+    .hero { display: grid; max-width: 1180px; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: center; gap: 54px; margin: auto; padding: 58px 24px 70px; }
+    .hero-visual { position: relative; min-height: 330px; border: 1px solid #ffffff24; border-radius: 22px; background: linear-gradient(145deg, #ffffff12, #ffffff04); box-shadow: inset 0 1px 0 #ffffff12; overflow: hidden; }
+    .hero-visual::before { position: absolute; inset: 28px 34px 26px; border: 1px solid #b4ddd58a; border-radius: 3px; background: linear-gradient(90deg, transparent 49.7%, #b4ddd57a 49.7%, #b4ddd57a 50.3%, transparent 50.3%), linear-gradient(145deg, #d7f4f01a, #79bbb51a); content: ""; }
+    .hero-visual::after { position: absolute; right: 64px; bottom: 48px; width: 90px; height: 7px; border-radius: 6px; background: #a7e4d8; box-shadow: 0 0 24px #a7e4d855; content: ""; }
+    .visual-panel { position: absolute; z-index: 1; left: 68px; top: 74px; width: 35%; height: 190px; border: 7px solid #d6eeee; border-bottom: 0; border-radius: 3px 3px 0 0; background: linear-gradient(145deg, #ffffff20, #9ad2cd16); box-shadow: 12px 16px 36px #09252c44; }
+    .visual-panel::after { position: absolute; right: 13px; top: 91px; width: 7px; height: 42px; border-radius: 8px; background: #dfc28a; content: ""; }
+    .visual-label { position: absolute; right: 24px; bottom: 19px; color: #bcd6d3; font-size: 12px; }
     .eyebrow { color: #9ce0d4; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h1 { max-width: 760px; margin: 14px 0; font-size: clamp(38px, 6vw, 66px); line-height: 1.04; letter-spacing: -.045em; }
     .hero p { max-width: 670px; margin: 0; color: #d5e4e3; font-size: clamp(16px, 2vw, 19px); }
@@ -55,8 +61,8 @@
     .category-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 13px; }
     .category-heading h3 { margin: 0; font-size: 19px; }
     .category-heading span { color: var(--muted); font-size: 13px; }
-    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
-    .tool-card { display: flex; min-height: 218px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 16px rgb(16 43 50 / 3%); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .tool-card { display: flex; min-height: 210px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 16px rgb(16 43 50 / 3%); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .tool-card:hover, .tool-card:focus-visible { transform: translateY(-4px); border-color: #8bcac1; box-shadow: var(--shadow); }
     .tool-card[hidden], .category[hidden] { display: none; }
     .tool-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 17px; border-radius: 13px; color: var(--accent-dark); background: var(--soft); font-size: 21px; }
@@ -84,6 +90,9 @@
       .topbar { align-items: flex-start; flex-direction: column; gap: 14px; }
       .topbar-tools { width: 100%; align-items: stretch; justify-content: space-between; }
       .search { width: min(280px, 45vw); }
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .hero-visual { min-height: 280px; }
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 700px) {
       .topbar-tools { align-items: flex-start; flex-direction: column-reverse; }
@@ -92,6 +101,7 @@
       .hero { padding-top: 48px; padding-bottom: 60px; }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .guide { grid-template-columns: 1fr; }
+      .tool-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
@@ -106,7 +116,7 @@
           <a href="#devis">Devis</a>
           <a href="#parois">Parois</a>
           <a href="#vitrines">Vitrines</a>
-          <a href="#garde-corps">Guide</a>
+          <a href="#projets">Projets</a>
         </nav>
         <label class="search" for="tool-search">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -115,12 +125,18 @@
       </div>
     </header>
     <div class="hero" id="accueil">
-      <div class="eyebrow">Vitrage · configuration · devis</div>
-      <h1>Vos projets de vitrage, plus simples à préparer.</h1>
-      <p>Retrouvez les outils SECURIT pour préparer vos devis et configurer vos vitrages. Choisissez un outil pour commencer, ou consultez le guide de préparation d’un projet de garde-corps.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#outils">Découvrir les outils <span aria-hidden="true">&nbsp;→</span></a>
-        <a class="button button-ghost" href="#garde-corps">Préparer un garde-corps</a>
+      <div>
+        <div class="eyebrow">Vitrage · configuration · devis</div>
+        <h1>Vos projets de vitrage, plus simples à préparer.</h1>
+        <p>Retrouvez les outils SECURIT pour préparer vos devis, configurer vos vitrages et centraliser vos dossiers de chantier.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#outils">Découvrir les outils <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="button button-ghost" href="#garde-corps">Préparer un garde-corps</a>
+        </div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Illustration stylisée d'une paroi de verre sur mesure">
+        <div class="visual-panel"></div>
+        <div class="visual-label">Configuration sur mesure</div>
       </div>
     </div>
   </div>
@@ -154,6 +170,10 @@
             <span class="tool-icon" aria-hidden="true">⌟</span><h4>Paroi 90°</h4>
             <p>Travaillez sur une configuration à deux fixes et deux coulissants, avec plan de perçage.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
           </a>
+          <a class="tool-card" href="portes-douche.html" data-search="portes douche guide dispositions relève mesures réparation prix délais">
+            <span class="tool-icon" aria-hidden="true">▯</span><h4>Guide des portes de douche</h4>
+            <p>Comparez les dispositions, préparez un relevé et sauvegardez votre fiche de projet.</p><span class="card-link">Ouvrir le guide <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </section>
 
@@ -163,6 +183,16 @@
           <a class="tool-card" href="shopfront-vitrage%20(12).html" data-search="shopfront vitrine vitrage façades accessoires plans fiches vue 3d">
             <span class="tool-icon" aria-hidden="true">▱</span><h4>Shopfront vitrage</h4>
             <p>Préparez les vitrages, accessoires, plans et fiches de votre façade vitrée.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="category" id="projets" aria-labelledby="projets-title">
+        <div class="category-heading"><h3 id="projets-title">Projets</h3><span>Suivi commercial et chantiers</span></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="suivi-projets.html" data-search="suivi projets clients devis relances mesures surface estimation marges notes">
+            <span class="tool-icon" aria-hidden="true">◎</span><h4>Suivi de projets</h4>
+            <p>Centralisez les clients, mesures, statuts, estimations et notes de vos chantiers.</p><span class="card-link">Ouvrir l’outil <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </section>
@@ -219,5 +249,6 @@
         : '';
     });
   </script>
+  <script src="responsive.js"></script>
 </body>
 </html>
