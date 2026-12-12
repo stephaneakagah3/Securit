@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calcul de vitrage – portes, cloisons, garde-corps</title>
+<meta name="claude:search" content="Calculateur de vitrage en français : dimensions des vitres, surfaces, poids, quincaillerie et prix pour portes en verre trempé avec fixes latéraux et imposte, et pour garde-corps en verre. Plan à l’échelle avec cotes, sens d’ouverture, liste de coupe et graphique de répartition des coûts. Proche d’un outil de métreur vitrier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f4;--pan:#fff;--ink:#16292e;--mut:#5d7479;--line:#cfdcde;--acc:#0b6e7f;--glass:#9fd3e0;--warn:#b4491f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--pan:#172629;--ink:#e3eef0;--mut:#8ea8ad;--line:#2a4045;--acc:#4cc3d6;--glass:#2f7d8e;--warn:#f0956b}}
+:root[data-theme="dark"]{--bg:#0f1b1e;--pan:#172629;--ink:#e3eef0;--mut:#8ea8ad;--line:#2a4045;--acc:#4cc3d6;--glass:#2f7d8e;--warn:#f0956b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{padding:8px 16px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.f label{flex:1}.f input,.f select{width:110px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;text-align:right}
+.f input:focus,.f select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.u{color:var(--mut);width:34px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tot div{background:var(--bg);border-radius:6px;padding:8px 10px}.tot b{display:block;font-size:20px;color:var(--acc)}.tot span{color:var(--mut);font-size:12px}
+.warn{color:var(--warn);margin:6px 0 0;font-size:14px}
+svg{width:100%;height:auto;max-height:430px}
+.gl{fill:var(--glass);fill-opacity:.55;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.dr{fill:var(--glass);fill-opacity:.85;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.hw{fill:var(--ink)}.tx{fill:var(--ink);text-anchor:middle;font-family:inherit}.fl{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.dm line{stroke:var(--mut);stroke-width:1.2;vector-effect:non-scaling-stroke}.dm text{fill:var(--mut)}
+.sw{stroke:var(--acc);stroke-dasharray:8 6;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}.hl{fill:url(#hh);pointer-events:none}
+.bar{display:grid;grid-template-columns:140px 1fr 48px;align-items:center;gap:8px;margin:5px 0;font-size:13px}.bar i{display:block;height:12px;background:var(--acc);border-radius:3px;min-width:2px}.bar b{text-align:right;font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin-top:6px}.lg span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-2px;border:1.5px solid var(--ink);background:var(--glass)}.lg .a:before{border-color:var(--acc)}.lg .h:before{background:var(--ink)}.lg .d:before{border:0;border-top:2px dashed var(--acc);height:0;vertical-align:3px}
+.fl3{fill:var(--line);stroke:none}.nt{fill:var(--bg);stroke:var(--warn);stroke-dasharray:6 4;stroke-width:1.5;vector-effect:non-scaling-stroke}.pt{fill:var(--acc)}.ph{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.a10,.a20,.a30,.ak{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}.a10{fill:#b4491f}.a20{fill:var(--acc)}.a30{fill:#7a5cc7}.ak{fill:#d4a017}.ah{stroke:var(--ink);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}.al{fill:var(--ink)}.al2{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.lg .p10:before{background:#b4491f}.lg .p20:before{background:var(--acc)}.lg .p30:before{background:#7a5cc7}.lg .k:before{background:#d4a017}.lg .po:before{border:0;border-top:4px solid var(--ink);height:0;vertical-align:3px}.lg .lo:before{border-radius:50%;background:var(--ink)}
+@page{size:A4;margin:12mm}
+@media print{:root:root:root{--bg:#fff;--pan:#fff;--ink:#000;--mut:#444;--line:#999;--acc:#0b6e7f;--glass:#9fd3e0;--warn:#b4491f}#in,.tabs,.sub,#out .f,#out button{display:none}.grid{display:block}main{padding:0;max-width:none}.card{break-inside:avoid;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:8px}.card h2{break-after:avoid}svg{max-height:none;max-width:100%}.note{break-inside:avoid}}
+.hd3{fill:var(--ink)}.ec{stroke:var(--warn);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.note{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Calcul de vitrage</h1>
+<p class="sub">Dimensions de coupe, surfaces, poids, quincaillerie et prix. Toutes les cotes sont en millimètres.</p>
+<div class="tabs"><button id="t1" aria-pressed="true">Shopfront (porte + fixes + imposte)</button><button id="t2" aria-pressed="false">Garde-corps</button></div>
+<div class="grid"><div id="in"></div><div id="out"></div></div>
+<p class="note">Calcul des vitrages d’après le modèle Shopfront (jeux, largeur des fixes partagée, hauteur d’imposte déduite, quincaillerie KG). Résultats indicatifs : le verre doit être trempé (sécurit) et dimensionné selon les normes locales et la fiche du fabricant de quincaillerie. Masse volumique du verre : 2,5 kg/m² par mm d’épaisseur.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const D={Lo:4350,Ho:2574,dw:900,dh:2200,nV:2,ep:10,imp:1,nL:1,nR:1,aws:"",rs:"KG-4045",gM:4,gPP:2,gPA:5,gPD:5,gPI:2,gIF:2,gFF:2,gPS:10,
+ ecG:"",ecD:"",ecH:"",ecB:"",sup:"30",kgo:"V",pk40:12000,rmK:"",dKd:10,poi:"KPH-101B",lvS:"B",hh:1000,hd:60,hdia:14,lh:1050,pd:20,cL:161,cP:68,ch:36,cH:146,fx:36,nM:2,nT:2,nB:2,nJ:1,nF:2,eK:150,ncW:50,ncD:25,dK:12.5,pkt:6000,
+ pv:45000,pp:25000,pk10:8000,pk20:8000,pk30:8000,p4:40000,p5:30000,cur:"FCFA",
+ L:4800,hg:970,span:1600,gap:20,ep2:12,pv2:55000,psp:18000,prail:12000};
+let mode=1;
+const FD=[
+["Ouverture et vantail",[["Lo","Largeur de l’ouverture","mm"],["Ho","Hauteur de l’ouverture","mm"],["dw","Largeur d’un vantail","mm"],["dh","Hauteur d’un vantail","mm"]]],
+["Composition",[["nV","Vantaux","sel:1,2"],["nL","Fixes à gauche","nb"],["nR","Fixes à droite","nb"],["imp","Imposte","sel:1=oui,0=non"],["aws","Largeurs des fixes (ex. 1200,1500)","txt"],["ep","Épaisseur","sel:10,12,15,19"],["rs","Pivot de sol","sel:KG-3035,KG-4045,KG-7135"],["sup","Fixation haute du vantail","sel:30=KG-30 (KG-502 sans imposte),40=KG-40 en support,K=KG-40 d’angle (remplace KG-20 / KG-30)"],["kgo","Orientation du KG-40","sel:V=grand côté vertical / petit côté horizontal,B=barre en haut / branche vers le bas,H=barre en bas / branche vers le haut"]]],
+["Écarts des vitres (mm, une valeur par vitre : fixes gauche, vantaux, fixes droit, imposte)",[["ecG","Bord gauche : haut décalé à droite = +","txt"],["ecD","Bord droit : haut décalé à droite = +","txt"],["ecH","Bord haut : extrémité droite plus haute = +","txt"],["ecB","Bord bas : extrémité droite plus haute = +","txt"]]],
+["Perçage et poignée",[["poi","Poignée","sel:KPH-101A,KPH-101B,KPH-102"],["lvS","Serrure mâle sur le vantail","sel:B=gauche,C=droit"],["hh","Poignée : hauteur du centre / sol","mm"],["hd","Poignée : distance du bord central","mm"],["hdia","Poignée : Ø des trous","mm"],["lh","Serrure : hauteur du centre / sol","mm"],["pd","Pivot : Ø du trou","mm"],["cH","Trou depuis le bord du vantail","mm"],["cL","Découpe d’angle : longueur","mm"],["cP","Découpe : palier","mm"],["ch","Découpe : hauteur du palier","mm"],["fx","Entaille du fixe : profondeur","mm"]]],
+["Pinces KTC-10",[["nM","Côté mur (par fixe)","nb"],["nT","En haut (par fixe)","nb"],["nB","En bas (par fixe)","nb"],["nJ","Fixe / imposte (par jonction)","nb"],["nF","Entre deux fixes","nb"],["eK","Distance coin → 1re pince","mm"],["ncW","Encoche : largeur","mm"],["ncD","Encoche : profondeur","mm"],["dK","Bord du verre → axe du trou","mm"],["dKd","Trou fraisé : Ø","mm"],["rmK","Pinces à retirer (ex. A1K2,DK3)","txt"]]],
+["Jeux entre vitrages",[["gM","Jeu au mur","mm"],["gPS","Porte / sol","mm"],["gPP","Porte / porte","mm"],["gPA","Porte / fixe gauche","mm"],["gPD","Porte / fixe droit","mm"],["gPI","Porte / imposte","mm"],["gIF","Imposte / fixe","mm"],["gFF","Fixe / fixe","mm"]]],
+["Prix (à adapter)",[["cur","Devise","txt"],["pv","Verre au m²",""],["pp","Pivot de sol",""],["pk10","Platine basse KG-10",""],["pk20","Platine haute KG-20",""],["pk30","Support haut KG-30 / 502",""],["pk40","Platine d’angle KG-40",""],["pkt","Pince KTC-10",""],["p4","Poignée",""],["p5","Serrure KG-100K",""]]]];
+const GD=[
+["Garde-corps",[["L","Longueur totale","mm"],["hg","Hauteur du verre","mm"],["span","Portée maximale","mm"],["gap","Joint entre verres","mm"],["ep2","Épaisseur","sel:10,12,15,17"]]],
+["Prix (à adapter)",[["cur","Devise","txt"],["pv2","Verre au m²",""],["psp","Pied (spigot)",""],["prail","Main courante au ml",""]]]];
+function build(){
+ $("in").innerHTML=(mode==1?FD:GD).map(([t,fs])=>`<div class="card"><h2>${t}</h2>`+fs.map(([k,l,u])=>{
+  let c;
+  if(u.startsWith("sel:")){c=`<select id="${k}">`+u.slice(4).split(",").map(o=>{let[v,tx]=o.split("=");return `<option value="${v}"${v==D[k]?" selected":""}>${tx||v+(k.startsWith("ep")?" mm":"")}</option>`}).join("")+`</select>`;u=""}
+  else if(u=="nb")c=`<input id="${k}" type="number" min="0" step="1" value="${D[k]}">`;
+  else if(u=="txt")c=`<input id="${k}" value="${D[k]}">`;
+  else c=`<input id="${k}" type="number" min="0" step="1" value="${D[k]}">`;
+  return `<div class="f"><label for="${k}">${l}</label>${c}<span class="u">${u}</span></div>`}).join("")+`</div>`).join("");
+ $("in").querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+ calc();
+}
+function val(k){const e=$(k);if(!e)return D[k];return["cur","aws","rs","poi","lvS","sup","kgo","rmK","ecG","ecD","ecH","ecB"].includes(k)?e.value:+e.value||0}
+const kg=(w,h,e)=>w*h/1e6*e*2.5;
+function table(rows,thick){
+ let A=0,P=0,M=0;
+ const body=rows.map(r=>{const ar=r.a??r.w*r.h/1e6,a=ar*r.q,m=ar*thick*2.5*r.q;A+=a;M+=m;P+=(r.p??2*(r.w+r.h))*r.q/1000;
+  return `<tr><td>${r.nom}</td><td>${r.q}</td><td>${fmt(r.w)}</td><td>${fmt(r.h)}</td><td>${fmt(r.a??r.w*r.h/1e6,2)}</td><td>${fmt((r.a??r.w*r.h/1e6)*thick*2.5)}</td></tr>`}).join("");
+ return{A,P,M,html:`<div class="scroll"><table><tr><th>Pièce</th><th>Qté</th><th>Larg.</th><th>Haut.</th><th>m²</th><th>kg / pièce</th></tr>${body}</table></div>`};
+}
+const DEFS=`<defs><pattern id="hh" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="60" fill="#fff" fill-opacity=".28"/></pattern></defs>`;
+const dimH=(x1,x2,y,t,s)=>`<g class="dm"><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/><line x1="${x1}" x2="${x1}" y1="${y-s/2}" y2="${y+s/2}"/><line x1="${x2}" x2="${x2}" y1="${y-s/2}" y2="${y+s/2}"/><text class="tx" font-size="${s*.8}" x="${(x1+x2)/2}" y="${y-s*.35}">${t}</text></g>`;
+const dimV=(y1,y2,x,t,s)=>`<g class="dm"><line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}"/><line y1="${y1}" y2="${y1}" x1="${x-s/2}" x2="${x+s/2}"/><line y1="${y2}" y2="${y2}" x1="${x-s/2}" x2="${x+s/2}"/><text class="tx" font-size="${s*.8}" transform="translate(${x+s*.9},${(y1+y2)/2}) rotate(-90)">${t}</text></g>`;
+let ang=28,LP={parts:[],t:10};
+function persp(parts,t){
+ if(!parts.length)return"";
+ let W=0,H=0;parts.forEach(p=>{W=Math.max(W,p.x+p.w);H=Math.max(H,p.y+p.h)});
+ const a=ang*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(.25),st=Math.sin(.25),D=Math.max(W,H)*2.4,cx=W/2,cy=H/2;
+ const P=(x,y,z)=>{x-=cx;y-=cy;const X=x*ca+z*sa,Z=-x*sa+z*ca,Y2=y*ct+Z*st,Z2=-y*st+Z*ct,k=D/(D+Z2);return[X*k,-Y2*k,Z2]};
+ const boxes=[{x:-W*.25,y:-30,w:W*1.5,h:30,z:-400,d:1000,c:"fl3"},...parts.map(p=>({...p,d:p.d||t*2.5}))];
+ const F=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]],op={gl:.22,dr:.45,hw:1,fl3:.5,a10:1,a20:1,a30:1,ak:1,al:1,hd3:1},polys=[];
+ boxes.forEach(b=>{const V=[...Array(8)].map((_,i)=>P(b.x+(i&1)*b.w,b.y+(i>>1&1)*b.h,(b.z||0)+(i>>2&1)*b.d));F.forEach(f=>polys.push({c:b.c,z:(b.c=="fl3"?1e9:0)+f.reduce((s,i)=>s+V[i][2],0)/4,pts:f.map(i=>V[i])}))});
+ polys.sort((a,b)=>b.z-a.z);
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;polys.forEach(p=>p.pts.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}));
+ const pd=Math.max(x1-x0,y1-y0)*.05;
+ return `<svg viewBox="${x0-pd} ${y0-pd} ${x1-x0+2*pd} ${y1-y0+2*pd}" role="img" aria-label="Perspective 3D">`+polys.map(p=>`<polygon class="${p.c}" style="fill-opacity:${op[p.c]}" points="${p.pts.map(q=>q[0].toFixed(0)+","+q[1].toFixed(0)).join(" ")}"/>`).join("")+`</svg>`;
+}
+function paneSvg(P,M,cf){
+ const Hm=Math.max(...P.map(p=>p.h)),fs=Hm/40,gap=Hm/12;let x=0;const ox={};P.forEach(p=>{ox[p.k]=x;x+=p.w+gap});
+ const TW=x-gap,B=Hm+fs*3;let g="";
+ P.forEach(p=>{g+=`<rect class="${p.c}" x="${ox[p.k]}" y="${B-p.h}" width="${p.w}" height="${p.h}"/><text class="tx" font-size="${fs}" x="${ox[p.k]+p.w/2}" y="${B+fs*1.6}">${p.nom} ${fmt(p.w)}×${fmt(p.h)}</text>`});
+ M.forEach(m=>{const p=P.find(q=>q.k==m.k);if(!p)return;const X=ox[m.k];
+  if(m.t=="n")g+=`<rect class="nt" x="${X+m.x0}" y="${B-m.y1}" width="${m.x1-m.x0}" height="${m.y1-m.y0}"/>`;
+  else if(m.t=="c"){const{cL,cP,ch}=cf,d=(cL-cP)/2,Q=(a,b)=>(X+(m.r?p.w-a:a))+" "+(m.bas?B-b:B-p.h+b);
+   g+=`<path class="nt" d="M${Q(0,0)} L${Q(0,ch)} L${Q(cP,ch)} C${Q(cP+d,ch)} ${Q(cL-d,0)} ${Q(cL,0)} Z"/>`}
+  else{const px=X+m.x,py=B-m.y;
+   g+=m.t=="k"?`<rect class="pt" x="${px-fs*.5}" y="${py-fs*.5}" width="${fs}" height="${fs}"/>`:`<circle class="ph" cx="${px}" cy="${py}" r="${Math.max((m.d||0)/2,fs*.45)}"/>`;
+   g+=`<text class="tx" font-size="${fs*.8}" x="${px}" y="${py-fs*.8}">${m.lab}</text>`}});
+ return `<svg viewBox="${-fs} ${-fs} ${TW+2*fs} ${B+fs*3}" role="img" aria-label="Perçage">${g}</svg>`;
+}
+let ovK={};function setK(c,v){if(v==="")delete ovK[c];else ovK[c]=parseFloat(v);calc()}
+const LEG='<div class="lg"><span>Verre fixe</span><span class="a">Vantail</span><span class="p10">Platine basse KG-10</span><span class="p20">Platine haute KG-20</span><span class="p30">KG-30 / KG-40 / KG-502</span><span class="po">Poignée</span><span class="lo">Serrure</span><span class="k">Pince KTC-10</span><span class="d">Sens d’ouverture</span></div>';
+function calc(){
+ const v={};Object.keys(D).forEach(k=>v[k]=val(k));const cur=v.cur;
+ let extra="",parts=[],rows=[],warn=[],hw=[],svg="",glassPrice,hwTotal=0,thick;
+ if(mode==1){
+  const{Lo,Ho,dw,dh,nV,ep,imp,gM,gPP,gPA,gPD,gPI,gIF,gFF,gPS}=v;thick=ep;
+  const nl=Math.max(0,Math.floor(v.nL)),nr=Math.max(0,Math.floor(v.nR)),nF=nl+nr,W=Lo,H=Ho;
+  const zone=nV==2?2*dw+gPP:dw,gl=nl>0?gPA:0,gr=nr>0?gPD:0;
+  const dispo=Lo-2*gM-gl-gr-zone-gFF*(Math.max(nl-1,0)+Math.max(nr-1,0));
+  const sai=String(v.aws).split(/[;,]/).map(parseFloat),given=Array.from({length:nF},(_,i)=>isNaN(sai[i])?null:sai[i]);
+  const sum=given.reduce((a,b)=>a+(b||0),0),libres=given.filter(g=>g===null).length,widths=given.map(g=>g===null?(dispo-sum)/libres:g);
+  const hF=Ho-2*gM,hautP=gPS+dh,hI=Ho-gM-(hautP+gPI),V=[];let x=gM;
+  for(let j=0;j<nl;j++){V.push({nom:nl==1?"Fixe gauche":"Fixe gauche "+(j+1),x,y:gM,w:widths[j],h:hF,c:"gl"});x+=widths[j]+(j<nl-1?gFF:gPA)}
+  const xB=x;
+  for(let i=0;i<nV;i++)V.push({nom:nV==1?"Vantail":i?"Vantail droit":"Vantail gauche",x:xB+i*(dw+gPP),y:gPS,w:dw,h:dh,c:"dr"});
+  x=xB+zone+gr;
+  for(let j=0;j<nr;j++){V.push({nom:nr==1?"Fixe droit":"Fixe droit "+(j+1),x,y:gM,w:widths[nl+j],h:hF,c:"gl"});x+=widths[nl+j]+gFF}
+  const xI=nl>0?V[nl-1].x+V[nl-1].w+gIF:gM,xE=nr>0?V[nl+nV].x-gIF:Lo-gM,hasI=imp==1&&hI>0&&xE-xI>0;
+  if(hasI)V.push({nom:"Imposte",x:xI,y:hautP+gPI,w:xE-xI,h:hI,c:"gl"});
+  if(dw<=0||dh<=0||V.some(a=>!(a.w>0)||!(a.h>0))){$("out").innerHTML='<div class="card warn">Une vitre a une dimension nulle ou négative : vérifiez les cotes et les jeux.</div>';return}
+  const L4=k=>String(v[k]).split(/[;,]/).map(t=>parseFloat(t)||0),EG=L4("ecG"),ED=L4("ecD"),EH=L4("ecH"),EB=L4("ecB");let fi=0,qr="";
+  V.forEach(a=>{{const e={g:EG[fi]||0,d:ED[fi]||0,h:EH[fi]||0,b:EB[fi]||0};fi++;
+   if(e.g||e.d||e.h||e.b){a.e=e;a.poly=[[a.x,a.y],[a.x+a.w,a.y+e.b],[a.x+a.w+e.d,a.y+a.h+e.h],[a.x+e.g,a.y+a.h]]}}
+   if(!a.poly){rows.push({nom:a.nom,q:1,w:a.w,h:a.h});return}
+   const P=a.poly,xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),dd=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);
+   a.bw=Math.max(...xs)-Math.min(...xs);a.bh=Math.max(...ys)-Math.min(...ys);
+   const ar=Math.abs(P.reduce((t,q,i)=>{const z=P[(i+1)%4];return t+q[0]*z[1]-z[0]*q[1]},0))/2e6;
+   rows.push({nom:a.nom+" (quadrilatère)",q:1,w:a.bw,h:a.bh,a:ar,p:dd(0,1)+dd(1,2)+dd(2,3)+dd(3,0)});
+   qr+=`<tr><td>${a.nom}</td><td>${fmt(dd(0,1),1)}</td><td>${fmt(dd(3,2),1)}</td><td>${fmt(dd(0,3),1)}</td><td>${fmt(dd(1,2),1)}</td><td>${fmt(dd(0,2),1)}</td><td>${fmt(dd(1,3),1)}</td><td>${fmt(a.bw)}×${fmt(a.bh)}</td></tr>`});
+  const qh=qr?`<div class="card"><h2>Vitres non rectangulaires</h2><div class="scroll"><table><tr><th>Vitre</th><th>Bas</th><th>Haut</th><th>Gauche</th><th>Droite</th><th>Diag. 1</th><th>Diag. 2</th><th>Cote de commande</th></tr>${qr}</table></div><p class="note">Longueurs réelles des côtés, en mm. Cote de commande = rectangle englobant. Surface, poids et rives à polir sont calculés sur le quadrilatère. Les perçages et les pinces restent positionnés sur le rectangle nominal.</p></div>`:"";
+  const pr=t=>ep>12?t.replace("KG-","KGH-"):t,hi5=hasI;
+  const sup=String(v.sup),k40=sup=="K",s40=sup=="40";
+  hw=[["Pivot de sol "+v.rs,nV,v.pp],[pr("KG-10")+" platine basse",nV,v.pk10],...(k40?[]:[[pr("KG-20")+" platine haute",nV,v.pk20]]),...(k40||s40?[[pr("KG-40")+(k40?" platine d’angle (remplace KG-20 / KG-30)":" support de porte (imposte)"),nV,v.pk40]]:[[hi5?"KG-30 support (imposte)":"KG-502 pivot haut (maçonnerie)",nV,v.pk30]]),["Poignée de tirage",nV,v.p4],["Serrure KG-100K",1,v.p5]];
+  const CAT={"KG-3035":[120,0],"KG-4045":[90,900],"KG-7135":[80,800]},c=CAT[v.rs],m=Math.max(...V.filter(a=>a.c=="dr").map(a=>a.poly?rows.find(q=>q.nom==a.nom+" (quadrilatère)").a*ep*2.5:kg(a.w,a.h,ep)));
+  if(m>c[0])warn.push(`Vantail de ${fmt(m)} kg : trop lourd pour le ${v.rs} (${c[0]} kg max).`);
+  if(c[1]&&Math.max(dw,...V.filter(a=>a.c=="dr").map(a=>a.bw||0))>c[1])warn.push(`Vantail plus large que le maximum du ${v.rs} (${c[1]} mm).`);
+  if(ep>12)warn.push("Verre de 15 à 19 mm : platines KGH ; pas de KGH-30 au catalogue, et les serrures KG-100 sont prévues pour 10–12 mm.");
+  if(nF>0&&libres==0&&Math.abs(dispo-sum)>.5)warn.push(`Les largeurs saisies ne remplissent pas l’ouverture : écart de ${fmt(dispo-sum,1)} mm.`);
+  if(imp==1&&!hasI)warn.push("Pas de place pour une imposte avec ces cotes.");
+  let ia=0,id=0;V.forEach(a=>{a.k=a.nom=="Imposte"?"I":a.c=="dr"?(a.nom=="Vantail droit"?"C":"B"):a.nom.startsWith("Fixe gauche")?(nl==1?"A":"A"+(++ia)):(nr==1?"D":"D"+(++id))});
+  const ENT={"KPH-101A":400,"KPH-101B":580,"KPH-102":500},E=ENT[v.poi]||580,{cL,cH,cP,ch,pd,hd,hh,hdia,lh,fx,nM,nT,nB,nJ,nF:nFj,eK,ncW,ncD,dK}=v;
+  const PN=V.map(a=>({k:a.k,nom:a.k=="I"?"Imposte":a.k,w:a.w,h:a.h,c:a.c})),M=[],PR=[];
+  const ad=(k,code,des,d,x,y)=>{M.push({t:"h",k,x,y,d:d||0,lab:code});PR.push([k,code,des,d,x,y])};
+  V.filter(a=>a.c=="dr").forEach(a=>{const m=a.k=="C",ex=x=>m?dw-x:x,xh=m?hd:dw-hd,ly=lh-gPS;
+   ad(a.k,a.k+"1","Pivot bas (KG-10)",pd,ex(cH),ch);ad(a.k,a.k+"2","Pivot haut (KG-20)",pd,ex(cH),dh-ch);
+   ad(a.k,a.k+"3","Poignée, trou haut",hdia,xh,hh-gPS+E/2);ad(a.k,a.k+"4","Poignée, trou bas",hdia,xh,hh-gPS-E/2);
+   if(nV==1||v.lvS==a.k)ad(a.k,a.k+"5","Serrure mâle KG-100S (gabarit du fabricant)",null,m?0:dw,ly);
+   else ad(a.k,a.k+"6","Serrure femelle KG-100K (gabarit du fabricant)",null,m?0:dw,ly);
+   M.push({t:"c",k:a.k,bas:1,r:m},{t:"c",k:a.k,bas:0,r:m})});
+  const fD=V.find(a=>a.k==(nr==1?"D":"D1")),fG=V.find(a=>a.k==(nl==1?"A":"A"+nl)),II=V.find(a=>a.k=="I");
+  if(nV==1&&fD)ad(fD.k,fD.k+"6","Serrure femelle KG-100K sur le fixe (gabarit du fabricant)",null,0,lh-gM);
+  if(hasI&&!k40){ad("I","I1","Support KG-30, côté gauche",pd,cH,ch);M.push({t:"c",k:"I",bas:1,r:false});
+   if(nV==2){ad("I","I2","Support KG-30, côté droit",pd,II.w-cH,ch);M.push({t:"c",k:"I",bas:1,r:true})}
+   const y0=gPS+dh-ch-gM,y1=hautP+gPI+ch-gM;
+   [[fG,fG&&fG.w-fx,fG&&fG.w,1],[fD,0,fx,nV==2]].forEach(([f,x0,x1,on])=>{if(f&&on&&!s40){M.push({t:"n",k:f.k,x0,x1,y0,y1});PR.push([f.k,f.k+"T","Entaille du fixe côté porte : "+fmt(fx)+" × "+fmt(y1-y0)+" mm",null,null,null])}})}
+  if(k40||s40)[fG,nV==2?fD:null].forEach(f=>{if(!f)return;const anc=k40&&v.kgo=="H",sg=anc?-1:1,x=f==fG?f.w-fx:fx,yc=(anc?hautP:hautP+gPI)-gM;ad(f.k,f.k+"T1","Trou KG-40 sur le fixe, au niveau du trou du pivot (37 mm du bord du vitrage)",pd,x,yc+sg*37);ad(f.k,f.k+"T2","Trou KG-40 sur le fixe, 73 mm plus loin (36 mm au-delà du bord)",pd,x,yc-sg*36)});
+  const RM=new Set(String(v.rmK).split(/[;,\s]+/).map(t=>t.toUpperCase()).filter(Boolean));
+  const KP=[],M2=[],ct={},rep=(len,k)=>!(k>0)?[]:k==1?[len/2]:Array.from({length:k},(_,i)=>{const e=Math.min(eK,len/2);return e+i*(len-2*e)/(k-1)});
+  const nr2=(e,c,p)=>{const W2=ncW/2;return e=="L"?[0,Math.max(0,c-W2),ncD,Math.min(p.h,c+W2)]:e=="R"?[p.w-ncD,Math.max(0,c-W2),p.w,Math.min(p.h,c+W2)]:e=="T"?[Math.max(0,c-W2),p.h-ncD,Math.min(p.w,c+W2),p.h]:[Math.max(0,c-W2),0,Math.min(p.w,c+W2),ncD]};
+  const hp=(e,c,p)=>e=="L"?[dK,c]:e=="R"?[p.w-dK,c]:e=="T"?[c,p.h-dK]:[c,dK];
+  const ak=(p,cote,x,y,e,c)=>{const code=p.k+"K"+(ct[p.k]=(ct[p.k]||0)+1);if(RM.has(code.toUpperCase()))return null;const o=ovK[code];if(o!==undefined&&!isNaN(o)&&!cote.includes("angle")){if(e=="T"||e=="B"){x=o;c=o}else{y=o;c=o}}const[a,b,c2,d2]=nr2(e,c,p),[hx,hy]=hp(e,c,p);M2.push({t:"n",k:p.k,x0:a,y0:b,x1:c2,y1:d2},{t:"k",k:p.k,x:hx,y:hy,lab:code});KP.push([p.k,code,cote,x,y]);return[x,y]};
+  V.filter(a=>a.c=="gl"&&a.k!="I").forEach(f=>{const left=f.k[0]=="A",nn=left?nl:nr,j0=+f.k.slice(1)||1,first=j0==1,last=j0==nn,porte=left?last:first;
+   if(left?first:false)rep(f.h,nM).forEach(y=>ak(f,"côté mur",0,y,"L",y));
+   if(!left&&last)rep(f.h,nM).forEach(y=>ak(f,"côté mur",f.w,y,"R",y));
+   rep(f.w,nT).forEach((x0,j,arr)=>{const ang=porte&&(left?j==arr.length-1:j==0),x=ang?(left?f.w:0):x0;ak(f,ang?"haut (angle)":"haut",x,f.h,"T",x)});
+   rep(f.w,nB).forEach(x=>ak(f,"bas",x,0,"B",x));
+   if(!last)(nFj==1?[f.h]:nFj>1?Array.from({length:nFj},(_,q)=>q*f.h/(nFj-1)):[]).forEach(y=>ak(f,"jonction fixes",f.w,y,"R",y))});
+  if(hasI)[[fG,0,"L","R"],[fD,II.w,"R","L"]].forEach(([f,x,eI,eF])=>{if(!f||(f==fD&&nV!=2&&false))return;rep(II.h,nJ).forEach(y0=>{const q=ak(II,"jonction fixe "+f.k,x,y0,eI,y0);if(!q)return;const[a,b,c2,d2]=nr2(eF,hautP+gPI+q[1]-gM,f);M2.push({t:"n",k:f.k,x0:a,y0:b,x1:c2,y1:d2})})});
+  if(KP.length)hw.push(["Pince verre/mur KTC-10",KP.length,v.pkt]);
+  const ei=(a,i)=>`<input type="number" step="1" style="width:84px" value="${Math.round(a[i])}" onchange="setK('${a[1]}',this.value)">`,td=a=>a==null?"–":fmt(a,1),tr=(a,l)=>`<tr>${a.map((c,i)=>`<td${i==l?' style="text-align:left"':""}>${c}</td>`).join("")}</tr>`;
+  extra=qh+`<div class="card"><h2>Perçage et découpes</h2>${paneSvg(PN,M,v)}<div class="scroll"><table><tr><th>Vitre</th><th>Repère</th><th>Désignation</th><th>Ø</th><th>x</th><th>y</th></tr>${PR.map(a=>tr([a[0],a[1],a[2],a[3]==null?"–":fmt(a[3]),td(a[4]),td(a[5])],2)).join("")}</table></div><p class="note">Cotes en mm depuis le coin bas gauche de chaque vitre. Découpe d’angle ${fmt(cL)} mm de long, palier ${fmt(cP)} × ${fmt(ch)} mm.</p></div>
+ <div class="card"><h2>Pinces KTC-10 : ${KP.length} pièces</h2>${paneSvg(PN.filter(p=>p.c!="dr"),M2,v)}<div class="scroll"><table><tr><th>Vitre</th><th>Repère</th><th>Position</th><th>x</th><th>y</th></tr>${KP.map(a=>{const ax=/haut|bas/.test(a[2])?3:4,ed=!a[2].includes("angle");return tr([a[0],a[1],a[2],ax==3&&ed?ei(a,3):td(a[3]),ax==4&&ed?ei(a,4):td(a[4])],2)}).join("")}</table></div><p class="note">Trou fraisé Ø ${fmt(v.dKd)} mm à ${fmt(dK,1)} mm du bord, encoche ${fmt(ncW)} × ${fmt(ncD)} mm. Modifiez la position d’une pince dans le tableau (mm), ou retirez-en avec le champ « Pinces à retirer ». <button onclick="ovK={};calc()" style="padding:4px 10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:6px;cursor:pointer">Rétablir les positions</button></p></div>`;
+  const s=Math.max(W,H)/50,mg=140,X=x=>mg+x,Y=y=>mg/2+H-y;let g="";
+  g+=`<rect x="${X(0)}" y="${Y(H)}" width="${W}" height="${H}" fill="none" stroke="var(--mut)" stroke-dasharray="14 8" vector-effect="non-scaling-stroke"/>`;
+  const R=(x,y,w,h,c,t)=>{parts.push({x,y,w,h,c});g+=`<rect class="${c}" x="${X(x)}" y="${Y(y+h)}" width="${w}" height="${h}"/><rect class="hl" x="${X(x)}" y="${Y(y+h)}" width="${w}" height="${h}"/><text class="tx" font-size="${s}" x="${X(x+w/2)}" y="${Y(y+h/2)}">${t}</text>`};
+  const Pq=a=>a.poly.map(q=>X(q[0])+","+Y(q[1])).join(" "),sg=Math.sign;
+  V.forEach(a=>{if(!a.poly){R(a.x,a.y,a.w,a.h,a.c,`${fmt(a.w)}×${fmt(a.h)}`);return}
+   parts.push({x:a.x,y:a.y,w:a.w,h:a.h,c:a.c});g+=`<polygon class="${a.c}" points="${Pq(a)}"/><polygon class="hl" points="${Pq(a)}"/><text class="tx" font-size="${s}" x="${X(a.x+a.w/2)}" y="${Y(a.y+a.h/2)}">${fmt(a.bw)}×${fmt(a.bh)}</text>`;
+   const e=a.e,L=Math.min(a.w,a.h)*.25,k=.13,mk=(x0,y0,dx,dy,val,tx,ty,an)=>{if(!val)return;const t=Math.abs(val)%1?fmt(Math.abs(val),1):fmt(Math.abs(val));g+=`<line class="ec" x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x0+dx)}" y2="${Y(y0+dy)}"/><text class="tx" font-size="${s*.7}" style="fill:var(--warn);text-anchor:${an}" x="${X(tx)}" y="${Y(ty)}">${t} mm</text>`};
+   mk(a.x+e.g,a.y+a.h,-sg(e.g)*L*k,-L,e.g,a.x+e.g+s*.8,a.y+a.h-L*.5,"start");
+   mk(a.x+a.w+e.d,a.y+a.h+e.h,-sg(e.d)*L*k,-L,e.d,a.x+a.w+e.d-s*.8,a.y+a.h+e.h-L*.5,"end");
+   mk(a.x,a.y,L,sg(e.b)*L*k,e.b,a.x+L*.5,a.y+s*1.2,"middle");
+   mk(a.x,a.y+a.h,L,sg(e.h)*L*k,e.h,a.x+L*.5,a.y+a.h-s*1.6,"middle")});
+  const hs=s*1.3,hl=Math.min(160,dw/5);
+  for(let i=0;i<nV;i++){const x0=xB+i*(dw+gPP),lf=i==0,hx=lf?x0:x0+dw,fx=lf?x0+dw:x0;
+   g+=`<path class="sw" d="M${X(hx)} ${Y(gPS)} L${X(fx)} ${Y(gPS+dh/2)} L${X(hx)} ${Y(hautP)}"/>`;
+   const px=lf?x0:x0+dw-164,pl=(x,y,w,h,c)=>{g+=`<rect class="${c}" x="${X(x)}" y="${Y(y+h)}" width="${w}" height="${h}"/>`;parts.push({x,y,w,h,c,z:-8,d:thick*2.5+16})};
+   pl(px,gPS,164,51,"a10");
+   if(k40||s40){if(!k40)pl(px,hautP-51,164,51,"a20");
+    const o=String(v.kgo),xe=lf?x0-54:x0+dw+54,y0=(k40&&o=="H")?hautP-51:hautP+gPI,
+    PT=o=="H"?[[0,0],[218,0],[218,51],[51,51],[51,106],[0,106]]:o=="V"?[[0,-167],[51,-167],[51,0],[106,0],[106,51],[0,51]]:[[0,-55],[51,-55],[51,0],[218,0],[218,51],[0,51]],
+    RT=o=="H"?[[0,218,0,51],[0,51,51,106]]:o=="V"?[[0,51,-167,51],[51,106,0,51]]:[[0,51,-55,51],[51,218,0,51]];
+    g+=`<polygon class="a30" points="${PT.map(q=>X(lf?xe+q[0]:xe-q[0])+","+Y(y0+q[1])).join(" ")}"/>`;
+    RT.forEach(([a,b,c2,d2])=>parts.push({x:lf?xe+a:xe-b,y:y0+c2,w:b-a,h:d2-c2,c:"a30",z:-8,d:thick*2.5+16}))}
+   else{pl(px,hautP-51,164,51,"a20");pl(px,hautP+gPI,164,51,"a30")}
+   const hx2=X(x0+(lf?dw-hd:hd));g+=`<line class="ah" x1="${hx2}" x2="${hx2}" y1="${Y(hh-E/2)}" y2="${Y(hh+E/2)}"/>`;const hxa=x0+(lf?dw-hd:hd),te=thick*2.5;[-70,te+40].forEach(z0=>{const zp=z0<0?-70:te;parts.push({x:hxa-15,y:hh-E/2,w:30,h:E,z:z0,d:30,c:"hd3"},{x:hxa-12,y:hh-E/2,w:24,h:24,z:zp,d:70,c:"hd3"},{x:hxa-12,y:hh+E/2-24,w:24,h:24,z:zp,d:70,c:"hd3"})})}
+  M.filter(m=>/[56]$/.test(m.lab)).forEach(m=>{const a=V.find(q=>q.k==m.k);parts.push({x:a.x+m.x-40,y:a.y+m.y-80,w:80,h:160,z:-25,d:thick*2.5+50,c:"al"});g+=`<circle class="${/5$/.test(m.lab)?"al":"al2"}" cx="${X(a.x+m.x)}" cy="${Y(a.y+m.y)}" r="${s*.45}"/>`});
+  M2.filter(m=>m.t=="k").forEach(m=>{const a=V.find(q=>q.k==m.k),px=X(a.x+m.x),py=Y(a.y+m.y),z=Math.max(70,s*.9);parts.push({x:a.x+m.x-30,y:a.y+m.y-30,w:60,h:60,z:-10,d:thick*2.5+20,c:"ak"});g+=`<rect class="ak" x="${px-z/2}" y="${py-z/2}" width="${z}" height="${z}"/><text class="tx" font-size="${s*.55}" x="${px}" y="${py-z*.7}">${m.lab}</text>`});
+  g+=`<line class="fl" x1="${X(-40)}" x2="${X(W+40)}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const dy=Y(0)+60,dx=X(W)+50;V.filter(a=>a.c=="gl"&&a.nom!="Imposte").forEach(a=>g+=dimH(X(a.x),X(a.x+a.w),dy,fmt(a.w),s));g+=dimH(X(xB),X(xB+zone),dy,fmt(zone),s);
+  g+=dimV(Y(hautP),Y(gPS),dx,fmt(dh),s);if(hasI)g+=dimV(Y(Ho-gM),Y(hautP+gPI),dx,fmt(hI),s);
+  g+=`<text class="tx" font-size="${s}" x="${X(W/2)}" y="${mg/2-s*.4}">${fmt(W)}</text><text class="tx" font-size="${s}" transform="translate(${mg/2},${Y(H/2)}) rotate(-90)">${fmt(H)}</text>`;
+  svg=`<svg viewBox="0 0 ${W+2*mg} ${H+mg*1.2}" role="img" aria-label="Plan à l’échelle">${DEFS}${g}</svg>`;
+ }else{
+  const{L,hg,span,gap,ep2}=v;thick=ep2;if(L<=0||span<=0){$("out").innerHTML="";return}
+  const n=Math.ceil((L+gap)/(span+gap)),w=(L-(n-1)*gap)/n;
+  rows.push({nom:"Panneau de verre",q:n,w,h:hg});
+  hw=[["Pieds (2 par panneau)",2*n,v.psp],["Main courante (ml)",L/1000,v.prail]];
+  if(w>1600)warn.push("Panneaux de plus de 1 600 mm : réduire la portée.");
+  if(hg<900)warn.push("Hauteur de verre faible : la hauteur finie du garde-corps est en général d’au moins 1 000 mm.");
+  const s=L/45,H=hg+120,mg=150;let g="";
+  for(let i=0;i<n;i++){const x=mg+i*(w+gap),u=i*(w+gap);parts.push({x:u,y:120,w,h:hg,c:"gl"},{x:u+w*.15,y:0,w:70,h:120,c:"hw",d:70},{x:u+w*.85-70,y:0,w:70,h:120,c:"hw",d:70});g+=`<rect class="gl" x="${x}" y="${mg/2+60}" width="${w}" height="${hg}"/><text class="tx" font-size="${s}" x="${x+w/2}" y="${mg/2+60+hg/2}">${fmt(w)}×${fmt(hg)}</text><rect class="hl" x="${x}" y="${mg/2+60}" width="${w}" height="${hg}"/><rect class="hw" x="${x+w*.15}" y="${mg/2+60+hg}" width="${s*.8}" height="${s*1.5}"/><rect class="hw" x="${x+w*.85-s*.8}" y="${mg/2+60+hg}" width="${s*.8}" height="${s*1.5}"/>`}
+  parts.push({x:0,y:120+hg,w:L,h:40,c:"hw",d:50});g+=`<rect class="hw" x="${mg}" y="${mg/2+30}" width="${L}" height="${s*.5}" rx="${s*.25}"/>`;
+  g+=`<line class="fl" x1="${mg-s}" x2="${mg+L+s}" y1="${mg/2+60+hg+s*1.5}" y2="${mg/2+60+hg+s*1.5}"/>`+dimH(mg,mg+L,mg/2+60+hg+s*3.2,fmt(L),s);
+  svg=`<svg viewBox="0 0 ${L+2*mg} ${H+mg+s*3.6}" role="img" aria-label="Élévation du garde-corps">${DEFS}${g}</svg>`;
+ }
+ const T=table(rows,thick);
+ const gp=T.A*(mode==1?v.pv:v.pv2);
+ const hrows=hw.map(([n,q,p])=>{hwTotal+=q*p;return `<tr><td>${n}</td><td>${fmt(q,q%1?1:0)}</td><td>${fmt(p)}</td><td>${fmt(q*p)}</td></tr>`}).join("");
+ const its=[["Verre",gp],...hw.map(([n,q,p])=>[n,q*p])].filter(i=>i[1]>0),tt=its.reduce((a,i)=>a+i[1],0)||1;
+ const bars=its.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="width:${c/tt*100}%"></i><b>${fmt(c/tt*100)} %</b></div>`).join("");
+ LP={parts,t:thick};$("out").innerHTML=`<div class="card"><h2>Élévation 2D</h2>${svg}${mode==1?LEG:""}</div>
+ <div class="card"><h2>Perspective 3D</h2><div id="p3">${persp(parts,thick)}</div><div class="f"><label for="rot">Rotation</label><input id="rot" type="range" min="-70" max="70" value="${ang}" style="width:60%" oninput="ang=+this.value;$('p3').innerHTML=persp(LP.parts,LP.t)"></div>${mode==1?LEG:""}<p class="note">Épaisseur du verre exagérée pour la lisibilité.</p></div>
+ <div class="card"><h2>Liste de coupe (${thick} mm)</h2>${T.html}${warn.map(w=>`<p class="warn">${w}</p>`).join("")}</div>
+ <div class="card"><h2>Quincaillerie</h2><div class="scroll"><table><tr><th>Article</th><th>Qté</th><th>Prix unit.</th><th>Total</th></tr>${hrows}</table></div></div>
+ ${extra}
+ <div class="card"><h2>Répartition du coût</h2>${bars}</div>
+ <div class="card tot"><div><b>${fmt(T.A,2)} m²</b><span>Surface de verre</span></div><div><b>${fmt(T.M)} kg</b><span>Poids total</span></div><div><b>${fmt(T.P,1)} m</b><span>Rives à polir</span></div><div><b>${fmt(gp+hwTotal)} ${cur}</b><span>Total estimé (verre ${fmt(gp)} + quincaillerie ${fmt(hwTotal)})</span></div></div>`;
+}
+$("t1").onclick=()=>{mode=1;$("t1").setAttribute("aria-pressed",true);$("t2").setAttribute("aria-pressed",false);build()};
+$("t2").onclick=()=>{mode=2;$("t2").setAttribute("aria-pressed",true);$("t1").setAttribute("aria-pressed",false);build()};
+build();
+</script>
+</body>
+</html>

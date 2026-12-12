@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calcul de vitrage – portes, cloisons, garde-corps</title>
+<meta name="claude:search" content="Calculateur de vitrage en français : dimensions des vitres, surfaces, poids, quincaillerie et prix pour portes en verre trempé avec fixes latéraux et imposte, et pour garde-corps en verre. Plan à l’échelle et liste de coupe. Proche d’un outil de métreur vitrier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f4;--pan:#fff;--ink:#16292e;--mut:#5d7479;--line:#cfdcde;--acc:#0b6e7f;--glass:#9fd3e0;--warn:#b4491f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--pan:#172629;--ink:#e3eef0;--mut:#8ea8ad;--line:#2a4045;--acc:#4cc3d6;--glass:#2f7d8e;--warn:#f0956b}}
+:root[data-theme="dark"]{--bg:#0f1b1e;--pan:#172629;--ink:#e3eef0;--mut:#8ea8ad;--line:#2a4045;--acc:#4cc3d6;--glass:#2f7d8e;--warn:#f0956b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.f select#mod{width:200px}
+.tabs button{padding:8px 16px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.f label{flex:1}.f input,.f select{width:110px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;text-align:right}
+.f input:focus,.f select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.u{color:var(--mut);width:34px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tot div{background:var(--bg);border-radius:6px;padding:8px 10px}.tot b{display:block;font-size:20px;color:var(--acc)}.tot span{color:var(--mut);font-size:12px}
+.warn{color:var(--warn);margin:6px 0 0;font-size:14px}
+svg{width:100%;height:auto;max-height:430px}
+.gl{fill:var(--glass);fill-opacity:.55;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.dr{fill:var(--glass);fill-opacity:.85;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.hw{fill:var(--ink)}.k4{fill:var(--warn);fill-opacity:.75;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}#cfg button,#prj button,#cht button,#cat button,.ub{padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer;font:inherit}
+.go{position:sticky;top:8px;z-index:2;display:block;width:100%;padding:12px;margin-bottom:12px;background:var(--acc);color:var(--bg);border:0;border-radius:8px;font:600 16px "Segoe UI",system-ui,sans-serif;cursor:pointer}.go:hover{filter:brightness(1.1)}
+.pv{fill:none;stroke:var(--ink);stroke-dasharray:6 4;stroke-width:1;vector-effect:non-scaling-stroke}.kt{fill:var(--acc);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}.tx{fill:var(--ink);text-anchor:middle;font-family:inherit}.fl{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.note{color:var(--mut);font-size:13px}
+.ph{display:none}.ci{width:58px;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;text-align:right}.ur{margin:-4px 0 10px}.rg4 input[type=checkbox]{width:auto;display:inline}summary{cursor:pointer;font-weight:600}.rp{border:1px solid var(--line);border-radius:6px;padding:8px;margin:8px 0}.rg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rg4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.rg label,.rg4 label{font-size:12px;color:var(--mut)}.rg input,.rg4 input,.rp .f input{padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;text-align:right}.rg input,.rg4 input{width:100%;display:block}#rel button{padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer;font:inherit}.tag{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 6px;font-size:12px}.lh{font:600 18px Georgia,serif;margin:14px 0 8px}#out button{padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer;font:inherit}
+@media print{html:root:root:root{--bg:#fff;--pan:#fff;--ink:#000;--mut:#444;--line:#bbb;--acc:#0b6e7f;--glass:#9fd3e0;--warn:#b4491f}body{background:#fff}main>h1,.sub,.tabs,.grid>div:first-child,.noprint{display:none!important}.grid{display:block}main{padding:0;max-width:none}.ph{display:block;font:600 17px Georgia,serif;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc)}.card{break-inside:avoid;box-shadow:none}svg{max-height:360px}}
+
+.bar{display:grid;grid-template-columns:minmax(100px,150px) 1fr 90px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:13px;background:var(--acc);border-radius:4px;min-width:2px}
+.bar b{text-align:right;font-size:12px}
+.p3d-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.p3d-controls input{flex:1;min-width:140px}
+@media print{.p3d-controls{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Calcul de vitrage</h1>
+<p class="sub">Dimensions de coupe, surfaces, poids, quincaillerie et prix. Toutes les cotes sont en millimètres.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid"><div><div id="cfg" class="card"></div><div id="prj" class="card"></div><div id="cht" class="card"></div><details class="card" id="catw"><summary>Catalogue de quincaillerie</summary><div id="cat"></div></details><div id="in"></div></div><div id="out"></div></div>
+<p class="note">Résultats indicatifs : le verre doit être trempé (sécurit) et dimensionné selon les normes locales et la fiche du fabricant de quincaillerie. Masse volumique du verre : 2,5 kg/m² par mm d’épaisseur.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const D={WL:900,Wd:2000,WR:900,H:2600,Hd:2100,n:2,ep:10,mur:5,joint:3,centre:3,sol:10,full:1,pv:45000,p1:25000,p2:25000,p3:60000,p4:40000,p5:30000,cur:"FCFA",
+ L:4800,hg:970,span:1600,gap:20,ep2:12,pv2:55000,psp:18000,prail:12000,calc:"A",mdw:1000,mdh:1990,mwl:0,mwr:0,mhf:2600,mhi:600,k:1,mod:1,tol:3,udd:10,rf:"A",un:"mm",rv:[{nom:"F1",q:1,bas:752,haut:743,gauche:3120,droite:3119,d1:3205,d2:3210,eb:3,eh:4,eg:9,ed:4},{nom:"I1",q:1,bas:1808,haut:1808,gauche:908,droite:901,d1:2020,d2:2023,eb:3,eh:7,eg:3,ed:3}],g10:12000,g20:12000,g30:12000,g40:22000,g502:15000,pk:8000,rs:"KG-3035",lock:"E",poi:"KPH-101B",charn:"G",nM:2,nT:2,nB:2,nJ:1,nF:2,eK:150,dK:12.5,sup:"A",kgo:"B",cH4:148,ch4:37,cz4:36,fx:34,hd:60,hh:1000,lh:1050,pc1:18000,pc2:15000,pc3:15000,pcl:12000,pcm:10000,pcs:12000,Ws:1800,Hs:2200,ns:2,rec:50,cad:40,epa:6,pa:9000,prr:15000,pro:20000,L3:4800,hg3:1000,sp3:1400,pd:50,ep3:12,pv3:55000,ppo:25000,ppi:8000,pr3:12000,Wc:1000,Hc:1200,qc:1,tr:2,en:2,epc:10,pvc:55000,ptr:3000,pen:5000};
+let mode=1,LAST={},LASTRES=null,LASTDET=null,CH={ouv:[]},HIST=[],HP=-1,REST=0,VW=[];
+const CAT0={"KG-3035":{p:60000,pmax:120,lmax:0},"KG-4045":{p:55000,pmax:90,lmax:900},"KG-7135":{p:50000,pmax:80,lmax:800},"KG-10":{p:12000,w:164,h:51},"KG-20":{p:12000,w:164,h:51},"KG-30":{p:12000,w:164,h:51},"KG-40":{p:22000,w:218,h:106},"KG-502":{p:15000,w:120,h:10},"KTC-10":{p:8000},"KPH-101A":{p:40000},"KPH-101B":{p:40000},"KPH-102":{p:40000},"KG-100K":{p:30000},"KG-100S":{p:30000}};
+function loadCat(){const c=JSON.parse(JSON.stringify(CAT0));try{Object.assign(c,JSON.parse(localStorage.getItem("vitrage-cat"))||{})}catch(e){}return c}
+let CAT=loadCat();const saveCat=()=>{try{localStorage.setItem("vitrage-cat",JSON.stringify(CAT))}catch(e){}},cp=r=>(CAT[r]&&CAT[r].p)||0;
+const FD=[
+["Modèle",[["mod","Configuration","sel:1=Double porte + fixes + imposte continue,2=Double porte + fixes + imposte sur la porte,3=Porte simple + fixes + imposte,4=Porte simple + imposte,5=Porte simple seule,6=Double porte seule,7=Cloison à 6 fixes + double porte"]]],
+["Dimensions",[["calc","Mode de calcul","sel:A=Automatique,M=Manuel"],["WL","Fixe gauche (0 = aucun)","mm"],["Wd","Largeur des vantaux (total)","mm"],["WR","Fixe droit (0 = aucun)","mm"],["H","Hauteur totale","mm"],["Hd","Hauteur du vantail (standard)","sel:2100,2200"],["k","Fixes par côté","sel:1,2,3,4"]]],
+["Dimensions manuelles (mode Manuel)",[["mdw","Largeur d’un vantail","mm"],["mwl","Largeur d’un fixe gauche","mm"],["mwr","Largeur d’un fixe droit","mm"],["mhf","Hauteur des fixes","mm"],["mhi","Hauteur de l’imposte","mm"]]],
+["Porte et accessoires",[["n","Vantaux","sel:1,2"],["ep","Épaisseur","sel:8,10,12,15,19"],["full","Imposte","sel:1=sur toute la largeur,0=au-dessus de la porte"],["charn","Charnières (1 vantail)","sel:G=à gauche,D=à droite"],["rs","Pivot de sol","sel:KG-3035,KG-4045,KG-7135"],["sup","Support de porte","sel:A=Auto (KG-40 si fixe + imposte),30=KG-30 / KG-502,40=KG-40 toujours"],["kgo","Orientation du KG-40","sel:B=Barre en haut (plan fournisseur),H=Barre en bas,V=Grand côté vertical"],["lock","Serrure","sel:E=KG-100K ensemble,P=KG-100S + KG-100K"],["poi","Poignée","sel:KPH-101A,KPH-101B,KPH-102"]]],
+["Jeux de pose",[["mur","Jeu au mur","mm"],["joint","Joint entre verres","mm"],["centre","Jeu entre vantaux","mm"],["sol","Jeu sous la porte","mm"]]],
+["Découpe KG-40",[["cH4","Trou depuis la jonction","mm"],["ch4","Profondeur du palier","mm"],["cz4","Hauteur du trou","mm"],["fx","Trous du fixe : bord","mm"]]],
+["Pinces KTC-10",[["nM","Côté mur (par fixe)",""],["nT","En haut (par fixe)",""],["nB","En bas (par fixe)",""],["nJ","Fixe / imposte (par jonction)",""],["nF","Entre deux fixes (par jonction)",""],["eK","Coin → 1re pince","mm"],["dK","Bord → axe du trou","mm"]]],
+["Positions",[["hd","Poignée : bord libre","mm"],["hh","Poignée : centre / sol","mm"],["lh","Serrure : centre / sol","mm"]]],
+["Prix (à adapter)",[["cur","Devise","txt"],["pv","Verre au m²",""]]]];
+const GD=[
+["Garde-corps",[["L","Longueur totale","mm"],["hg","Hauteur du verre","mm"],["span","Portée maximale","mm"],["gap","Joint entre verres","mm"],["ep2","Épaisseur","sel:10,12,15,17"]]],
+["Prix (à adapter)",[["cur","Devise","txt"],["pv2","Verre au m²",""],["psp","Pied (spigot)",""],["prail","Main courante au ml",""]]]];
+const CD=[["Garde-corps à poteaux",[["L3","Longueur totale","mm"],["hg3","Hauteur des poteaux","mm"],["sp3","Entre-axe libre max","mm"],["pd","Diamètre poteau","mm"],["ep3","Épaisseur","sel:10,12,15"]]],["Prix (à adapter)",[["cur","Devise","txt"],["pv3","Verre au m²",""],["ppo","Poteau",""],["ppi","Pince",""],["pr3","Main courante au ml",""]]]];
+const SD=[["Porte coulissante",[["Ws","Largeur de baie","mm"],["Hs","Hauteur","mm"],["ns","Vantaux","sel:2,3,4"],["rec","Recouvrement","mm"],["cad","Cadre par côté","mm"],["epa","Épaisseur","sel:6,8,10"]]],["Prix (à adapter)",[["cur","Devise","txt"],["pv","Verre au m²",""],["pa","Profilé alu au ml",""],["prr","Poignée",""],["pro","Roulettes + rail",""]]]];
+const MD=[["Vitre sur mesure",[["Wc","Largeur","mm"],["Hc","Hauteur","mm"],["qc","Quantité",""],["tr","Perçages par vitre",""],["en","Encoches par vitre",""],["epc","Épaisseur","sel:6,8,10,12,15"]]],["Prix (à adapter)",[["cur","Devise","txt"],["pvc","Verre au m²",""],["ptr","Perçage",""],["pen","Encoche",""]]]];
+const RD=[["Relevé",[["un","Unité de saisie","sel:mm,cm"],["ep","Épaisseur","sel:8,10,12,15,19"],["tol","Tolérance d’équerrage","mm"],["udd","Déduction profilé en U","mm"],["rf","Forme de coupe","sel:A=Automatique,R=Rectangle inscrit,Q=Quadrilatère (gabarit)"]]],["Prix (à adapter)",[["cur","Devise","txt"],["pv","Verre au m²",""]]],["Vitres",[["rv","","raw"]]]];
+const FS={1:FD,2:GD,3:CD,4:SD,5:MD,7:RD};
+const NM={1:"Porte vitrée + fixes",2:"Garde-corps à pieds",3:"Garde-corps à poteaux",4:"Porte coulissante",5:"Vitre sur mesure",6:"Bibliothèque",7:"Relevé (non rectangulaire)"};
+const P={1:{WL:900,Wd:2000,WR:900,H:2600,Hd:2100,n:2,k:1,full:1},2:{WL:900,Wd:2000,WR:900,H:2600,Hd:2100,n:2,k:1,full:0},3:{WL:900,Wd:1000,WR:900,H:2600,Hd:2100,n:1,k:1,full:1},4:{WL:0,Wd:900,WR:0,H:2600,Hd:2100,n:1,k:1,full:1},5:{WL:0,Wd:900,WR:0,H:2200,Hd:2100,n:1,k:1,full:1},6:{WL:0,Wd:1800,WR:0,H:2600,Hd:2100,n:2,k:1,full:1},7:{WL:1530,Wd:2000,WR:1530,H:3175,Hd:2200,n:2,k:2,full:0}};
+function onIn(e){if(e.target.id=="calc"&&e.target.value=="A"){Object.keys(D).forEach(k=>D[k]=val(k));D.calc="A";build();return}if(e.target.id=="calc"&&e.target.value=="M"){const r=x=>Math.max(0,Math.round(x*10)/10);$("calc").value="A";calc();Object.assign(D,{mdw:r(LAST.leafW),mdh:r(LAST.leafH),mwl:r(LAST.wl),mwr:r(LAST.wr),mhf:r(LAST.sh),mhi:r(LAST.ih),calc:"M"});build();return}if(e.target.id=="mod"){Object.assign(D,P[e.target.value],{mod:+e.target.value});build()}else{Object.keys(D).forEach(k=>D[k]=val(k));const g=$("go");if(g)g.textContent="Lancer le calcul (valeurs modifiées)"}}
+function tabs(){const tb=$("tabs");tb.innerHTML=Object.entries(NM).sort((a,b)=>(a[0]==6)-(b[0]==6)).map(([k,t])=>`<button data-m="${k}" aria-pressed="${k==mode}">${t}</button>`).join("");tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=+b.dataset.m;tabs();build()})}
+let MEM={};const SK="vitrage-configs",GAPS=["mur","joint","centre","sol","gap","rec","cad"],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function cget(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return MEM}}
+function cset(o){MEM=o;try{localStorage.setItem(SK,JSON.stringify(o));return true}catch(e){return false}}
+function cfgUI(msg){const all=cget(),ns=Object.keys(all).filter(n=>all[n].mode==mode);
+ $("cfg").innerHTML=`<h2>Configurations enregistrées</h2><div class="f"><input id="cn" placeholder="Nom de la configuration" style="width:100%;text-align:left"></div><div class="f"><button id="cs">Enregistrer</button><select id="cl" style="flex:1;width:auto;text-align:left">${ns.map(n=>`<option>${esc(n)}</option>`).join("")||'<option value="">(aucune)</option>'}</select></div><div class="f"><button id="cL">Tout charger</button><button id="cg">Jeux seulement</button><button id="cd">Supprimer</button></div><p class="note">${msg||"Mémorisées dans ce navigateur : espacements, modes de calcul et cotes."}</p>`;
+ const pick=()=>cget()[$("cl").value];
+ $("cs").onclick=()=>{const n=$("cn").value.trim();if(!n)return cfgUI("Saisissez un nom.");Object.keys(D).forEach(k=>D[k]=val(k));const d={};FS[mode].forEach(g=>g[1].forEach(f=>d[f[0]]=D[f[0]]));const a=cget();a[n]={mode,data:d};cfgUI(cset(a)?`« ${esc(n)} » enregistrée.`:"Stockage indisponible : conservée jusqu’à la fermeture de la page.")};
+ $("cL").onclick=()=>{const c=pick();if(!c)return;Object.assign(D,c.data);build();cfgUI("Configuration chargée.")};
+ $("cg").onclick=()=>{const c=pick();if(!c)return;GAPS.forEach(k=>{if(k in c.data)D[k]=c.data[k]});build();cfgUI("Jeux chargés.")};
+ $("cd").onclick=()=>arm($("cd"),()=>{const a=cget();delete a[$("cl").value];cset(a);cfgUI("Supprimée.")})}
+let MEM2={};const PK="vitrage-projets";
+function pget(){try{return JSON.parse(localStorage.getItem(PK))||{}}catch(e){return MEM2}}
+function pset(o){MEM2=o;try{const old=localStorage.getItem(PK);if(old)localStorage.setItem(PK+"-bak",old);localStorage.setItem(PK,JSON.stringify(o));localStorage.setItem(PK+"-mods",String((+localStorage.getItem(PK+"-mods")||0)+1));return true}catch(e){return false}}
+function bm(){try{return{m:+localStorage.getItem(PK+"-mods")||0,d:localStorage.getItem(PK+"-exp")||""}}catch(e){return{m:0,d:""}}}
+function projUI(msg){const all=pget(),ns=Object.keys(all);
+ $("prj").innerHTML=`<h2>Projets traités</h2><div class="f"><input id="pn" placeholder="Nom du projet ou du client" style="width:100%;text-align:left"></div><div class="f"><input id="ptg" placeholder="Étiquettes (séparées par des virgules)" style="width:100%;text-align:left"></div><div class="f"><input id="pnt" placeholder="Note" style="width:100%;text-align:left"></div><div class="f"><button id="ps">Enregistrer le projet</button></div><div class="f"><select id="pl" style="flex:1;width:auto;text-align:left">${ns.map(n=>{const a=all[n],r=a.res;return `<option value="${esc(n)}">${esc(n)} (${esc(NM[a.mode]||"")}${r?", "+fmt(r.A,2)+" m², "+fmt(r.tot)+" "+esc(r.cur):""})</option>`}).join("")||'<option value="">(aucun)</option>'}</select></div><div class="f"><button id="po">Rouvrir</button><button id="pc">Réutiliser (copie)</button><button id="pdl">Supprimer</button></div><details><summary>Exporter / importer</summary><textarea id="px" rows="4" style="width:100%;margin:6px 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:12px monospace"></textarea><div class="f"><button id="pe">Exporter</button><button id="pi">Importer</button></div></details><div class="f"><button id="pr">Restaurer l’état précédent</button></div><p class="note">Dernier export : ${bm().d||"jamais"}${bm().m?` (${bm().m} modification(s) depuis)`:""}</p><p class="note">${msg||"Enregistre les cotes, les jeux, les ouvrages et le résultat calculé pour les rouvrir ou les réutiliser."}</p>`;
+ const sel=()=>pget()[$("pl").value];
+ $("ps").onclick=()=>{if(!FS[mode])return projUI("Ouvrez un onglet de calcul pour enregistrer un projet.");const n=$("pn").value.trim();if(!n)return projUI("Saisissez un nom de projet.");calc();const d={};FS[mode].forEach(g=>g[1].forEach(f=>d[f[0]]=D[f[0]]));const a=pget();a[n]={mode,data:d,res:chRes(),ouv:JSON.parse(JSON.stringify(CH.ouv)),date:new Date().toLocaleDateString("fr-FR"),tags:$("ptg").value.trim(),note:$("pnt").value.trim(),ts:Date.now()};projUI(pset(a)?`Projet « ${esc(n)} » enregistré.`:"Stockage indisponible : conservé jusqu’à la fermeture de la page.")};
+ const open=(copy)=>{const q=sel();if(!q)return;const nom=$("pl").value;mode=q.mode;tabs();Object.assign(D,q.data);CH.ouv=JSON.parse(JSON.stringify(q.ouv||[]));build();projUI(copy?"Cotes et jeux repris : modifiez-les puis enregistrez sous un nouveau nom.":`Projet « ${esc(nom)} » rouvert.`);if(!copy){$("pn").value=nom;$("ptg").value=q.tags||"";$("pnt").value=q.note||""}};
+ $("po").onclick=()=>open(false);$("pc").onclick=()=>open(true);
+ $("pdl").onclick=()=>arm($("pdl"),()=>{const a=pget();delete a[$("pl").value];pset(a);projUI("Projet supprimé.")});
+ $("pe").onclick=()=>{$("px").value=JSON.stringify({projets:pget(),configs:cget(),catalogue:CAT});try{localStorage.setItem(PK+"-exp",new Date().toLocaleString("fr-FR"));localStorage.setItem(PK+"-mods","0")}catch(e){}};
+ $("pr").onclick=()=>{try{const b=localStorage.getItem(PK+"-bak");if(!b)return projUI("Aucune sauvegarde précédente.");const c=localStorage.getItem(PK);localStorage.setItem(PK,b);if(c)localStorage.setItem(PK+"-bak",c);projUI("État précédent restauré (un second clic annule).")}catch(e){projUI("Stockage indisponible.")}};
+ $("pi").onclick=()=>{try{const o=JSON.parse($("px").value);if(!o||typeof o!="object")throw 0;pset({...pget(),...(o.projets||{})});cset({...cget(),...(o.configs||{})});if(o.catalogue){Object.assign(CAT,o.catalogue);saveCat();catUI()}cfgUI();projUI("Import terminé.")}catch(e){projUI("Texte d’import invalide.")}}}
+let LQ="",LT="0";
+const STARTERS=[
+{t:"Double porte + fixes + imposte continue",d:"Vitrine type boutique, 3 800 × 2 600 mm",m:1,p:1},
+{t:"Double porte + fixes + imposte sur la porte",d:"Fixes sur toute la hauteur",m:1,p:2},
+{t:"Porte simple + fixes + imposte",d:"Porte de 1 000 mm entre deux fixes",m:1,p:3},
+{t:"Porte simple + imposte",d:"Porte seule avec imposte, sans fixe",m:1,p:4},
+{t:"Porte simple seule",d:"Porte vitrée sans fixe ni imposte",m:1,p:5},
+{t:"Double porte seule",d:"Deux vantaux sans fixe",m:1,p:6},
+{t:"Cloison à 6 fixes + double porte",d:"Grande baie avec 2 fixes de chaque côté",m:1,p:7},
+{t:"Garde-corps à pieds",d:"Verre sur pieds (spigots) et main courante",m:2},
+{t:"Garde-corps à poteaux",d:"Poteaux inox, pinces et main courante",m:3},
+{t:"Porte coulissante",d:"Vantaux aluminium sur rail",m:4},
+{t:"Vitre sur mesure",d:"Verre avec perçages et encoches",m:5},
+{t:"Relevé de vitres non rectangulaires",d:"Fixes et imposte relevés sur chantier, écarts par arête",m:7}];
+function libCtl(){$("in").innerHTML=`<div class="card"><h2>Rechercher</h2><div class="f"><input id="lq" placeholder="Nom, étiquette ou note" style="width:100%;text-align:left" value="${esc(LQ)}"></div><div class="f"><label for="lt">Type</label><select id="lt" style="width:170px"><option value="0">Tous</option>${Object.entries(NM).filter(([k])=>k!=6).map(([k,t])=>`<option value="${k}"${k==LT?" selected":""}>${t}</option>`).join("")}</select></div></div>`;
+ $("lq").oninput=e=>{LQ=e.target.value;libUI()};$("lt").onchange=e=>{LT=e.target.value;libUI()}}
+function libUI(){const all=pget(),q=LQ.toLowerCase(),
+ ns=Object.keys(all).filter(n=>(LT=="0"||all[n].mode==LT)&&(n+" "+(all[n].tags||"")+" "+(all[n].note||"")).toLowerCase().includes(q)).sort((a,b)=>(all[b].ts||0)-(all[a].ts||0)),
+ st=STARTERS.filter(x=>LT=="0"||x.m==LT);
+ const card=(h,b,btn)=>`<div class="card"><h2>${h}</h2>${b}<div class="f">${btn}</div></div>`;
+ $("out").innerHTML=`<h2 class="lh">Mes projets (${ns.length})</h2>`+(ns.map((n,i)=>{const a=all[n],r=a.res;return card(esc(n),`<p class="note">${esc(NM[a.mode]||"")}${a.date?" · "+esc(a.date):""}${a.tags?" · "+a.tags.split(",").filter(t=>t.trim()).map(t=>`<span class="tag">${esc(t.trim())}</span>`).join(" "):""}</p>${r?`<p>${fmt(r.A,2)} m², ${fmt(r.M)} kg, ${fmt(r.tot)} ${esc(r.cur)}${a.ouv&&a.ouv.length?" · "+a.ouv.length+" ouvrage(s)":""}</p>`:""}${a.note?`<p class="note">${esc(a.note)}</p>`:""}`,`<button data-a="o" data-i="${i}">Rouvrir</button><button data-a="c" data-i="${i}">Réutiliser</button><button data-a="d" data-i="${i}">Supprimer</button><button data-a="x" data-i="${i}">Exporter</button>`)}).join("")||'<p class="note">Aucun projet enregistré. Enregistrez un projet depuis un onglet de calcul.</p>')+`<h2 class="lh">Modèles types</h2>`+st.map(x=>card(esc(x.t),`<p class="note">${esc(x.d)}</p>`,`<button data-a="s" data-i="${STARTERS.indexOf(x)}">Utiliser ce modèle</button>`)).join("");
+ $("out").onclick=e=>{const b=e.target.closest&&e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+  if(a=="s"){const x=STARTERS[i];mode=x.m;tabs();if(x.p)Object.assign(D,P[x.p],{mod:x.p});build();return}
+  const n=ns[i],q=all[n];if(!q)return;
+  if(a=="d"){arm(b,()=>{const z=pget();delete z[n];pset(z);libUI();projUI()});return}
+  if(a=="x"){$("px").value=JSON.stringify({projets:{[n]:q}});const dt=$("px").closest&&$("px").closest("details");if(dt)dt.open=true;if($("px").select)$("px").select();return}
+  mode=q.mode;tabs();Object.assign(D,q.data);CH.ouv=JSON.parse(JSON.stringify(q.ouv||[]));build();projUI(a=="c"?"Cotes et jeux repris : modifiez-les puis enregistrez sous un nouveau nom.":`Projet « ${esc(n)} » rouvert.`);if(a=="o"){$("pn").value=n;$("ptg").value=q.tags||"";$("pnt").value=q.note||""}}}
+function chRes(){if(!CH.ouv.length)return LASTRES;const t={A:0,M:0,tot:0,cur:CH.ouv[0].cur};CH.ouv.forEach(o=>{t.A+=o.A;t.M+=o.M;t.tot+=o.tot});return t}
+function chUI(msg){const el=$("cht");if(!el)return;
+ el.innerHTML=`<h2>Ouvrages du projet (${CH.ouv.length})</h2><div class="f"><input id="onm" placeholder="Repère de l’ouvrage (ex. Vitrine 1)" style="width:100%;text-align:left"></div><div class="f"><button id="oa">Ajouter cet ouvrage</button><button id="orc">Récapitulatif</button></div>${CH.ouv.map((o,i)=>`<div class="f"><span style="flex:1">${i+1}. ${esc(o.nom)} <span class="u" style="width:auto">(${esc(NM[o.mode]||"")}, ${fmt(o.A,2)} m²)</span></span><button data-o="o${i}">Rouvrir</button><button data-o="s${i}">Retirer</button></div>`).join("")}<p class="note">${msg||"Ajoutez chaque vitrine calculée pour obtenir une liste de coupe et une quincaillerie regroupées."}</p>`;
+ $("oa").onclick=()=>{if(!FS[mode])return chUI("Ouvrez un onglet de calcul.");calc();if(!LASTDET)return;const nm=$("onm").value.trim()||"Ouvrage "+(CH.ouv.length+1),d={};FS[mode].forEach(g=>g[1].forEach(f=>d[f[0]]=D[f[0]]));CH.ouv.push({nom:nm,data:JSON.parse(JSON.stringify(d)),...LASTDET});chUI(`« ${esc(nm)} » ajouté.`)};
+ $("orc").onclick=chRecap;
+ el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o.slice(1);if(b.dataset.o[0]=="s"){arm(b,()=>{CH.ouv.splice(i,1);chUI("Ouvrage retiré.")});return}const o=CH.ouv[i];mode=o.mode;tabs();Object.assign(D,o.data);build()})}
+function chRecap(){const O=CH.ouv;if(!O.length){$("out").innerHTML='<div class="card warn">Aucun ouvrage ajouté.</div>';return}
+ let A=0,M=0,G=0,N=0;const lines=[],hwm={},cur=O[0].cur;
+ O.forEach((o,i)=>{o.lines.forEach(l=>{lines.push([`O${i+1}-${esc(l[0])}`,esc(o.nom),l[1],esc(l[2]),fmt(l[3],2),fmt(l[4])]);N+=l[1]});A+=o.A;M+=o.M;G+=o.tot;(o.hw||[]).forEach(h=>{const k=h[0]+"|"+h[2];hwm[k]=hwm[k]||[h[0],0,h[2]];hwm[k][1]+=h[1]})});
+ const T=(h,rs)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rs.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ const hr=Object.values(hwm).map(h=>[esc(h[0]),fmt(h[1],h[1]%1?1:0),fmt(h[2]),fmt(h[1]*h[2])]);LASTRES={A,M,tot:G,cur};
+ $("out").innerHTML=`<div class="ph">Récapitulatif du projet – ${O.length} ouvrage(s) – ${($("pn")&&$("pn").value)?esc($("pn").value)+" – ":""}${new Date().toLocaleDateString("fr-FR")}</div><div class="card"><h2>Liste de coupe regroupée</h2>${T(["Repère","Ouvrage","Qté","Dimensions","m²","kg"],lines)}</div><div class="card"><h2>Pinces et quincaillerie regroupées</h2>${hr.length?T(["Article","Qté","Prix unit.","Total"],hr):'<p class="note">Aucune quincaillerie dans ces ouvrages.</p>'}</div><div class="card tot"><div><b>${fmt(A,2)} m²</b><span>Surface de verre</span></div><div><b>${fmt(M)} kg</b><span>Poids total</span></div><div><b>${N}</b><span>Pièces de verre</span></div><div><b>${fmt(G)} ${esc(cur)}</b><span>Total estimé</span></div></div><p class="note noprint">PDF : menu Export → PDF de cette page.</p>`}
+function catUI(){const el=$("cat");if(!el)return;const rs=Object.keys(CAT);
+ el.innerHTML=`<div class="scroll"><table><tr><th>Réf.</th><th>Prix</th><th>L mm</th><th>H mm</th><th>kg max</th><th>L max</th></tr>${rs.map(r=>`<tr><td>${esc(r)}</td>${["p","w","h","pmax","lmax"].map(f=>`<td><input class="ci" data-c="${esc(r)}" data-g="${f}" type="number" value="${CAT[r][f]===undefined?"":CAT[r][f]}"></td>`).join("")}</tr>`).join("")}</table></div><div class="f"><button id="cr">Réinitialiser le catalogue</button></div><p class="note">Utilisé par la porte vitrée : prix, taille des platines (KG-10, KG-20, KG-40), limites de poids et de largeur des pivots.</p>`;
+ el.querySelectorAll(".ci").forEach(i=>i.addEventListener("input",ev=>{const t=ev.target;CAT[t.dataset.c][t.dataset.g]=t.value===""?undefined:+t.value;saveCat();const g=$("go");if(g)g.textContent="Lancer le calcul (valeurs modifiées)"}));
+ $("cr").onclick=()=>arm($("cr"),()=>{CAT=JSON.parse(JSON.stringify(CAT0));saveCat();catUI()})}
+function build(){if(mode==6){$("cfg").innerHTML="";projUI();chUI();libCtl();libUI();return}cfgUI();projUI();chUI();catUI();
+ $("in").innerHTML='<button id="go" class="go">Lancer le calcul</button><div class="f ur"><button id="un" class="ub">Annuler</button><button id="re" class="ub">Rétablir</button></div>'+FS[mode].filter(g=>(D.calc=="M"||!g[0].startsWith("Dimensions manuelles"))&&!g[1].some(f=>f[2]=="raw")).map(([t,fs])=>`<div class="card"><h2>${t}</h2>`+fs.map(([k,l,u])=>{
+  let c;
+  if(u.startsWith("sel:")){c=`<select id="${k}">`+u.slice(4).split(",").map(o=>{let[v,tx]=o.split("=");return `<option value="${v}"${v==D[k]?" selected":""}>${tx||v+(k.startsWith("ep")?" mm":"")}</option>`}).join("")+`</select>`;u=""}
+  else if(u=="txt")c=`<input id="${k}" value="${D[k]}">`;
+  else c=`<input id="${k}" type="number" min="0" step="1" value="${D[k]}">`;
+  return `<div class="f"><label for="${k}">${l}</label>${c}<span class="u">${u}</span></div>`}).join("")+`</div>`).join("");
+ if(mode==7){$("in").innerHTML+='<div id="rel"></div>';relEd()}
+ $("in").querySelectorAll("input,select").forEach(e=>e.addEventListener("input",onIn));
+ $("go").onclick=calc;$("un").onclick=undo;$("re").onclick=redo;
+ calc();
+}
+function val(k){const e=$(k);if(!e||typeof D[k]=="object")return D[k];return typeof D[k]=="string"?e.value:+e.value||0}
+const kg=(w,h,e)=>w*h/1e6*e*2.5;
+function table(rows,thick){
+ let A=0,P=0,M=0;
+ const body=rows.map(r=>{const a=r.w*r.h/1e6*r.q,m=kg(r.w,r.h,thick)*r.q;A+=a;M+=m;P+=2*(r.w+r.h)*r.q/1000;
+  return `<tr><td>${r.nom}</td><td>${r.q}</td><td>${fmt(r.w)}</td><td>${fmt(r.h)}</td><td>${fmt(r.w*r.h/1e6,2)}</td><td>${fmt(kg(r.w,r.h,thick))}</td></tr>`}).join("");
+ return{A,P,M,html:`<div class="scroll"><table><tr><th>Pièce</th><th>Qté</th><th>Larg.</th><th>Haut.</th><th>m²</th><th>kg / pièce</th></tr>${body}</table></div>`};
+}
+function relEd(){const R=D.rv||(D.rv=[]);
+ const fl=[["bas","Bas"],["haut","Haut"],["gauche","Gauche"],["droite","Droite"],["d1","Diag. bas-g → haut-d"],["d2","Diag. bas-d → haut-g"]],ec=[["eb","Bas"],["eh","Haut"],["eg","Gauche"],["ed","Droite"]];
+ $("rel").innerHTML=`<div class="card"><h2>Vitres relevées (${R.length})</h2><p class="note">Mesures du vide : quatre côtés et deux diagonales, puis l’écart (jeu en mm) à retirer sur chaque arête.</p>`+R.map((p,i)=>`<div class="rp"><div class="f"><input data-r="${i}" data-f="nom" value="${esc(p.nom)}" style="width:100%;text-align:left" placeholder="Repère"><input data-r="${i}" data-f="q" type="number" min="1" value="${p.q}" style="width:60px" title="Quantité"></div><div class="rg">${fl.map(([k,l])=>`<label>${l}<input data-r="${i}" data-f="${k}" type="number" step="0.1" value="${p[k]}"></label>`).join("")}</div><div class="rg4">${ec.map(([k,l])=>`<label>Écart ${l}<input data-r="${i}" data-f="${k}" type="number" step="1" value="${p[k]}"></label>`).join("")}</div><div class="rg4">${[["ub","U bas"],["uh","U haut"],["ug","U gauche"],["ud","U droite"]].map(([k,l])=>`<label><input data-r="${i}" data-f="${k}" type="checkbox"${p[k]?" checked":""}> ${l}</label>`).join("")}</div><div class="f"><button data-x="d${i}">Dupliquer</button><button data-x="s${i}">Supprimer</button></div></div>`).join("")+`<div class="f"><button data-x="a">Ajouter une vitre</button></div></div>`;
+ $("rel").querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",ev=>{const t=ev.target,p=R[+t.dataset.r];if(!p)return;p[t.dataset.f]=t.type=="checkbox"?(t.checked?1:0):t.dataset.f=="nom"?t.value:(+t.value||0);const g=$("go");if(g)g.textContent="Lancer le calcul (valeurs modifiées)"}));
+ $("rel").querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{const x=el.dataset.x;if(x=="a")R.push({nom:"V"+(R.length+1),q:1,bas:0,haut:0,gauche:0,droite:0,d1:0,d2:0,eb:3,eh:3,eg:3,ed:3});else{const i=+x.slice(1);if(x[0]=="s"){arm(el,()=>{R.splice(i,1);relEd()});return}else R.splice(i+1,0,{...R[i],nom:R[i].nom+"b"})}relEd()})}
+function qInter(P,Q,r1,r2,sg){const dx=Q[0]-P[0],dy=Q[1]-P[1],d=Math.hypot(dx,dy);if(!d||d>r1+r2+1e-9||d<Math.abs(r1-r2))return null;const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),mx=P[0]+a*dx/d,my=P[1]+a*dy/d;return[mx-sg*h*dy/d,my+sg*h*dx/d]}
+function quad(B,G,H,Dr,d1,d2){const A=[0,0],Bv=[B,0];let C,Dv,note="";
+ if(d1>0){C=qInter(A,Bv,d1,Dr,1);Dv=C&&qInter(A,C,G,H,1)}
+ else if(d2>0){Dv=qInter(A,Bv,G,d2,1);C=Dv&&qInter(Bv,Dv,Dr,H,-1)}
+ else{C=[B,Dr];Dv=[0,G];note="angles droits supposés"}
+ return C&&Dv?{P:[A,Bv,C,Dv],note}:null}
+function offs(P,e){const L=P.map((p,i)=>{const q=P[(i+1)%4],dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);return{p:[p[0]-dy/d*e[i],p[1]+dx/d*e[i]],d:[dx/d,dy/d]}});
+ return P.map((_,i)=>{const a=L[(i+3)%4],b=L[i],den=a.d[0]*b.d[1]-a.d[1]*b.d[0];if(Math.abs(den)<1e-9)return b.p;const t=((b.p[0]-a.p[0])*b.d[1]-(b.p[1]-a.p[1])*b.d[0])/den;return[a.p[0]+a.d[0]*t,a.p[1]+a.d[1]*t]})}
+function calcRel(v){
+ const f=v.un=="cm"?10:1,tol=v.tol,th=v.ep,ctl=[],cut=[],dr=[],dls=[],warn=[];let A=0,M=0,N=0;
+ const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ (D.rv||[]).forEach(p=>{
+  const B=p.bas*f,H=p.haut*f,G=p.gauche*f,Dr=p.droite*f,d1=p.d1*f,d2=p.d2*f,q=Math.max(1,Math.round(+p.q||1)),u=v.udd,e=[(+p.eb||0)+(p.ub?u:0),(+p.ed||0)+(p.ud?u:0),(+p.eh||0)+(p.uh?u:0),(+p.eg||0)+(p.ug?u:0)];
+  if(!(B>0&&H>0&&G>0&&Dr>0))return;
+  const dl=Math.abs(B-H),dh=Math.abs(G-Dr),dd=d1>0&&d2>0?Math.abs(d1-d2):null,ok=dl<=tol&&dh<=tol&&(dd===null||dd<=tol),Q=quad(B,G,H,Dr,d1,d2);
+  let clos=null;if(Q&&d1>0&&d2>0)clos=Math.abs(dist(Q.P[1],Q.P[3])-d2);
+  const form=v.rf=="R"?"R":v.rf=="Q"?"Q":(ok?"R":"Q"),mp=Q?Q.P:[[0,0],[B,0],[B,G],[0,G]];
+  ctl.push([esc(p.nom),fmt(dl,1),fmt(dh,1),dd===null?"—":fmt(dd,1),ok?"Rectangle":"Hors équerre",!Q?"incohérent":clos===null?(Q.note||"—"):fmt(clos,1)]);
+  if(!Q)warn.push(`« ${esc(p.nom)} » : mesures incohérentes (diagonale ou côtés impossibles), rectangle utilisé.`);
+  if(v.rf=="R"&&!ok)warn.push(`« ${esc(p.nom)} » : rectangle forcé alors que la vitre est hors équerre (${fmt(Math.max(dl,dh,dd||0),1)} mm).`);
+  let sd,dg,ar,poly;
+  if(form=="R"||!Q){const w=Math.min(B,H)-e[3]-e[1],h=Math.min(G,Dr)-e[0]-e[2];sd=[w,h,w,h];dg=[Math.hypot(w,h),Math.hypot(w,h)];ar=w*h;poly=[[e[3],e[0]],[e[3]+w,e[0]],[e[3]+w,e[0]+h],[e[3],e[0]+h]]}
+  else{poly=offs(mp,e);sd=[dist(poly[0],poly[1]),dist(poly[1],poly[2]),dist(poly[2],poly[3]),dist(poly[3],poly[0])];dg=[dist(poly[0],poly[2]),dist(poly[1],poly[3])];ar=Math.abs(poly.reduce((s,pt,i)=>{const n=poly[(i+1)%4];return s+pt[0]*n[1]-n[0]*pt[1]},0))/2}
+  const kg1=ar/1e6*th*2.5;A+=ar/1e6*q;M+=kg1*q;N+=q;
+  cut.push([esc(p.nom),q,form=="R"?"Rectangle":"Quadrilatère",fmt(sd[0],1),fmt(sd[2],1),fmt(sd[3],1),fmt(sd[1],1),fmt(dg[0],1),fmt(dg[1],1),fmt(ar/1e6,3),fmt(kg1,1)]);
+  dr.push({nom:p.nom,mp,poly,sd,form,e});dls.push([p.nom,q,(form=="R"?"Rect. ":"Quadr. ")+fmt(sd[0])+"/"+fmt(sd[2])+" × "+fmt(sd[3])+"/"+fmt(sd[1])+" mm, "+th+" mm",ar/1e6*q,kg1*q]);
+ });
+ if(!cut.length){$("out").innerHTML='<div class="card warn">Saisissez au moins une vitre avec ses quatre côtés.</div>';return}
+ let ox=0,mh=0;const s=0;dr.forEach(d=>{d.ox=ox;ox+=Math.max(...d.mp.map(x=>x[0]))+250;mh=Math.max(mh,Math.max(...d.mp.map(x=>x[1])))});
+ const W=ox-250,fs=Math.max(W,mh)/40,mg=110;let g="";
+ const pl=(P,c,d)=>g+=`<polygon class="${c}" points="${P.map(x=>(mg+d.ox+x[0])+","+(mg/2+mh-x[1])).join(" ")}"/>`;
+ dr.forEach(d=>{pl(d.mp,"pv",d);pl(d.poly,"gl",d);d.poly.forEach((a,i)=>{const b=d.poly[(i+1)%4];g+=`<text class="tx" font-size="${fs*.6}" x="${mg+d.ox+(a[0]+b[0])/2}" y="${mg/2+mh-(a[1]+b[1])/2}">${fmt(d.sd[i])}</text>`});d.mp.forEach((a,i)=>{const b=d.mp[(i+1)%4],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;if(d.e[i]>0)g+=`<text class="tx" font-size="${fs*.55}" x="${mg+d.ox+(a[0]+b[0])/2+dy/L*fs*1.1}" y="${mg/2+mh-(a[1]+b[1])/2-dx/L*fs*1.1}">−${fmt(d.e[i])}</text>`});const cx=d.ox+Math.max(...d.mp.map(x=>x[0]))/2;
+  g+=`<text class="tx" font-size="${fs}" x="${mg+cx}" y="${mg/2-fs*.3}">${esc(d.nom)}</text><text class="tx" font-size="${fs*.8}" x="${mg+cx}" y="${mg/2+mh/2}">${d.form=="R"?fmt(d.sd[0])+"×"+fmt(d.sd[1]):fmt(d.sd[0])+"/"+fmt(d.sd[2])+" × "+fmt(d.sd[3])+"/"+fmt(d.sd[1])}</text>`});
+ const svg=`<svg viewBox="0 0 ${W+2*mg} ${mh+mg*1.2}" role="img" aria-label="Vitres relevées">${g}</svg>`;
+ const T=(h,rs)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rs.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ const tot=A*v.pv;LASTRES={A,M,tot,cur:v.cur};LASTDET={mode,A,M,tot,cur:v.cur,lines:dls,hw:[]};
+ $("out").innerHTML=`<div class="ph">Calcul de vitrage – ${NM[mode]}${($("pn")&&$("pn").value)?" – "+esc($("pn").value):""} – ${new Date().toLocaleDateString("fr-FR")}</div><div class="card">${svg}<p class="note">Pointillés : vide relevé. Surface pleine : vitre à couper, écarts retirés sur chaque arête.</p></div>
+ <div class="card"><h2>Contrôle du relevé (tolérance ${fmt(tol,1)} mm)</h2>${T(["Repère","Δ bas/haut","Δ gauche/droite","Δ diagonales","État","Fermeture"],ctl)}${warn.map(w=>`<p class="warn">${w}</p>`).join("")}</div>
+ <div class="card"><h2>Liste de coupe (${th} mm)</h2>${T(["Repère","Qté","Forme","Bas","Haut","Gauche","Droite","Diag. ↗","Diag. ↖","m²","kg"],cut)}<p class="note">Cotes en mm. Quadrilatère : prévoir un gabarit quand l’écart dépasse la tolérance.</p></div>
+ <div class="card tot"><div><b>${fmt(A,2)} m²</b><span>Surface de verre</span></div><div><b>${fmt(M)} kg</b><span>Poids total</span></div><div><b>${N}</b><span>Pièces</span></div><div><b>${fmt(tot)} ${esc(v.cur)}</b><span>Verre estimé</span></div></div>
+ <p class="note noprint">PDF : ouvrez le menu Export → PDF de cette page.</p>`}
+function calc(){const gb=$("go");if(gb)gb.textContent="Lancer le calcul";calc0();snap();vwShow()}
+function snap(){if(REST)return;const j=JSON.stringify(D);if(HIST[HP]===j)return;HIST=HIST.slice(0,HP+1);HIST.push(j);HP=HIST.length-1;if(HIST.length>50){HIST.shift();HP--}}
+function undo(){if(HP>0){HP--;REST=1;Object.assign(D,JSON.parse(HIST[HP]));build();REST=0}}
+function redo(){if(HP<HIST.length-1){HP++;REST=1;Object.assign(D,JSON.parse(HIST[HP]));build();REST=0}}
+function arm(b,fn){if(b.dataset.armed){fn();return}b.dataset.armed="1";b.dataset.t=b.dataset.t||b.textContent;b.textContent="Confirmer ?";setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.t}},4000)}
+function vcheck(){const w=[],g=k=>+D[k]||0;if(!FS[mode])return w;
+ FS[mode].forEach(grp=>grp[1].forEach(([k,l,u])=>{if(u=="mm"&&typeof D[k]=="number"){if(D[k]<0)w.push(l+" : valeur négative.");else if(D[k]>20000)w.push(l+" : valeur très élevée ("+fmt(D[k])+" mm).")}}));
+ if(mode==1){if(g("Hd")+g("sol")>g("H"))w.push("La porte (hauteur + jeu sous la porte) dépasse la hauteur totale.");if(g("joint")>15)w.push("Joint entre verres inhabituel (plus de 15 mm).");if(g("mur")>30)w.push("Jeu au mur inhabituel (plus de 30 mm).");if(g("sol")>25)w.push("Jeu sous la porte inhabituel (plus de 25 mm).");
+  if(g("WL")>0&&g("WL")<=g("mur")+g("joint"))w.push("Fixe gauche trop étroit pour les jeux saisis.");if(g("WR")>0&&g("WR")<=g("mur")+g("joint"))w.push("Fixe droit trop étroit pour les jeux saisis.");if(g("Wd")/(g("n")||1)>1300)w.push("Vantail de plus de 1 300 mm de large.")}
+ if(mode==2&&g("hg")<800)w.push("Hauteur de verre inférieure à 800 mm.");
+ if(mode==7){if(g("tol")<0)w.push("Tolérance négative.");(D.rv||[]).forEach(p=>{["eb","eh","eg","ed"].forEach(k=>{if(+p[k]>30)w.push("« "+p.nom+" » : écart de plus de 30 mm ("+k+").")});if(!(+p.d1>0)&&!(+p.d2>0))w.push("« "+p.nom+" » : aucune diagonale, angles droits supposés.")})}
+ return w}
+function vwShow(){const w=vcheck();if(!w.length)return;const o=$("out");o.innerHTML='<div class="card warn"><b>Contrôles de saisie</b><br>'+w.map(esc).join("<br>")+'</div>'+o.innerHTML}
+
+let P3D_ANGLE=28;
+function perspectiveRows(rows,thick,angle=P3D_ANGLE){
+ const parts=[];let x=0,maxH=0;
+ rows.forEach((r,ri)=>{
+  const w=Math.max(1,+r.w||500),h=Math.max(1,+r.h||500),q=Math.max(1,Math.min(30,Math.round(+r.q||1)));
+  for(let j=0;j<q;j++){parts.push({x:x,y:0,w:w,h:h,d:Math.max(8,(+thick||10)*2.5),c:ri%2?'dr':'gl'});x+=w+Math.max(30,w*.025);maxH=Math.max(maxH,h)}
+ });
+ if(!parts.length)return '<p class="note">Perspective indisponible pour ces données.</p>';
+ const W=x,H=maxH,a=angle*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(.28),st=Math.sin(.28),D=Math.max(W,H)*2.8,cx=W/2,cy=H/2;
+ const P=(xx,yy,z)=>{xx-=cx;yy-=cy;const X=xx*ca+z*sa,Z=-xx*sa+z*ca,Y=yy*ct+Z*st,Z2=-yy*st+Z*ct,k=D/(D+Z2);return [X*k,-Y*k,Z2]};
+ const faces=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]],polys=[];
+ parts.forEach(b=>{const v=Array.from({length:8},(_,i)=>P(b.x+(i&1)*b.w,b.y+(i>>1&1)*b.h,(i>>2&1)*b.d));faces.forEach((f,fi)=>polys.push({z:f.reduce((s,i)=>s+v[i][2],0)/4,cls:b.c,pts:f.map(i=>v[i])}))});
+ polys.sort((u,v)=>v.z-u.z);
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;polys.forEach(p=>p.pts.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}));
+ const pad=Math.max(x1-x0,y1-y0)*.06;
+ return `<svg viewBox="${x0-pad} ${y0-pad} ${x1-x0+2*pad} ${y1-y0+2*pad}" role="img" aria-label="Perspective 3D du vitrage">${polys.map(p=>`<polygon class="${p.cls}" points="${p.pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}"/>`).join("")}</svg>`;
+}
+function refresh3D(rows,thick){
+ const target=$("perspective3d");if(target)target.innerHTML=perspectiveRows(rows,thick,P3D_ANGLE);
+ const slider=$("p3dAngle");if(slider)slider.oninput=()=>{P3D_ANGLE=+slider.value;const t=$("perspective3d");if(t)t.innerHTML=perspectiveRows(rows,thick,P3D_ANGLE)};
+}
+
+function calc0(){
+ const v={};Object.keys(D).forEach(k=>v[k]=val(k));Object.assign(D,v);const cur=v.cur;if(mode==7)return calcRel(v);
+ let extra="",rows=[],warn=[],hw=[],svg="",glassPrice,hwTotal=0,thick;
+ if(mode==1){
+  const{WL,Wd,WR,H,Hd,n,mur,joint,centre,sol,full,nM,nT,nB,nJ,nF,eK,hd,hh,lh}=v,k=Math.max(1,v.k);thick=v.ep;const W=WL+Wd+WR;
+  let leafW=Wd/n;const leafH=Hd,hi=H-Hd-sol,sd=(WL>0?1:0)+(WR>0?1:0),Man=v.calc=="M";
+  if(leafW<=0||leafH<=0){$("out").innerHTML='<div class="card warn">Les dimensions de la porte sont incohérentes.</div>';return}
+  let sh=(hi>0&&full)?sol+Hd-joint-mur:H-2*mur,wl=(WL-mur-k*joint)/k,dz=Wd+(n-1)*centre,xr=WL+dz+joint,wr=(W-mur-xr-(k-1)*joint)/k;let xd=WL,ih=hi-mur;
+  if(!Man)LAST={leafW,leafH,wl,wr,sh,ih};
+  else{leafW=v.mdw;wl=v.mwl;wr=v.mwr;sh=v.mhf;ih=v.mhi;xd=WL>0?mur+k*wl+k*joint:mur;xr=W-mur-k*wr-(k-1)*joint;dz=n*leafW+(n-1)*centre;
+   const ec=(WR>0?xr-joint:W-mur)-(xd+dz);if(Math.abs(ec)>.5)warn.push(`Écart de ${fmt(ec,1)} mm entre les vitres saisies et l’ouverture.`)}
+  const PF=[];
+  for(let i=0;i<k&&WL>0;i++)PF.push({v:k>1?"A"+(i+1):"A",x:mur+i*(wl+joint),w:wl,s:"G",f:i==0,l:i==k-1});
+  for(let i=0;i<k&&WR>0;i++)PF.push({v:k>1?"D"+(i+1):"D",x:xr+i*(wr+joint),w:wr,s:"D",f:i==0,l:i==k-1});
+  PF.forEach(f=>{f.y=mur;f.h=sh});
+  const imp=hi>0?{v:"I",x:full?mur:xd,y:sol+leafH,w:full?W-2*mur:dz,h:ih}:null;
+  const LV=[];for(let i=0;i<n;i++)LV.push({v:i?"C":"B",x:xd+i*(leafW+centre),y:sol,w:leafW,h:leafH});
+  rows.push({nom:"Vantail de porte",q:n,w:leafW,h:leafH});
+  if(WL>0)rows.push({nom:"Fixe gauche",q:k,w:wl,h:sh});
+  if(WR>0)rows.push({nom:"Fixe droit",q:k,w:wr,h:sh});
+  if(imp)rows.push({nom:"Imposte",q:1,w:imp.w,h:imp.h});
+  const rep=(len,q)=>q<1?[]:q==1?[len/2]:Array.from({length:q},(_,i)=>{const e=Math.min(eK,len/2);return e+i*(len-2*e)/(q-1)});
+  const C=[];
+  PF.forEach(f=>{let i=0;const ad=(c,x,y)=>C.push({v:f.v,code:f.v+"K"+(++i),c,x,y,ax:f.x+x,ay:f.y+y});
+   if(f.s=="G"&&f.f)rep(f.h,nM).forEach(y=>ad("côté mur",0,y));
+   if(f.s=="D"&&f.l)rep(f.h,nM).forEach(y=>ad("côté mur",f.w,y));
+   const door=(f.s=="G"&&f.l)||(f.s=="D"&&f.f);
+   rep(f.w,nT).forEach((x,j,a)=>{const dr=f.s=="G"?j==a.length-1:j==0;if(dr&&door&&imp&&!full)ad("haut (angle)",f.s=="G"?f.w:0,f.h);else ad("haut",x,f.h)});
+   rep(f.w,nB).forEach(x=>ad("bas",x,0));
+   if(!f.l)(nF==1?[f.h]:nF>1?Array.from({length:nF},(_,q)=>q*f.h/(nF-1)):[]).forEach(y=>ad("jonction fixes",f.w,y));
+  });
+  if(imp&&!full){let i=0;[[WL>0,0],[WR>0,imp.w]].forEach(([on,x])=>{if(on)rep(imp.h,nJ).forEach(y=>C.push({v:"I",code:"IK"+(++i),c:"jonction fixe",x,y,ax:imp.x+x,ay:imp.y+y}))})}
+  const k1=CAT["KG-10"]||{},k2=CAT["KG-20"]||{},k4=CAT["KG-40"]||{},kw=k1.w||164,kh=k1.h||51,k2w=k2.w||164,k2h=k2.h||51,k4w=k4.w||218,sx=k4w/218,sy=(k4.h||106)/106;
+  const pr=r=>thick>12?r.replace("KG-","KGH-"):r,sup40=v.sup=="40"||(v.sup=="A"&&sd>0&&hi>0),k30=hi>0&&!sup40,k502=hi<=0&&!sup40,A=v.lock=="E";
+  hw=[[v.rs+" pivot de sol",n,cp(v.rs)],[pr("KG-10")+" platine basse",n,cp("KG-10")],[pr("KG-20")+" platine haute",n,cp("KG-20")]];
+  if(k30)hw.push(["KG-30 support sur imposte",n,cp("KG-30")]);
+  if(k502)hw.push(["KG-502 pivot haut au mur",n,cp("KG-502")]);
+  if(sup40)hw.push([pr("KG-40")+" platine d’angle en L",n,cp("KG-40")]);
+  hw.push(["KTC-10 pince verre/mur",C.length,cp("KTC-10")],[v.poi+" poignée",n,cp(v.poi)]);
+  if(A)hw.push(["KG-100K serrure (ensemble)",1,cp("KG-100K")]);else hw.push(["KG-100S serrure mâle",1,cp("KG-100S")],["KG-100K serrure femelle",1,cp("KG-100K")]);
+  const cs=[(CAT[v.rs]||{}).pmax||999,(CAT[v.rs]||{}).lmax||0],lm=kg(leafW,leafH,thick);
+  if(lm>cs[0])warn.push(`Vantail de ${fmt(lm)} kg : trop lourd pour le ${v.rs} (${cs[0]} kg max).`);
+  if(cs[1]&&leafW>cs[1])warn.push(`Vantail plus large que le maximum du ${v.rs} (${cs[1]} mm).`);
+  if(thick>12)warn.push("Verre de 15 à 19 mm : platines KGH ; les serrures KG-100 sont prévues pour 10–12 mm.");
+  if(hi<=0)warn.push("Pas d’imposte : la hauteur de la porte égale la hauteur totale.");
+  const KP={B:[[0,-55],[51,-55],[51,0],[218,0],[218,51],[0,51]],H:[[0,0],[218,0],[218,51],[51,51],[51,106],[0,106]],V:[[0,-167],[51,-167],[51,0],[106,0],[106,51],[0,51]]}[v.kgo]||[];const hx=i=>n==2?(i==0?LV[0].x:LV[1].x+leafW):(v.charn=="D"?LV[0].x+leafW:LV[0].x);
+  const hlen=({"KPH-101A":600,"KPH-101B":900,"KPH-102":800})[v.poi]||900;
+  const pa=[];
+  LV.forEach((l,i)=>{const hl=hx(i)-l.x,fl=leafW-hl,hxp=fl==0?hd:leafW-hd;l.hl=hl;l.fl=fl;l.hxp=hxp;
+   const x0=hl==0?0:leafW-kw;pa.push([pr("KG-10")+" (coin bas-gauche)",l.v,x0,0],[pr("KG-20")+" (coin bas-gauche)",l.v,x0,leafH-k2h],["Poignée "+v.poi+" (axe)",l.v,hxp,hh-sol]);
+   if(i==0)pa.push([A?"KG-100K":"KG-100S",l.v,fl,lh-sol]);else if(!A)pa.push(["KG-100K",l.v,fl,lh-sol]);if(sup40)pa.push([pr("KG-40")+" ancrage du coin",l.v,hl==0?x0-(k4w-kw):x0+k4w,leafH],[pr("KG-40")+" trou du vantail",l.v,hl==0?v.cH4:leafW-v.cH4,leafH-v.cz4])});
+  const s=Math.max(W,H)/50,mg=140,X=x=>mg+x,Y=y=>mg/2+H-y;let g="";
+  const B=(x,y,w,h,c)=>g+=`<rect class="${c}" x="${X(x)}" y="${Y(y+h)}" width="${w}" height="${h}"/>`;
+  const R=(o,c)=>{B(o.x,o.y,o.w,o.h,c);g+=`<text class="tx" font-size="${s*.8}" x="${X(o.x+o.w/2)}" y="${Y(o.y+o.h/2)}">${fmt(o.w)}×${fmt(o.h)}</text>`};
+  if(imp)R(imp,"gl");PF.forEach(f=>R(f,"gl"));LV.forEach(l=>R(l,"dr"));
+  LV.forEach((l,i)=>{const d=hx(i)==l.x?1:-1,x0=d>0?l.x:l.x+l.w-kw,top=l.y+l.h,ks=W/58;
+   B(x0,l.y,kw,kh,"hw");B(x0,top-k2h,k2w,k2h,"hw");B(x0,-90,kw,60,"pv");
+   if(sup40){const xe=d>0?x0-(k4w-kw):x0+k4w;g+=`<polygon class="k4" points="${KP.map(q=>(X(xe)+d*q[0]*sx)+","+(Y(top)-q[1]*sy)).join(" ")}"/>`;if(v.kgo=="B")B(xe+d*109*sx-6,top-30,12,30,"hw")}
+   else if(k30)B(x0,top,kw,kh,"k4");else if(k502)B(x0,top,120,10,"k4");
+   B(l.x+l.hxp-16,l.y+(hh-sol)-hlen/2,32,hlen,"hw");
+   if(i==0||n==2)B(l.x+l.fl-ks/2,l.y+(lh-sol)-ks/2,ks,ks,i==0?"k4":"gl")});
+  const kz=W/68;C.forEach(c=>B(c.ax-kz/2,c.ay-kz/2,kz,kz,"kt"));
+  PF.concat(LV).forEach(o=>{g+=`<text class="tx" font-size="${s*.75}" x="${X(o.x+o.w/2)}" y="${Y(0)+s*1.9}">${fmt(o.w)}</text>`});
+  g+=`<text class="tx" font-size="${s*.8}" transform="translate(${X(W)+s*1.2},${Y(sol+leafH/2)}) rotate(-90)">${fmt(leafH)}</text>`;if(imp)g+=`<text class="tx" font-size="${s*.8}" transform="translate(${X(W)+s*1.2},${Y(imp.y+imp.h/2)}) rotate(-90)">${fmt(imp.h)}</text>`;
+  g+=`<line class="fl" x1="${X(-40)}" x2="${X(W+40)}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  g+=`<text class="tx" font-size="${s}" x="${X(W/2)}" y="${mg/2-s*.4}">${fmt(W)}</text><text class="tx" font-size="${s}" transform="translate(${mg/2},${Y(H/2)}) rotate(-90)">${fmt(H)}</text>`;
+  svg=`<svg viewBox="0 0 ${W+2*mg} ${H+mg*2.4}" role="img" aria-label="Plan à l’échelle avec pinces et accessoires">${g}</svg>`;
+  const tr=a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`;
+  extra=`<div class="card"><h2>Positions des pinces KTC-10 (${C.length})</h2><div class="scroll"><table><tr><th>Repère</th><th>Vitre</th><th>Côté</th><th>X mm</th><th>Y mm</th></tr>${C.map(c=>tr([c.code,c.v,c.c,fmt(c.x),fmt(c.y)])).join("")}</table></div><p class="note">X depuis le bord gauche de la vitre, Y depuis son bord bas. Axe du trou fraisé à ${fmt(v.dK,1)} mm du bord. Plan : carrés turquoise = pinces KTC-10, noir = platines, poignées et serrures.</p></div><div class="card"><h2>Positions des accessoires sur les vantaux</h2><div class="scroll"><table><tr><th>Référence</th><th>Vantail</th><th>X mm</th><th>Y mm</th></tr>${pa.map(a=>tr([a[0],a[1],fmt(a[2]),fmt(a[3])])).join("")}</table></div>${sup40?`<p class="note">${pr("KG-40")} : platine d’angle en L, 218 × 51 × 31 mm, hauteur 106 mm. Fixe percé de 2 trous Ø20 à ${fmt(v.fx)} mm du bord, entraxe 73 mm. Découpe du vantail : palier de ${fmt(v.ch4)} mm de profondeur. Plan : le KG-40 est en orange, avec la barre au-dessus de la jonction vantail/imposte pour l’orientation « barre en haut ».</p>`:""}</div>`;
+ }else if(mode==2){
+  const{L,hg,span,gap,ep2}=v;thick=ep2;if(L<=0||span<=0){$("out").innerHTML="";return}
+  const n=Math.ceil((L+gap)/(span+gap)),w=(L-(n-1)*gap)/n;
+  rows.push({nom:"Panneau de verre",q:n,w,h:hg});
+  hw=[["Pieds (2 par panneau)",2*n,v.psp],["Main courante (ml)",L/1000,v.prail]];
+  if(w>1600)warn.push("Panneaux de plus de 1 600 mm : réduire la portée.");
+  if(hg<900)warn.push("Hauteur de verre faible : la hauteur finie du garde-corps est en général d’au moins 1 000 mm.");
+  const s=L/45,H=hg+120,mg=150;let g="";
+  for(let i=0;i<n;i++){const x=mg+i*(w+gap);g+=`<rect class="gl" x="${x}" y="${mg/2+60}" width="${w}" height="${hg}"/><text class="tx" font-size="${s}" x="${x+w/2}" y="${mg/2+60+hg/2}">${fmt(w)}×${fmt(hg)}</text><rect class="hw" x="${x+w*.15}" y="${mg/2+60+hg}" width="${s*.8}" height="${s*1.5}"/><rect class="hw" x="${x+w*.85-s*.8}" y="${mg/2+60+hg}" width="${s*.8}" height="${s*1.5}"/>`}
+  g+=`<rect class="hw" x="${mg}" y="${mg/2+30}" width="${L}" height="${s*.5}" rx="${s*.25}"/>`;
+  svg=`<svg viewBox="0 0 ${L+2*mg} ${H+mg}" role="img" aria-label="Élévation du garde-corps">${g}</svg>`;
+ }
+ else if(mode==3){const{L3:L,hg3:hg,sp3:sp,pd}=v;thick=v.ep3;if(L<=0||sp<=0){$("out").innerHTML="";return}
+  const n=Math.max(1,Math.ceil((L-pd)/(sp+pd))),w=(L-(n+1)*pd)/n-10,gh=hg-200,st=w+10+pd,s=L/45,mg=150;
+  rows.push({nom:"Panneau de verre",q:n,w,h:gh});
+  hw=[["Poteaux Ø"+pd,n+1,v.ppo],["Pinces de fixation (4 par panneau)",4*n,v.ppi],["Main courante (ml)",L/1000,v.pr3]];
+  if(w>1600)warn.push("Panneaux de plus de 1 600 mm : réduire l’entre-axe.");
+  let g="";for(let i=0;i<=n;i++)g+=`<rect class="hw" x="${mg+i*st}" y="${mg/2}" width="${pd*1.5}" height="${hg}"/>`;
+  for(let i=0;i<n;i++)g+=`<rect class="gl" x="${mg+pd+5+i*st}" y="${mg/2+100}" width="${w}" height="${gh}"/><text class="tx" font-size="${s}" x="${mg+pd+5+i*st+w/2}" y="${mg/2+100+gh/2}">${fmt(w)}×${fmt(gh)}</text>`;
+  g+=`<rect class="hw" x="${mg}" y="${mg/2-s*.4}" width="${L}" height="${s*.5}" rx="${s*.25}"/>`;
+  svg=`<svg viewBox="0 0 ${L+2*mg} ${hg+mg}" role="img" aria-label="Garde-corps à poteaux">${g}</svg>`;
+ }else if(mode==4){const{Ws:W,Hs:H,ns:n,rec,cad}=v;thick=v.epa;
+  const lw=(W+(n-1)*rec)/n,gw=lw-2*cad,gh=H-2*cad,s=W/45,mg=140;
+  if(gw<=0||gh<=0){$("out").innerHTML='<div class="card warn">Dimensions incohérentes.</div>';return}
+  rows.push({nom:"Vitrage de vantail",q:n,w:gw,h:gh});
+  hw=[["Profilé aluminium (ml)",n*2*(lw+H)/1000,v.pa],["Poignées",n,v.prr],["Roulettes + rail",n,v.pro]];
+  let g=`<rect class="gl" x="${mg}" y="${mg/2}" width="${W}" height="${H}"/>`;
+  for(let i=0;i<n;i++){const x=mg+i*(W-lw)/(n-1);g+=`<rect class="dr" x="${x}" y="${mg/2}" width="${lw}" height="${H}"/><text class="tx" font-size="${s}" x="${x+lw/2}" y="${mg/2+H/2+i*s*1.4}">${fmt(gw)}×${fmt(gh)}</text>`}
+  svg=`<svg viewBox="0 0 ${W+2*mg} ${H+mg}" role="img" aria-label="Porte coulissante">${g}</svg>`;
+ }else{const{Wc,Hc,qc,tr,en}=v;thick=v.epc;if(Wc<=0||Hc<=0){$("out").innerHTML="";return}
+  rows.push({nom:"Vitre sur mesure",q:qc,w:Wc,h:Hc});
+  hw=[["Perçages",tr*qc,v.ptr],["Encoches / découpes",en*qc,v.pen]];
+  const s=Math.max(Wc,Hc)/30,mg=120;
+  svg=`<svg viewBox="0 0 ${Wc+2*mg} ${Hc+mg}" role="img" aria-label="Vitre"><rect class="gl" x="${mg}" y="${mg/2}" width="${Wc}" height="${Hc}"/><text class="tx" font-size="${s}" x="${mg+Wc/2}" y="${mg/2+Hc/2}">${fmt(Wc)}×${fmt(Hc)}, ${tr} perçage(s), ${en} encoche(s)</text></svg>`;
+ }
+ const T=table(rows,thick);
+ const gp=T.A*({1:v.pv,2:v.pv2,3:v.pv3,4:v.pv,5:v.pvc}[mode]);
+ const hrows=hw.map(([n,q,p])=>{hwTotal+=q*p;return `<tr><td>${n}</td><td>${fmt(q,q%1?1:0)}</td><td>${fmt(p)}</td><td>${fmt(q*p)}</td></tr>`}).join("");
+ LASTRES={A:T.A,M:T.M,tot:gp+hwTotal,cur};LASTDET={mode,A:T.A,M:T.M,tot:gp+hwTotal,cur,lines:rows.map(r=>[r.nom,r.q,fmt(r.w)+" × "+fmt(r.h)+" mm, "+thick+" mm",r.w*r.h/1e6*r.q,kg(r.w,r.h,thick)*r.q]),hw:hw.map(x=>x.slice())};$("out").innerHTML=`<div class="ph">Calcul de vitrage – ${NM[mode]}${($("pn")&&$("pn").value)?" – "+esc($("pn").value):""} – ${new Date().toLocaleDateString("fr-FR")}</div><div class="card">${svg}</div>
+ <div class="card"><h2>Vue 3D en perspective</h2><div class="p3d-controls"><label for="p3dAngle">Rotation</label><input id="p3dAngle" type="range" min="-75" max="75" value="${P3D_ANGLE}"><span class="note">Faites glisser pour tourner le modèle</span></div><div id="perspective3d">${perspectiveRows(rows,thick)}</div><p class="note">Vue indicative de volume, à utiliser comme aide visuelle ; les cotes de fabrication restent celles de la liste de coupe.</p></div>
+ <div class="card"><h2>Liste de coupe (${thick} mm)</h2>${T.html}${warn.map(w=>`<p class="warn">${w}</p>`).join("")}</div>
+ <div class="card"><h2>Pinces et quincaillerie</h2><div class="scroll"><table><tr><th>Article</th><th>Qté</th><th>Prix unit.</th><th>Total</th></tr>${hrows}</table></div></div>
+ ${extra}<div class="card tot"><div><b>${fmt(T.A,2)} m²</b><span>Surface de verre</span></div><div><b>${fmt(T.M)} kg</b><span>Poids total</span></div><div><b>${fmt(T.P,1)} m</b><span>Rives à polir</span></div><div><b>${fmt(gp+hwTotal)} ${cur}</b><span>Total estimé (verre ${fmt(gp)} + quincaillerie ${fmt(hwTotal)})</span></div></div>
+ <div class="card"><h2>Répartition estimative des coûts</h2><div class="bar"><span>Verre</span><div><i style="width:${gp+hwTotal?100*gp/(gp+hwTotal):0}%"></i></div><b>${fmt(gp)} ${cur}</b></div><div class="bar"><span>Quincaillerie</span><div><i style="width:${gp+hwTotal?100*hwTotal/(gp+hwTotal):0}%"></i></div><b>${fmt(hwTotal)} ${cur}</b></div></div>
+ <p class="note noprint">PDF : ouvrez le menu Export → PDF de cette page. Seul le résultat est imprimé (plan, listes, positions, totaux).</p>`;
+ refresh3D(rows,thick);
+}
+tabs();
+
+build();
+</script>
+</body>
+</html>
