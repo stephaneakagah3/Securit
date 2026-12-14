@@ -137,6 +137,7 @@ body.kg40 .k40{display:block}
 body.m2 #kgo,body.m2 [for=kgo]{display:none}
 </style>
 <script src="responsive.js"></script>
+<script src="securit-shared.js"></script>
 </head>
 <body data-vue="vitrage">
 <header>
@@ -1077,6 +1078,43 @@ $('modele').addEventListener('change', () => { $('msgSave').textContent = ''; ap
 let m0 = '1';
 try { m0 = localStorage.getItem('shopfront-modele-actif') || '1'; } catch (e) {}
 appliquer(m0);
+window.SecuritData?.registerAdapter(() => {
+  const result = calcul();
+  const glazing = result.vitres.map(glass => ({
+    mark: glass.v,
+    width: Math.round(glass.w),
+    height: Math.round(glass.h),
+    thicknessMm: Number($('ep').value),
+    quantity: 1,
+    areaM2: Math.max(0, glass.w) * Math.max(0, glass.h) / 1e6
+  }));
+  const hardware = [...$('accCorps').rows].map(row => ({
+    designation: row.cells[1].textContent.trim(),
+    reference: row.cells[0].textContent.trim(),
+    quantity: Number(row.cells[2].querySelector('input')?.value) || 0
+  })).filter(item => item.quantity > 0);
+  const cutouts = [...$('percCorps').rows].map(row => {
+    const [panel, mark, detail, diameter, x, y] = [...row.cells].map(cell => cell.textContent.trim());
+    return {
+      description:`${panel} · ${mark} · ${detail}${diameter && diameter !== '–' ? ` · Ø${diameter} mm` : ''}`,
+      status:`Position X ${x} mm, Y ${y} mm — à valider sur plan`
+    };
+  });
+  return {
+    id: `shopfront-${$('modele').value}-${$('proj').value.trim() || 'projet'}-${result.L}-${result.H}`,
+    project: $('proj').value.trim() || `Shopfront · modèle ${$('modele').value}`,
+    client:$('proj').value.trim(),
+    repere:`Modèle ${$('modele').value}`,
+    application: 'Vitrine / shopfront',
+    dimensions: {widthMm:result.L,heightMm:result.H},
+    glazing,
+    finish:$('fin')?.value || '',
+    hardware,
+    cutouts,
+    surfaceM2:glazing.reduce((sum, glass) => sum + glass.areaM2, 0),
+    status:'Relevé préparatoire — à valider sur plan de fabrication'
+  };
+});
 </script>
 </body>
 </html>

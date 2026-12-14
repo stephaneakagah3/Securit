@@ -27,7 +27,7 @@ svg text{fill:var(--tx);font-size:11px}
 button{font:inherit;padding:8px 12px;border:1px solid var(--ac);border-radius:6px;background:var(--ac);color:#fff;margin-top:8px}
 .ct{display:grid;grid-template-columns:100px 1fr 1fr;border:1.5px solid var(--tx);margin:10px 0}.ct>div{padding:5px 8px;border:1px solid var(--bd);font-size:13px}.ct small{display:block;color:var(--mu);font-size:10px}#lg{max-width:90px;max-height:56px}
 @media print{@page{size:A4 portrait;margin:8mm}:root{padding:0}body{padding:0;font-size:11px;background:#fff}.np{display:none!important}.card{margin:5px 0;padding:6px;break-inside:avoid}h1{font-size:15px}table{min-width:0}th,td{padding:3px 6px}.pc{flex-wrap:nowrap;gap:6px}.pc figure{max-width:none;flex:1 1 0;min-width:0}#vw svg{max-height:76mm}#pl svg{max-height:82mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style><script src="responsive.js"></script></head><body>
+</style><script src="responsive.js"></script><script src="securit-shared.js"></script></head><body>
 <h1>Paroi de douche 90° – 2 fixes + 2 coulissants</h1>
 <div class="mu">Verre 8 mm · porte et fixe rectangulaires · cotes en cm</div>
 <div id="rec" class="mu"></div>
@@ -208,4 +208,27 @@ try{['cl','lo','vt','dt'].forEach(k=>{const x=localStorage.getItem('p90_'+k);if(
 if(!$('dt').value){const t=new Date(),p=n=>String(n).padStart(2,'0');$('dt').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())}
 $('lf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{setLogo(R.result);try{localStorage.setItem('p90_logo',R.result)}catch(x){}};R.readAsDataURL(f)});
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{calc();ct()}));calc();ct();
+window.SecuritData?.registerAdapter(()=>{
+ const openings=geoT(),glazing=[];
+ openings.forEach((opening,index)=>{
+  const widthFixed=Math.max(0,(+$('L'+(index+1)).value||0)-v('d90f')-opening.wb);
+  const fixedHeight=Math.max(0,(opening.F.hw+opening.F.hf)/2);
+  glazing.push({mark:`F${index+1}`,width:Math.round(widthFixed*10),height:Math.round(fixedHeight*10),thicknessMm:8,quantity:1,areaM2:widthFixed*fixedHeight/10000});
+  glazing.push({mark:`P${index+1}`,width:Math.round(opening.pw*10),height:Math.round((opening.Pd.hc+opening.Pd.hfar)/2*10),thicknessMm:8,quantity:1,areaM2:opening.pw*(opening.Pd.hc+opening.Pd.hfar)/20000});
+ });
+ return {
+  id:`paroi90-${$('cl').value.trim()||'projet'}-${$('dt').value}-${$('L1').value}-${$('L2').value}-${$('H').value}`,
+  project:$('cl').value.trim()||'Paroi 90°',
+  client:$('cl').value.trim(),
+  repere:'P1–P4',
+  reference:$('lo').value.trim(),
+  application:'Paroi de douche 90°',
+  dimensions:{opening1Mm:(+$('L1').value||0)*10,opening2Mm:(+$('L2').value||0)*10,heightMm:(+$('H').value||0)*10},
+  glazing,
+  hardware:[{designation:'Quincaillerie et perçages',specification:'Détails et positions à confirmer sur le plan de fabrication',quantity:1}],
+  cutouts:[{description:'Perçages pour bouton et galets',status:'À confirmer sur plan'}],
+  surfaceM2:glazing.reduce((sum,glass)=>sum+glass.areaM2,0),
+  status:'Relevé préparatoire — à valider sur plan de fabrication'
+ };
+});
 </script></body></html>
