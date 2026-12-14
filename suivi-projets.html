@@ -264,7 +264,12 @@
       $('delete-project').addEventListener('click', () => {
         if (!activeId) { resetForm(); return; }
         if (!confirm('Supprimer ce projet de cet appareil ?')) return;
-        projects = projects.filter(p => p.id !== activeId); persist(); resetForm();
+        const deletedId = activeId;
+        try { window.SecuritSync?.deleteProjectLocal(deletedId); }
+        catch (error) { $('save-status').textContent = `Suppression cloud non mise en file : ${error.message}`; return; }
+        projects = projects.filter(p => p.id !== deletedId);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        resetForm();
       });
       $('print-project').addEventListener('click', () => { if (!activeId && !$('name').value.trim()) { $('name').focus(); return; } renderClientSheet(readForm()); window.print(); });
       $('export-data').addEventListener('click', () => {

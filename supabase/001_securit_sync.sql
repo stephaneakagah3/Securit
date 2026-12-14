@@ -85,9 +85,9 @@ alter table public.dossier_quotes enable row level security;
 
 revoke all on public.profiles, public.dossiers, public.dossier_quotes from anon;
 grant select on public.profiles to authenticated;
-grant select, insert on public.dossiers to authenticated;
+grant select, insert, delete on public.dossiers to authenticated;
 grant update (payload_json, status) on public.dossiers to authenticated;
-grant select, insert on public.dossier_quotes to authenticated;
+grant select, insert, delete on public.dossier_quotes to authenticated;
 grant update (payload_json) on public.dossier_quotes to authenticated;
 grant execute on function public.securit_my_organization_id() to authenticated;
 grant execute on function public.securit_my_role() to authenticated;
@@ -126,6 +126,14 @@ with check (
   and (select public.securit_my_role()) in ('metre', 'devis', 'admin')
 );
 
+drop policy if exists "Field and office roles delete dossiers" on public.dossiers;
+create policy "Field and office roles delete dossiers"
+on public.dossiers for delete to authenticated
+using (
+  organization_id = (select public.securit_my_organization_id())
+  and (select public.securit_my_role()) in ('metre', 'devis', 'admin')
+);
+
 drop policy if exists "Office roles read quote data" on public.dossier_quotes;
 create policy "Office roles read quote data"
 on public.dossier_quotes for select to authenticated
@@ -150,6 +158,14 @@ using (
   and (select public.securit_my_role()) in ('devis', 'admin')
 )
 with check (
+  organization_id = (select public.securit_my_organization_id())
+  and (select public.securit_my_role()) in ('devis', 'admin')
+);
+
+drop policy if exists "Office roles delete quote data" on public.dossier_quotes;
+create policy "Office roles delete quote data"
+on public.dossier_quotes for delete to authenticated
+using (
   organization_id = (select public.securit_my_organization_id())
   and (select public.securit_my_role()) in ('devis', 'admin')
 );

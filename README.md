@@ -211,6 +211,8 @@ Les configurateurs de paroi fixe, de paroi à 90° et de shopfront peuvent envoy
 4. Créez les utilisateurs depuis `login.html`. Un administrateur doit leur affecter un `organization_id` et un rôle via le SQL Editor; les profils ne peuvent pas s’attribuer eux-mêmes des droits.
 5. Connectez-vous depuis le suivi ou la gestion des devis. Les modifications restent dans le navigateur hors ligne et sont envoyées à la reconnexion. En cas d’édition concurrente, SECURIT demande de garder la version locale, charger la version distante ou créer une copie.
 
+Le moteur expose également `window.SecuritSyncManager` pour brancher un autre transport. Un `remoteAdapter` fournit `fetchAll(kind)`, `get(id, kind)`, `upsert(record, { kind, expectedUpdatedAt })` et `remove(id, { kind, expectedUpdatedAt })`; ses écritures doivent vérifier la version attendue et lever `SecuritSyncConflictError` en cas de course. `window.SecuritSync.setRemoteAdapter(adapter)` permet de remplacer l’adaptateur Supabase au runtime. Les opérations (création, mise à jour et suppression) sont regroupées dans la file persistante `securit_sync_queue_v1`; une erreur laisse l’opération en attente pour la prochaine tentative. Au premier chargement, l’ancienne file `securit-pending-sync-v1` est migrée automatiquement vers ce format.
+
 Exemple d’affectation administrative (à exécuter dans le SQL Editor avec l’UUID d’organisation choisi et l’UUID de l’utilisateur Auth) :
 
 ```sql
