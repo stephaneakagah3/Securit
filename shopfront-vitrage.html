@@ -1093,6 +1093,13 @@ window.SecuritData?.registerAdapter(() => {
     reference: row.cells[0].textContent.trim(),
     quantity: Number(row.cells[2].querySelector('input')?.value) || 0
   })).filter(item => item.quantity > 0);
+  const cutouts = [...$('percCorps').rows].map(row => {
+    const [panel, mark, detail, diameter, x, y] = [...row.cells].map(cell => cell.textContent.trim());
+    return {
+      description:`${panel} · ${mark} · ${detail}${diameter && diameter !== '–' ? ` · Ø${diameter} mm` : ''}`,
+      status:`Position X ${x} mm, Y ${y} mm — à valider sur plan`
+    };
+  });
   return {
     id: `shopfront-${$('modele').value}-${$('proj').value.trim() || 'projet'}-${result.L}-${result.H}`,
     project: $('proj').value.trim() || `Shopfront · modèle ${$('modele').value}`,
@@ -1103,6 +1110,7 @@ window.SecuritData?.registerAdapter(() => {
     glazing,
     finish:$('fin')?.value || '',
     hardware,
+    cutouts,
     surfaceM2:glazing.reduce((sum, glass) => sum + glass.areaM2, 0),
     status:'Relevé préparatoire — à valider sur plan de fabrication'
   };
