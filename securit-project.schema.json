@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stephaneakagah3.github.io/Securit/securit-project.schema.json",
+  "title": "Dossier de projet SECURIT",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "id",
+    "project",
+    "client",
+    "repere",
+    "application",
+    "dimensions",
+    "glazing",
+    "finish",
+    "hardware",
+    "cutouts",
+    "surfaceM2",
+    "status",
+    "source",
+    "updatedAt"
+  ],
+  "properties": {
+    "format": {
+      "const": "securit-project-v1"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string"
+    },
+    "client": {
+      "type": "string"
+    },
+    "repere": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "application": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Cotes projet; toutes les valeurs de longueur sont exprimées en millimètres."
+    },
+    "glazing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mark",
+          "width",
+          "height",
+          "quantity"
+        ],
+        "properties": {
+          "mark": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "thicknessMm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "areaM2": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "finish": {
+      "type": "string"
+    },
+    "hardware": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "designation": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "specification": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "cutouts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "surfaceM2": {
+      "type": "number",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string"
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

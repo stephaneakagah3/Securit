@@ -53,7 +53,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 12px;margin:0 0 8px;font-size:14px}
 .ok{color:var(--mute);font-size:14px;margin:0}
 .hide{display:none}.note{font-size:13px;color:var(--mute);margin:-4px 0 10px}.dim{fill:var(--dim);font-family:Barlow,sans-serif}
-</style></head><body>
+</style><script src="securit-shared.js"></script></head><body>
 <header><h1>Paramétrage des parois de douche</h1><span id="sub"></span><span id="saved"></span><span id="stat" role="status"></span><button id="pdf" type="button" class="hide">Exporter en PDF</button><button id="reset" type="button">Réinitialiser</button></header>
 <nav id="vtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-p" aria-selected="true">Paramétrage</button><button type="button" role="tab" id="t-d" aria-selected="false">Devis</button><button type="button" role="tab" id="t-r" aria-selected="false">Projets</button></nav>
 <nav id="tabs" aria-label="Parois du projet"></nav><input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Ouvrir un projet">
@@ -75,6 +75,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div class="row"><label>Diagonale 1<input type="number" data-k="r_d1"></label><label>Diagonale 2<input type="number" data-k="r_d2"></label></div><p class="note" id="eqr"></p></details>
 <label>Mur de fixation
 <div class="seg" role="radiogroup"><label><input type="radio" name="side" data-k="side" value="L"><span>À gauche</span></label><label><input type="radio" name="side" data-k="side" value="R"><span>À droite</span></label></div></label></section>
+
+<section class="card"><h2>Validation avant fabrication</h2><p class="warn">Relevé préparatoire — à valider sur plan de fabrication.</p><ul><li>Vérifier l’aplomb des murs et les relevés multiples.</li><li>Confirmer le sens d’ouverture et la position des vantaux.</li><li>Valider l’épaisseur du verre avec la quincaillerie.</li><li>Confirmer perçages, découpes et jeux avant commande.</li></ul></section>
 
 <section class="card"><h2>Pose et vitrage</h2>
 <label>Mode de pose
@@ -409,4 +411,18 @@ $("#newp").onclick=()=>{fresh();PR.meta.projet="Nouveau projet";sync();save();re
 $("#pdf").onclick=exportPdf;
 (async()=>{try{const d=window.claude?await claude.use("downloads"):null;if(d){$("#pdf").classList.remove("hide");$("#dvPdf").classList.remove("hide")}}catch(e){}})();
 sync();render();
+window.SecuritData?.registerAdapter(()=>({
+ id:`${PR.id}-${S.repere}`,
+ project:PR.meta.projet||"Projet paroi de douche",
+ repere:S.repere,
+ reference:S.repere,
+ application:"Paroi de douche",
+ dimensions:{widthMm:S.W,heightMm:S.H,wallSide:S.side==="L"?"gauche":"droite"},
+ glazing:[{mark:S.repere,width:M.gW,height:M.gH,thicknessMm:+M.ep,quantity:1,areaM2:M.gW*M.gH/1e6}],
+ finish:S.fin,
+ hardware:M.rows.filter(row=>row[1]!=="Vitrage fixe trempé").map(row=>({designation:row[1],specification:row[2],quantity:row[3]})),
+ surfaceM2:M.gW*M.gH/1e6,
+ checklist:["Aplomb des murs","Sens d’ouverture et position des vantaux","Épaisseur de verre et compatibilité de la quincaillerie","Perçages, découpes et jeux"],
+ status:"Relevé préparatoire — à valider sur plan de fabrication"
+}));
 </script></body></html>

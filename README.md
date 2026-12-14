@@ -24,7 +24,7 @@ Le dépôt peut être utilisé directement dans un navigateur ou publié avec Gi
 
 ### Gestion des devis
 
-Le fichier `INDEX — Gestion devis.html` permet de préparer les informations commerciales liées à un projet :
+Le fichier `gestion-devis.html` permet de préparer les informations commerciales liées à un projet :
 
 - Documents clients.
 - Vitrages et matériels.
@@ -33,7 +33,7 @@ Le fichier `INDEX — Gestion devis.html` permet de préparer les informations c
 
 ### Paramétrage des parois de douche
 
-Le fichier `Paramétrage des parois de douche.html` contient un configurateur destiné aux parois fixes de douche.
+Le fichier `parametrage-parois-douche.html` contient un configurateur destiné aux parois fixes de douche.
 
 Fonctions principales :
 
@@ -72,11 +72,11 @@ Ce guide fournit :
 
 ### Paroi à 90°
 
-Le fichier `paroi_90b (9).html` permet de préparer une paroi à 90° composée de fixes et de coulissants. Il sert notamment à vérifier les configurations, les dimensions et les plans associés.
+Le fichier `paroi-90.html` permet de préparer une paroi à 90° composée de fixes et de coulissants. Il sert notamment à vérifier les configurations, les dimensions et les plans associés.
 
 ### Shopfront vitrage
 
-Le fichier `shopfront-vitrage (12).html` est un outil avancé de configuration de vitrines et façades vitrées.
+Le fichier `shopfront-vitrage.html` est un outil avancé de configuration de vitrines et façades vitrées.
 
 Fonctions principales :
 
@@ -105,8 +105,11 @@ Fonctions principales :
 - Mesure de plusieurs vitrages.
 - Calcul de surface.
 - Estimation du verre, de la quincaillerie et des coûts complémentaires.
-- Application d'une marge.
+- Ajustement de la marge, de la remise, du délai indicatif et des conditions.
 - Journal des notes et mesures.
+- Filtres par statut, relances du jour, relances en retard et relances à venir.
+- Import direct des vitrages, de la quincaillerie et des découpes envoyés par les configurateurs.
+- Fiche récapitulative client simplifiée avec schéma, dimensions principales et zone de signature à imprimer.
 - Sauvegarde locale.
 - Import/export JSON.
 - Impression ou export PDF via le navigateur.
@@ -116,12 +119,14 @@ Fonctions principales :
 ```text
 Securit/
 ├── index.html                         # Page d'accueil
-├── INDEX — Gestion devis.html         # Gestion commerciale et devis
-├── Paramétrage des parois de douche.html
+├── gestion-devis.html                 # Gestion commerciale et devis
+├── parametrage-parois-douche.html
 ├── portes-douche.html                 # Guide et fiche de préparation des douches
-├── paroi_90b (9).html                 # Configurateur de paroi à 90°
-├── shopfront-vitrage (12).html        # Configurateur de vitrines
+├── paroi-90.html                      # Configurateur de paroi à 90°
+├── shopfront-vitrage.html             # Configurateur de vitrines
 ├── suivi-projets.html                 # Suivi local des projets et estimations
+├── securit-shared.js                  # Schéma commun, passerelle et sauvegarde globale
+├── securit-project.schema.json        # Schéma JSON partagé des dossiers
 ├── INOX SIMPLE-Model 1.pdf
 ├── INOX SIMPLE-Model 2.pdf
 └── README.md
@@ -190,7 +195,9 @@ https://stephaneakagah3.github.io/Securit/
 
 ## Sauvegarde des données
 
-Plusieurs outils utilisent le stockage local du navigateur (`localStorage`) pour conserver les configurations et projets.
+Les outils utilisent le stockage local du navigateur (`localStorage`) pour conserver les configurations et projets. Le panneau **SECURIT · Données** permet d’exporter toutes les clés de stockage de l’origine dans un JSON complet puis de les réimporter. L’import ajoute ou remplace les clés contenues dans le fichier, conserve les autres données présentes et demande un rechargement pour actualiser l’écran.
+
+Les configurateurs de paroi fixe, de paroi à 90° et de shopfront peuvent envoyer une configuration au suivi. Le schéma versionné `securit-project-v1` est décrit dans `securit-project.schema.json` et comprend le projet, le client, le repère, les dimensions en mm, le vitrage, la finition, la quincaillerie, les découpes, la surface et le statut de validation. Le suivi convertit ce dossier en projet et en lignes de vitrage éditables; les tarifs restent à compléter au bureau.
 
 Conséquences :
 
