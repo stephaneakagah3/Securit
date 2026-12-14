@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+  <title>Connexion SECURIT</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#102b32;background:#f4f7f6}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}
+    main{width:min(460px,100%);padding:28px;border:1px solid #dce7e5;border-radius:16px;background:#fff;box-shadow:0 12px 36px #102b3212}
+    h1{margin:0 0 8px;font-size:26px}.muted{color:#587078;font-size:14px}form{display:grid;gap:12px;margin:22px 0}
+    label{display:grid;gap:5px;font-weight:650;font-size:14px}input{min-height:44px;padding:9px 11px;border:1px solid #cbd9d7;border-radius:8px;font:inherit}
+    button,.local{min-height:44px;padding:10px 14px;border:1px solid #087f82;border-radius:8px;background:#087f82;color:#fff;font:inherit;font-weight:750;cursor:pointer;text-align:center;text-decoration:none}
+    .secondary{background:white;color:#066568}.actions{display:grid;gap:9px}.message{min-height:24px;margin:12px 0;font-size:14px}
+    .notice{padding:12px;border-radius:8px;background:#e9f4f2;color:#38575c;font-size:13px}
+  </style>
+  <script src="securit-config.js"></script>
+  <script src="securit-sync.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Connexion SECURIT</h1>
+    <p class="muted">Connectez-vous pour synchroniser les dossiers de votre organisation. La connexion n’est pas nécessaire pour travailler en brouillon local.</p>
+    <form id="login-form">
+      <label>Adresse e-mail<input id="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="actions"><button type="submit">Se connecter</button><button class="secondary" id="signup" type="button">Créer un compte</button></div>
+    </form>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+    <p class="notice">Après création du compte, un administrateur doit lui attribuer une organisation et un rôle avant l’accès aux dossiers. Utilisez uniquement la clé publique anon dans la configuration du site; ne publiez jamais la clé service_role.</p>
+    <a class="local" href="index.html">Continuer en mode local</a>
+  </main>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const returnTo = new URLSearchParams(location.search).get('return') || 'suivi-projets.html';
+      const target = new URL(returnTo, location.href);
+      const destination = target.origin === location.origin && target.pathname.endsWith('.html') ? target.href : new URL('suivi-projets.html', location.href).href;
+      function show(message) { $('message').textContent = message; }
+      if (!window.SecuritSync?.configured()) show('La synchronisation cloud n’est pas configurée. Le mode local reste disponible.');
+      $('login-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        try {
+          await window.SecuritSync.signIn($('email').value.trim(), $('password').value);
+          location.href = destination;
+        } catch (error) { show(error.message); }
+      });
+      $('signup').addEventListener('click', async () => {
+        try {
+          const result = await window.SecuritSync.signUp($('email').value.trim(), $('password').value);
+          show(result.access_token ? 'Compte créé. Un administrateur doit encore vous attribuer une organisation.' : 'Vérifiez votre courriel pour confirmer le compte, puis demandez votre affectation à une organisation SECURIT.');
+        } catch (error) { show(error.message); }
+      });
+    })();
+  </script>
+</body>
+</html>

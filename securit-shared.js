@@ -63,7 +63,7 @@
         const storage = {};
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          if (key !== null) storage[key] = localStorage.getItem(key);
+          if (key !== null && key !== 'securit-sync-session-v1' && !key.endsWith('-auth-token')) storage[key] = localStorage.getItem(key);
         }
         download('securit-sauvegarde-complete.json', JSON.stringify({
           format: BACKUP_FORMAT,
@@ -126,7 +126,7 @@
           throw new Error('Fichier invalide : sélectionnez une sauvegarde complète SECURIT.');
         }
         const entries = Object.entries(backup.storage);
-        if (entries.some(([key, value]) => !key || typeof value !== 'string')) {
+        if (entries.some(([key, value]) => !key || key === 'securit-sync-session-v1' || key.endsWith('-auth-token') || typeof value !== 'string')) {
           throw new Error('La sauvegarde contient des données invalides.');
         }
         if (!confirm(`Importer ${entries.length} élément(s) de la sauvegarde ? Les autres données actuelles seront conservées.`)) return;

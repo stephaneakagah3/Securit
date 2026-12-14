@@ -127,6 +127,10 @@ Securit/
 ├── suivi-projets.html                 # Suivi local des projets et estimations
 ├── securit-shared.js                  # Schéma commun, passerelle et sauvegarde globale
 ├── securit-project.schema.json        # Schéma JSON partagé des dossiers
+├── securit-config.js                  # URL Supabase et clé publique anon
+├── securit-sync.js                    # Authentification et synchronisation hors ligne
+├── login.html                         # Connexion et création de compte
+├── supabase/001_securit_sync.sql      # Tables, rôles et politiques RLS
 ├── INOX SIMPLE-Model 1.pdf
 ├── INOX SIMPLE-Model 2.pdf
 └── README.md
@@ -195,16 +199,30 @@ https://stephaneakagah3.github.io/Securit/
 
 ## Sauvegarde des données
 
-Les outils utilisent le stockage local du navigateur (`localStorage`) pour conserver les configurations et projets. Le panneau **SECURIT · Données** permet d’exporter toutes les clés de stockage de l’origine dans un JSON complet puis de les réimporter. L’import ajoute ou remplace les clés contenues dans le fichier, conserve les autres données présentes et demande un rechargement pour actualiser l’écran.
+Les outils utilisent le stockage local du navigateur (`localStorage`) pour conserver les configurations et projets. Le panneau **SECURIT · Données** permet d’exporter les données applicatives de l’origine dans un JSON complet puis de les réimporter. Les jetons de session d’authentification sont exclus. L’import ajoute ou remplace les clés contenues dans le fichier, conserve les autres données présentes et demande un rechargement pour actualiser l’écran.
 
 Les configurateurs de paroi fixe, de paroi à 90° et de shopfront peuvent envoyer une configuration au suivi. Le schéma versionné `securit-project-v1` est décrit dans `securit-project.schema.json` et comprend le projet, le client, le repère, les dimensions en mm, le vitrage, la finition, la quincaillerie, les découpes, la surface et le statut de validation. Le suivi convertit ce dossier en projet et en lignes de vitrage éditables; les tarifs restent à compléter au bureau.
 
-Conséquences :
+### Activer la synchronisation Supabase
 
-- Les données restent liées au navigateur utilisé.
-- Elles ne sont pas automatiquement synchronisées entre plusieurs appareils.
-- Elles peuvent être effacées si les données du navigateur sont supprimées.
-- Il est recommandé d'utiliser les fonctions d'export JSON lorsqu'elles sont disponibles.
+1. Créez un projet Supabase et exécutez `supabase/001_securit_sync.sql` dans le SQL Editor.
+2. Dans `securit-config.js`, renseignez l’URL du projet et sa clé publique `anon`/publishable. N’utilisez jamais la clé `service_role` dans GitHub Pages.
+3. Activez l’authentification par e-mail/mot de passe et autorisez les URL de redirection de votre site GitHub Pages.
+4. Créez les utilisateurs depuis `login.html`. Un administrateur doit leur affecter un `organization_id` et un rôle via le SQL Editor; les profils ne peuvent pas s’attribuer eux-mêmes des droits.
+5. Connectez-vous depuis le suivi ou la gestion des devis. Les modifications restent dans le navigateur hors ligne et sont envoyées à la reconnexion. En cas d’édition concurrente, SECURIT demande de garder la version locale, charger la version distante ou créer une copie.
+
+Exemple d’affectation administrative (à exécuter dans le SQL Editor avec l’UUID d’organisation choisi et l’UUID de l’utilisateur Auth) :
+
+```sql
+insert into public.profiles (user_id, organization_id, role)
+values ('UUID-UTILISATEUR', 'UUID-ORGANISATION', 'metre')
+on conflict (user_id) do update
+set organization_id = excluded.organization_id, role = excluded.role;
+```
+
+Le chiffrage est conservé dans `dossier_quotes`, séparé des dossiers techniques et accessible uniquement aux rôles `devis` et `admin`. Les dossiers techniques sont isolés par organisation; les rôles `metre`, `devis` et `admin` peuvent les créer et les modifier. Le rôle `atelier` est en lecture seule. La clé publique anon n’accorde aucun droit à elle seule : l’accès est contrôlé par l’authentification et les politiques RLS.
+
+Sans configuration Supabase, les données restent liées au navigateur et ne sont pas synchronisées entre appareils. Avec Supabase activé, les dossiers autorisés sont chargés au démarrage et les modifications sont synchronisées en ligne ou mises en file hors ligne. Les données locales peuvent toujours être effacées par le navigateur : conservez des exports JSON réguliers.
 
 Ne sauvegardez pas de données sensibles ou personnelles sur un appareil partagé.
 
@@ -222,6 +240,7 @@ Pour un rendu optimal :
 
 - Utilisez un navigateur récent.
 - Autorisez JavaScript.
+- La synchronisation cloud nécessite une URL HTTP(S), une connexion Internet disponible et une configuration Supabase valide.
 - Utilisez une largeur d'écran suffisante pour les plans techniques.
 - Vérifiez les autorisations de téléchargement si vous exportez des fichiers PDF ou JSON.
 
